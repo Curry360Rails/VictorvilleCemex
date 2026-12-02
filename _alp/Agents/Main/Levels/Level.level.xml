@@ -12,7 +12,6 @@
 		<PublicFlag>true</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>false</ShowLabel>
-		<Lock>true</Lock>
 		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 		<X>0</X>
 		<Y>0</Y>
@@ -684,6 +683,434 @@
 		<InternalLighting>OFF</InternalLighting>
 		<IgnoreSceneLights>false</IgnoreSceneLights>
 	</Figure3D>
+	<Image>
+		<Id>1796250526953</Id>
+		<Name><![CDATA[image5]]></Name>
+		<X>6812</X>
+		<Y>-5161.674</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>473</Width>
+		<Height>212.596</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>teardrop.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796248371449</Id>
+		<Name><![CDATA[image7]]></Name>
+		<X>1896</X>
+		<Y>-5092</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>705.701</Width>
+		<Height>415.809</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>Screenshot 2026-12-02 145154.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796248873035</Id>
+		<Name><![CDATA[image6]]></Name>
+		<X>2137</X>
+		<Y>-5026.338</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>201.807</Width>
+		<Height>233.338</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>Screenshot 2026-12-02 150031.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796248352592</Id>
+		<Name><![CDATA[image4]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>1480</X>
+		<Y>-5120</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>295.898</Width>
+		<Height>190</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>Screenshot 2026-12-02 145141.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796246569509</Id>
+		<Name><![CDATA[image1]]></Name>
+		<X>2988.065</X>
+		<Y>-3758.883</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>475.175</Width>
+		<Height>220</Height>
+		<Rotation>60.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>main plant.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796247010900</Id>
+		<Name><![CDATA[image2]]></Name>
+		<X>2410</X>
+		<Y>-3890</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>1300</Width>
+		<Height>809.729</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>main3.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796247114695</Id>
+		<Name><![CDATA[image3]]></Name>
+		<X>2971</X>
+		<Y>-3756</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>291.702</Width>
+		<Height>166</Height>
+		<Rotation>60.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>main1.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Image>
+		<Id>1796244035465</Id>
+		<Name><![CDATA[image]]></Name>
+		<X>7547</X>
+		<Y>-5356</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Width>256</Width>
+		<Height>239.907</Height>
+		<Rotation>0.0</Rotation>
+		<ImageFiles>
+			<ImageResourceReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>EastProcessing3.png</ClassName>
+			</ImageResourceReference>
+		</ImageFiles>
+		<OriginalSize>false</OriginalSize>
+	</Image>
+	<Control Type="Button">
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Id>1795471976824</Id>
+		<Name><![CDATA[button1]]></Name>
+		<X>1969</X>
+		<Y>1850</Y>
+		<Label>
+			<X>0</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<BasicProperties Width="100" Height="30">
+			<EmbeddedIcon>false</EmbeddedIcon>
+			<TextColor>-16777216</TextColor>
+			<Enabled>true</Enabled>
+			<ActionCode>//function();
+trainSource.inject();</ActionCode>
+		</BasicProperties>
+		<ExtendedProperties>
+			<Font Name="Dialog" Size="11" Style="0"/>
+			<LabelText>inject</LabelText>
+		</ExtendedProperties>
+	</Control>
+	<Rectangle>
+		<Id>1795471976828</Id>
+		<Name><![CDATA[rectangle]]></Name>
+		<X>1740</X>
+		<Y>-6300</Y>
+		<Label>
+			<X>10</X>
+			<Y>10</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<Lock>true</Lock>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<OnClickCode>for(ShapeOval oval : ovals){
+	oval.setX(-100);
+	oval.setY(-100);
+}
+for(ShapeText text : texts){
+	text.setX(-100);
+	text.setY(-100);
+}
+
+i_oval=0;
+
+clickx = clickx+self.getX();
+clicky = clicky+self.getY();
+
+ShapeOval oval = ovals.get(ovals.size()-1);
+oval.setX(clickx);
+oval.setY(clicky);
+
+if(cursorState.equals("Select Train")){
+	railCar.jumpTo(clickx, clicky, 0);
+	RailCar rc = railCar.getNearestAgent(railCars);
+	railCar.jumpTo(0, 0, 0);
+	
+	targetTrain = rc.myGetTrain();
+	for(int i=0; i &lt; targetTrain.size(); i++){
+	
+		targetTrain.myGetCar(i).highlightCar(true, Color.green);
+	
+	}
+	cursorState="Train Selected";
+}
+else if(cursorState.equals("Train Selected")){
+
+
+	List&lt;RailwayTrack&gt; tracks = railwayNetwork.getTracks();
+	double minDistance = infinity;
+	RailwayTrack closestTrack = null;
+	Point bestPoint = new Point();
+	for(int i=0; i &lt;  tracks.size(); i++){
+		Point p = new Point();
+		double distance = tracks.get(i).getNearestPoint(clickx, clicky, 0, p);
+		ShapeOval marker = ovals.get(i_oval++);
+		marker.setX(p.getX());
+		marker.setY(p.getY());
+		
+		ShapeText t = texts.get(i_oval-1);
+		t.setX(p.getX());
+		t.setY(p.getY());
+		t.setText(String.format("%d", i));
+		
+		if(distance &lt; minDistance){
+			closestTrack=tracks.get(i);
+			minDistance = distance;
+			bestPoint = p;
+		}
+	}
+	
+	
+	if(closestTrack!=null){
+		double bestOffsetDistanceToPoint = infinity;
+		double bestSumOffset = 0;
+		double sumSegmentOffsets = 0;
+		Position bestP = new Position();
+		for(int i=0; i &lt; closestTrack.getSegmentCount(); i++){
+			try{
+				double offset = closestTrack.getSegment(i).getOffsetOfPoint(bestPoint.getX(), bestPoint.getY());
+				offset = toLengthUnits(offset, METER);
+				Position p = closestTrack.getPositionAtOffset(toPixels(sumSegmentOffsets+offset, METER), new Position());
+				
+				/*
+				double offset = closestTrack.getSegment(i).getOffsetOfPoint(bestPoint.getX(), bestPoint.getY());
+				offset = toLengthUnits(offset, METER);
+				sumSegmentOffsets+=offset;
+				Position p = closestTrack.getPositionAtOffset(toPixels(sumSegmentOffsets, METER), new Position());
+				if(p.distance(bestPoint) &lt; bestOffsetDistanceToPoint){
+					bestP=p;
+					bestSumOffset=sumSegmentOffsets;
+					bestOffsetDistanceToPoint = p.distance(bestPoint);
+				}
+				*/
+				//the issue is that the distance to the point is not being evaluated as the actual offset distance
+				
+				traceln("Seg: %d, SegLength: %f, P:(%f,%f), BestP:(%f,%f), dist:%f, bestDist: %f, offset: %f, sumSegOffsets: %f, bestSumOffset: %f", i, toLengthUnits(closestTrack.getSegment(i).length(),METER), p.getX(), p.getY(), bestP.getX(),bestP.getY(), p.distance(bestPoint), bestOffsetDistanceToPoint, offset, sumSegmentOffsets, bestSumOffset);
+				
+				ShapeOval marker = ovals.get(i_oval++);
+				marker.setX(p.getX());
+				marker.setY(p.getY());
+				marker.setFillColor(Color.red);
+				
+				ShapeText t = texts.get(i_oval-1);
+				t.setX(p.getX());
+				t.setY(p.getY());
+				t.setText(String.format("%d", i));
+				
+				if(p.distance(bestPoint) &gt; .1){
+					sumSegmentOffsets+=toLengthUnits(closestTrack.getSegment(i).length(),METER);
+				}else{
+					bestP=p;
+					bestSumOffset=sumSegmentOffsets+offset;
+					break;
+				}
+			}catch(Exception e){
+				error(e.toString());
+			}
+		}
+		ShapeOval marker = ovals.get(i_oval++);
+		marker.setX(bestP.getX());
+		marker.setY(bestP.getY());
+		marker.setFillColor(Color.blue);
+		marker.setZHeight(.2);
+		
+		trainAutoMove.setNewTarget(targetTrain, closestTrack, bestSumOffset);
+		
+	}
+}
+/*
+RailCar closestRailCar = null;
+
+for(RailCar aRailCar : railCars){
+	if dist
+}
+*/</OnClickCode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<ZHeight>10</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-16777216</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>6120</Width>
+		<Height>5600</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>50331647</FillColor>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
+	<EmbeddedObjectPresentation>
+		<Id>1795551216360</Id>
+		<Name><![CDATA[trainAutoMove1_presentation]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Rotation>0.0</Rotation>
+		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
+		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
+		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
+		<Latitude>0.0</Latitude>
+		<Longitude>0.0</Longitude>
+	</EmbeddedObjectPresentation>
+	<EmbeddedObjectPresentation>
+		<Id>1795551436244</Id>
+		<Name><![CDATA[trainAutoMove4_presentation]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Rotation>0.0</Rotation>
+		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
+		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
+		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
+		<Latitude>0.0</Latitude>
+		<Longitude>0.0</Longitude>
+	</EmbeddedObjectPresentation>
 	<Railyard>
 		<Id>1792791032192</Id>
 		<Name><![CDATA[railwayNetwork]]></Name>
@@ -1008,6 +1435,112 @@
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796250422620</Id>
+						<Name><![CDATA[northBulkLoadPos]]></Name>
+						<X>7688</X>
+						<Y>-5202</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796250422623</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250422622</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>87.0</Offset>
+						<EmbeddedObject>
+							<Id>1796250422623</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250422622</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791007738</Id>
@@ -3914,6 +4447,216 @@
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796250368806</Id>
+						<Name><![CDATA[coalDumpPos]]></Name>
+						<X>7699</X>
+						<Y>-5265</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796250368809</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250368808</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>198.0</Offset>
+						<EmbeddedObject>
+							<Id>1796250368809</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250368808</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+					<RailStopline>
+						<Id>1796250396081</Id>
+						<Name><![CDATA[coveredCementLoadPos]]></Name>
+						<X>7757</X>
+						<Y>-5311</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796250396084</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250396083</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>286.0</Offset>
+						<EmbeddedObject>
+							<Id>1796250396084</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250396083</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791009531" TargetId="1792791011987">
 				<Id>1792791048947</Id>
@@ -50306,7 +51049,7 @@
 				</Points>
 				<Bidirectional>true</Bidirectional>
 			</RailTrack>
-			<RailTrack SourceId="1792791031667" TargetId="1792791031667">
+			<RailTrack SourceId="1792791031667" TargetId="1796252999031">
 				<Id>1792791190194</Id>
 				<Name><![CDATA[osmRail0186]]></Name>
 				<X>6826.812394353095</X>
@@ -50568,666 +51311,6 @@
 						<X>181.8956151472521</X>
 						<Y>-97.16820135223679</Y>
 						<Z>3.3835906982421875</Z>
-					</Point>
-					<Point>
-						<X>193.1415068570932</X>
-						<Y>-109.10478052997496</Y>
-						<Z>3.3363800048828125</Z>
-					</Point>
-					<Point>
-						<X>193.1415068570932</X>
-						<Y>-109.10478052997496</Y>
-						<Z>3.3363800048828125</Z>
-					</Point>
-					<Point>
-						<X>193.1415068570932</X>
-						<Y>-109.10478052997496</Y>
-						<Z>3.3363800048828125</Z>
-					</Point>
-					<Point>
-						<X>200.58861382266332</X>
-						<Y>-116.72715448879171</Y>
-						<Z>3.8947906494140625</Z>
-					</Point>
-					<Point>
-						<X>200.58861382266332</X>
-						<Y>-116.72715448879171</Y>
-						<Z>3.8947906494140625</Z>
-					</Point>
-					<Point>
-						<X>200.58861382266332</X>
-						<Y>-116.72715448879171</Y>
-						<Z>3.8947906494140625</Z>
-					</Point>
-					<Point>
-						<X>204.5419427574816</X>
-						<Y>-120.11528919567354</Y>
-						<Z>3.9342803955078125</Z>
-					</Point>
-					<Point>
-						<X>204.5419427574816</X>
-						<Y>-120.11528919567354</Y>
-						<Z>3.9342803955078125</Z>
-					</Point>
-					<Point>
-						<X>204.5419427574816</X>
-						<Y>-120.11528919567354</Y>
-						<Z>3.9342803955078125</Z>
-					</Point>
-					<Point>
-						<X>207.25584686285583</X>
-						<Y>-122.1161308484152</Y>
-						<Z>4.0003509521484375</Z>
-					</Point>
-					<Point>
-						<X>207.25584686285583</X>
-						<Y>-122.1161308484152</Y>
-						<Z>4.0003509521484375</Z>
-					</Point>
-					<Point>
-						<X>207.25584686285583</X>
-						<Y>-122.1161308484152</Y>
-						<Z>4.0003509521484375</Z>
-					</Point>
-					<Point>
-						<X>211.36371994248475</X>
-						<Y>-124.50052920402959</Y>
-						<Z>3.9528961181640625</Z>
-					</Point>
-					<Point>
-						<X>211.36371994248475</X>
-						<Y>-124.50052920402959</Y>
-						<Z>3.9528961181640625</Z>
-					</Point>
-					<Point>
-						<X>211.36371994248475</X>
-						<Y>-124.50052920402959</Y>
-						<Z>3.9528961181640625</Z>
-					</Point>
-					<Point>
-						<X>217.33091148563835</X>
-						<Y>-127.3455189212691</Y>
-						<Z>3.9557342529296875</Z>
-					</Point>
-					<Point>
-						<X>217.33091148563835</X>
-						<Y>-127.3455189212691</Y>
-						<Z>3.9557342529296875</Z>
-					</Point>
-					<Point>
-						<X>217.33091148563835</X>
-						<Y>-127.3455189212691</Y>
-						<Z>3.9557342529296875</Z>
-					</Point>
-					<Point>
-						<X>223.06542751501547</X>
-						<Y>-129.26766630494967</Y>
-						<Z>4.0420989990234375</Z>
-					</Point>
-					<Point>
-						<X>223.06542751501547</X>
-						<Y>-129.26766630494967</Y>
-						<Z>4.0420989990234375</Z>
-					</Point>
-					<Point>
-						<X>223.06542751501547</X>
-						<Y>-129.26766630494967</Y>
-						<Z>4.0420989990234375</Z>
-					</Point>
-					<Point>
-						<X>228.33379129054083</X>
-						<Y>-130.49459060363006</Y>
-						<Z>4.0902557373046875</Z>
-					</Point>
-					<Point>
-						<X>228.33379129054083</X>
-						<Y>-130.49459060363006</Y>
-						<Z>4.0902557373046875</Z>
-					</Point>
-					<Point>
-						<X>228.33379129054083</X>
-						<Y>-130.49459060363006</Y>
-						<Z>4.0902557373046875</Z>
-					</Point>
-					<Point>
-						<X>234.60799726095865</X>
-						<Y>-131.4873794876039</Y>
-						<Z>4.1365814208984375</Z>
-					</Point>
-					<Point>
-						<X>234.60799726095865</X>
-						<Y>-131.4873794876039</Y>
-						<Z>4.1365814208984375</Z>
-					</Point>
-					<Point>
-						<X>234.60799726095865</X>
-						<Y>-131.4873794876039</Y>
-						<Z>4.1365814208984375</Z>
-					</Point>
-					<Point>
-						<X>242.35301318556594</X>
-						<Y>-132.01812787004746</Y>
-						<Z>4.1898345947265625</Z>
-					</Point>
-					<Point>
-						<X>242.35301318556594</X>
-						<Y>-132.01812787004746</Y>
-						<Z>4.1898345947265625</Z>
-					</Point>
-					<Point>
-						<X>242.35301318556594</X>
-						<Y>-132.01812787004746</Y>
-						<Z>4.1898345947265625</Z>
-					</Point>
-					<Point>
-						<X>249.3249713924306</X>
-						<Y>-132.00929424201604</Y>
-						<Z>4.2283172607421875</Z>
-					</Point>
-					<Point>
-						<X>249.3249713924306</X>
-						<Y>-132.00929424201604</Y>
-						<Z>4.2283172607421875</Z>
-					</Point>
-					<Point>
-						<X>249.3249713924306</X>
-						<Y>-132.00929424201604</Y>
-						<Z>4.2283172607421875</Z>
-					</Point>
-					<Point>
-						<X>255.75277623361035</X>
-						<Y>-131.23048693849705</Y>
-						<Z>4.2827301025390625</Z>
-					</Point>
-					<Point>
-						<X>255.75277623361035</X>
-						<Y>-131.23048693849705</Y>
-						<Z>4.2827301025390625</Z>
-					</Point>
-					<Point>
-						<X>255.75277623361035</X>
-						<Y>-131.23048693849705</Y>
-						<Z>4.2827301025390625</Z>
-					</Point>
-					<Point>
-						<X>263.10754121771606</X>
-						<Y>-129.44698018254712</Y>
-						<Z>4.2618255615234375</Z>
-					</Point>
-					<Point>
-						<X>263.10754121771606</X>
-						<Y>-129.44698018254712</Y>
-						<Z>4.2618255615234375</Z>
-					</Point>
-					<Point>
-						<X>263.10754121771606</X>
-						<Y>-129.44698018254712</Y>
-						<Z>4.2618255615234375</Z>
-					</Point>
-					<Point>
-						<X>269.14599116651516</X>
-						<Y>-127.04971455002669</Y>
-						<Z>4.1967315673828125</Z>
-					</Point>
-					<Point>
-						<X>269.14599116651516</X>
-						<Y>-127.04971455002669</Y>
-						<Z>4.1967315673828125</Z>
-					</Point>
-					<Point>
-						<X>269.14599116651516</X>
-						<Y>-127.04971455002669</Y>
-						<Z>4.1967315673828125</Z>
-					</Point>
-					<Point>
-						<X>274.5651553416683</X>
-						<Y>-124.26790078449994</Y>
-						<Z>4.1179656982421875</Z>
-					</Point>
-					<Point>
-						<X>274.5651553416683</X>
-						<Y>-124.26790078449994</Y>
-						<Z>4.1179656982421875</Z>
-					</Point>
-					<Point>
-						<X>274.5651553416683</X>
-						<Y>-124.26790078449994</Y>
-						<Z>4.1179656982421875</Z>
-					</Point>
-					<Point>
-						<X>279.0533309744933</X>
-						<Y>-121.0991527447477</Y>
-						<Z>4.0381317138671875</Z>
-					</Point>
-					<Point>
-						<X>279.0533309744933</X>
-						<Y>-121.0991527447477</Y>
-						<Z>4.0381317138671875</Z>
-					</Point>
-					<Point>
-						<X>279.0533309744933</X>
-						<Y>-121.0991527447477</Y>
-						<Z>4.0381317138671875</Z>
-					</Point>
-					<Point>
-						<X>283.54104042757535</X>
-						<Y>-117.54784551460762</Y>
-						<Z>3.9646453857421875</Z>
-					</Point>
-					<Point>
-						<X>283.54104042757535</X>
-						<Y>-117.54784551460762</Y>
-						<Z>3.9646453857421875</Z>
-					</Point>
-					<Point>
-						<X>283.54104042757535</X>
-						<Y>-117.54784551460762</Y>
-						<Z>3.9646453857421875</Z>
-					</Point>
-					<Point>
-						<X>287.9495852730033</X>
-						<Y>-112.9930965139065</Y>
-						<Z>3.8646392822265625</Z>
-					</Point>
-					<Point>
-						<X>287.9495852730033</X>
-						<Y>-112.9930965139065</Y>
-						<Z>3.8646392822265625</Z>
-					</Point>
-					<Point>
-						<X>287.9495852730033</X>
-						<Y>-112.9930965139065</Y>
-						<Z>3.8646392822265625</Z>
-					</Point>
-					<Point>
-						<X>291.3517064296466</X>
-						<Y>-108.20951561024413</Y>
-						<Z>3.7828216552734375</Z>
-					</Point>
-					<Point>
-						<X>291.3517064296466</X>
-						<Y>-108.20951561024413</Y>
-						<Z>3.7828216552734375</Z>
-					</Point>
-					<Point>
-						<X>291.3517064296466</X>
-						<Y>-108.20951561024413</Y>
-						<Z>3.7828216552734375</Z>
-					</Point>
-					<Point>
-						<X>294.44375791947823</X>
-						<Y>-102.88574021216482</Y>
-						<Z>3.6863250732421875</Z>
-					</Point>
-					<Point>
-						<X>294.44375791947823</X>
-						<Y>-102.88574021216482</Y>
-						<Z>3.6863250732421875</Z>
-					</Point>
-					<Point>
-						<X>294.44375791947823</X>
-						<Y>-102.88574021216482</Y>
-						<Z>3.6863250732421875</Z>
-					</Point>
-					<Point>
-						<X>296.8371670590568</X>
-						<Y>-97.87055698316544</Y>
-						<Z>3.5985870361328125</Z>
-					</Point>
-					<Point>
-						<X>296.8371670590568</X>
-						<Y>-97.87055698316544</Y>
-						<Z>3.5985870361328125</Z>
-					</Point>
-					<Point>
-						<X>296.8371670590568</X>
-						<Y>-97.87055698316544</Y>
-						<Z>3.5985870361328125</Z>
-					</Point>
-					<Point>
-						<X>298.38114334359125</X>
-						<Y>-93.55226431845222</Y>
-						<Z>3.5465850830078125</Z>
-					</Point>
-					<Point>
-						<X>298.38114334359125</X>
-						<Y>-93.55226431845222</Y>
-						<Z>3.5465850830078125</Z>
-					</Point>
-					<Point>
-						<X>298.38114334359125</X>
-						<Y>-93.55226431845222</Y>
-						<Z>3.5465850830078125</Z>
-					</Point>
-					<Point>
-						<X>300.231369737623</X>
-						<Y>-86.68590746028349</Y>
-						<Z>3.5262298583984375</Z>
-					</Point>
-					<Point>
-						<X>300.231369737623</X>
-						<Y>-86.68590746028349</Y>
-						<Z>3.5262298583984375</Z>
-					</Point>
-					<Point>
-						<X>300.231369737623</X>
-						<Y>-86.68590746028349</Y>
-						<Z>3.5262298583984375</Z>
-					</Point>
-					<Point>
-						<X>303.23817209248955</X>
-						<Y>-75.42689458944369</Y>
-						<Z>3.3163909912109375</Z>
-					</Point>
-					<Point>
-						<X>303.23817209248955</X>
-						<Y>-75.42689458944369</Y>
-						<Z>3.3163909912109375</Z>
-					</Point>
-					<Point>
-						<X>303.23817209248955</X>
-						<Y>-75.42689458944369</Y>
-						<Z>3.3163909912109375</Z>
-					</Point>
-					<Point>
-						<X>304.7010860633018</X>
-						<Y>-68.56102326512337</Y>
-						<Z>3.1009368896484375</Z>
-					</Point>
-					<Point>
-						<X>304.7010860633018</X>
-						<Y>-68.56102326512337</Y>
-						<Z>3.1009368896484375</Z>
-					</Point>
-					<Point>
-						<X>304.7010860633018</X>
-						<Y>-68.56102326512337</Y>
-						<Z>3.1009368896484375</Z>
-					</Point>
-					<Point>
-						<X>305.23614674815326</X>
-						<Y>-62.00679499329999</Y>
-						<Z>2.9495086669921875</Z>
-					</Point>
-					<Point>
-						<X>305.23614674815326</X>
-						<Y>-62.00679499329999</Y>
-						<Z>2.9495086669921875</Z>
-					</Point>
-					<Point>
-						<X>305.23614674815326</X>
-						<Y>-62.00679499329999</Y>
-						<Z>2.9495086669921875</Z>
-					</Point>
-					<Point>
-						<X>305.150470666762</X>
-						<Y>-55.76382783718873</Y>
-						<Z>2.7902069091796875</Z>
-					</Point>
-					<Point>
-						<X>305.150470666762</X>
-						<Y>-55.76382783718873</Y>
-						<Z>2.7902069091796875</Z>
-					</Point>
-					<Point>
-						<X>305.150470666762</X>
-						<Y>-55.76382783718873</Y>
-						<Z>2.7902069091796875</Z>
-					</Point>
-					<Point>
-						<X>304.0576541076298</X>
-						<Y>-48.74865770328324</Y>
-						<Z>2.6449432373046875</Z>
-					</Point>
-					<Point>
-						<X>304.0576541076298</X>
-						<Y>-48.74865770328324</Y>
-						<Z>2.6449432373046875</Z>
-					</Point>
-					<Point>
-						<X>304.0576541076298</X>
-						<Y>-48.74865770328324</Y>
-						<Z>2.6449432373046875</Z>
-					</Point>
-					<Point>
-						<X>302.73449544256437</X>
-						<Y>-44.50878159655258</Y>
-						<Z>2.5376739501953125</Z>
-					</Point>
-					<Point>
-						<X>302.73449544256437</X>
-						<Y>-44.50878159655258</Y>
-						<Z>2.5376739501953125</Z>
-					</Point>
-					<Point>
-						<X>302.73449544256437</X>
-						<Y>-44.50878159655258</Y>
-						<Z>2.5376739501953125</Z>
-					</Point>
-					<Point>
-						<X>300.32586938155873</X>
-						<Y>-37.340003438526765</Y>
-						<Z>2.3942108154296875</Z>
-					</Point>
-					<Point>
-						<X>300.32586938155873</X>
-						<Y>-37.340003438526765</Y>
-						<Z>2.3942108154296875</Z>
-					</Point>
-					<Point>
-						<X>300.32586938155873</X>
-						<Y>-37.340003438526765</Y>
-						<Z>2.3942108154296875</Z>
-					</Point>
-					<Point>
-						<X>297.9953619092412</X>
-						<Y>-32.17822875769343</Y>
-						<Z>2.3479461669921875</Z>
-					</Point>
-					<Point>
-						<X>297.9953619092412</X>
-						<Y>-32.17822875769343</Y>
-						<Z>2.3479461669921875</Z>
-					</Point>
-					<Point>
-						<X>297.9953619092412</X>
-						<Y>-32.17822875769343</Y>
-						<Z>2.3479461669921875</Z>
-					</Point>
-					<Point>
-						<X>294.5027016320819</X>
-						<Y>-26.94028148544021</Y>
-						<Z>2.2193145751953125</Z>
-					</Point>
-					<Point>
-						<X>294.5027016320819</X>
-						<Y>-26.94028148544021</Y>
-						<Z>2.2193145751953125</Z>
-					</Point>
-					<Point>
-						<X>294.5027016320819</X>
-						<Y>-26.94028148544021</Y>
-						<Z>2.2193145751953125</Z>
-					</Point>
-					<Point>
-						<X>290.3139258918527</X>
-						<Y>-22.241021468071267</Y>
-						<Z>2.0821685791015625</Z>
-					</Point>
-					<Point>
-						<X>290.3139258918527</X>
-						<Y>-22.241021468071267</Y>
-						<Z>2.0821685791015625</Z>
-					</Point>
-					<Point>
-						<X>290.3139258918527</X>
-						<Y>-22.241021468071267</Y>
-						<Z>2.0821685791015625</Z>
-					</Point>
-					<Point>
-						<X>283.955637666455</X>
-						<Y>-16.543704049661756</Y>
-						<Z>1.9248199462890625</Z>
-					</Point>
-					<Point>
-						<X>283.955637666455</X>
-						<Y>-16.543704049661756</Y>
-						<Z>1.9248199462890625</Z>
-					</Point>
-					<Point>
-						<X>283.955637666455</X>
-						<Y>-16.543704049661756</Y>
-						<Z>1.9248199462890625</Z>
-					</Point>
-					<Point>
-						<X>278.6840512103372</X>
-						<Y>-12.926990811014548</Y>
-						<Z>1.7783966064453125</Z>
-					</Point>
-					<Point>
-						<X>278.6840512103372</X>
-						<Y>-12.926990811014548</Y>
-						<Z>1.7783966064453125</Z>
-					</Point>
-					<Point>
-						<X>278.6840512103372</X>
-						<Y>-12.926990811014548</Y>
-						<Z>1.7783966064453125</Z>
-					</Point>
-					<Point>
-						<X>273.2597525880119</X>
-						<Y>-10.003539862576872</Y>
-						<Z>1.6826629638671875</Z>
-					</Point>
-					<Point>
-						<X>273.2597525880119</X>
-						<Y>-10.003539862576872</Y>
-						<Z>1.6826629638671875</Z>
-					</Point>
-					<Point>
-						<X>273.2597525880119</X>
-						<Y>-10.003539862576872</Y>
-						<Z>1.6826629638671875</Z>
-					</Point>
-					<Point>
-						<X>265.58745023960364</X>
-						<Y>-7.468269726028666</Y>
-						<Z>1.5124969482421875</Z>
-					</Point>
-					<Point>
-						<X>265.58745023960364</X>
-						<Y>-7.468269726028666</Y>
-						<Z>1.5124969482421875</Z>
-					</Point>
-					<Point>
-						<X>265.58745023960364</X>
-						<Y>-7.468269726028666</Y>
-						<Z>1.5124969482421875</Z>
-					</Point>
-					<Point>
-						<X>257.60648754819704</X>
-						<Y>-5.551622728817165</Y>
-						<Z>1.3648529052734375</Z>
-					</Point>
-					<Point>
-						<X>257.60648754819704</X>
-						<Y>-5.551622728817165</Y>
-						<Z>1.3648529052734375</Z>
-					</Point>
-					<Point>
-						<X>257.60648754819704</X>
-						<Y>-5.551622728817165</Y>
-						<Z>1.3648529052734375</Z>
-					</Point>
-					<Point>
-						<X>248.54484327505634</X>
-						<Y>-4.559524830314331</Y>
-						<Z>1.2054290771484375</Z>
-					</Point>
-					<Point>
-						<X>248.54484327505634</X>
-						<Y>-4.559524830314331</Y>
-						<Z>1.2054290771484375</Z>
-					</Point>
-					<Point>
-						<X>248.54484327505634</X>
-						<Y>-4.559524830314331</Y>
-						<Z>1.2054290771484375</Z>
-					</Point>
-					<Point>
-						<X>237.8541480871645</X>
-						<Y>-4.032494330196641</Y>
-						<Z>1.1118011474609375</Z>
-					</Point>
-					<Point>
-						<X>237.8541480871645</X>
-						<Y>-4.032494330196641</Y>
-						<Z>1.1118011474609375</Z>
-					</Point>
-					<Point>
-						<X>237.8541480871645</X>
-						<Y>-4.032494330196641</Y>
-						<Z>1.1118011474609375</Z>
-					</Point>
-					<Point>
-						<X>181.2330241722375</X>
-						<Y>-3.1819569158833474</Y>
-						<Z>0.673370361328125</Z>
-					</Point>
-					<Point>
-						<X>181.2330241722375</X>
-						<Y>-3.1819569158833474</Y>
-						<Z>0.673370361328125</Z>
-					</Point>
-					<Point>
-						<X>181.2330241722375</X>
-						<Y>-3.1819569158833474</Y>
-						<Z>0.673370361328125</Z>
-					</Point>
-					<Point>
-						<X>124.38248196920904</X>
-						<Y>-2.205585841787979</Y>
-						<Z>0.578277587890625</Z>
-					</Point>
-					<Point>
-						<X>124.38248196920904</X>
-						<Y>-2.205585841787979</Y>
-						<Z>0.578277587890625</Z>
-					</Point>
-					<Point>
-						<X>124.38248196920904</X>
-						<Y>-2.205585841787979</Y>
-						<Z>0.578277587890625</Z>
-					</Point>
-					<Point>
-						<X>79.40948414243758</X>
-						<Y>-1.439231556490995</Y>
-						<Z>0.526214599609375</Z>
-					</Point>
-					<Point>
-						<X>79.40948414243758</X>
-						<Y>-1.439231556490995</Y>
-						<Z>0.526214599609375</Z>
-					</Point>
-					<Point>
-						<X>79.40948414243758</X>
-						<Y>-1.439231556490995</Y>
-						<Z>0.526214599609375</Z>
-					</Point>
-					<Point>
-						<X>0</X>
-						<Y>0</Y>
-						<Z>0</Z>
-					</Point>
-					<Point>
-						<X>0</X>
-						<Y>0</Y>
-						<Z>0</Z>
-					</Point>
-					<Point>
-						<X>0</X>
-						<Y>0</Y>
-						<Z>0</Z>
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
@@ -51617,226 +51700,936 @@
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796250472052</Id>
+						<Name><![CDATA[southBulkLoadPos]]></Name>
+						<X>7687</X>
+						<Y>-5201</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796250472055</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250472054</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>91.0</Offset>
+						<EmbeddedObject>
+							<Id>1796250472055</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796250472054</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
+			</RailTrack>
+			<RailroadSwitch>
+				<Id>1796252999031</Id>
+				<Name><![CDATA[railwaySwitch113]]></Name>
+				<X>7008.7080095003475</X>
+				<Y>-5083.61109466583</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>64.43057250976562</Z>
+				<RailroadSwitchType>ALL_TO_ALL</RailroadSwitchType>
+			</RailroadSwitch>
+			<RailTrack SourceId="1796252999031" TargetId="1792791031667">
+				<Id>1796253002535</Id>
+				<Name><![CDATA[osmRail0188]]></Name>
+				<X>7008.7080095003475</X>
+				<Y>-5083.61109466583</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>64.43057250976562</Z>
+				<LineColor>-16777216</LineColor>
+				<LineMaterial>null</LineMaterial>
+				<LineWidth>1</LineWidth>
+				<PathType>railroad</PathType>
+				<Width Class="UnitValue">
+					<Value Class="Double">1.5</Value>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Width>
+				<Points>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>11.24589170984109</X>
+						<Y>-11.936579177738167</Y>
+						<Z>-0.047210693359375</Z>
+					</Point>
+					<Point>
+						<X>11.24589170984109</X>
+						<Y>-11.936579177738167</Y>
+						<Z>-0.047210693359375</Z>
+					</Point>
+					<Point>
+						<X>11.24589170984109</X>
+						<Y>-11.936579177738167</Y>
+						<Z>-0.047210693359375</Z>
+					</Point>
+					<Point>
+						<X>18.692998675411218</X>
+						<Y>-19.55895313655492</Y>
+						<Z>0.511199951171875</Z>
+					</Point>
+					<Point>
+						<X>18.692998675411218</X>
+						<Y>-19.55895313655492</Y>
+						<Z>0.511199951171875</Z>
+					</Point>
+					<Point>
+						<X>18.692998675411218</X>
+						<Y>-19.55895313655492</Y>
+						<Z>0.511199951171875</Z>
+					</Point>
+					<Point>
+						<X>22.64632761022949</X>
+						<Y>-22.947087843436748</Y>
+						<Z>0.550689697265625</Z>
+					</Point>
+					<Point>
+						<X>22.64632761022949</X>
+						<Y>-22.947087843436748</Y>
+						<Z>0.550689697265625</Z>
+					</Point>
+					<Point>
+						<X>22.64632761022949</X>
+						<Y>-22.947087843436748</Y>
+						<Z>0.550689697265625</Z>
+					</Point>
+					<Point>
+						<X>25.36023171560373</X>
+						<Y>-24.947929496178403</Y>
+						<Z>0.61676025390625</Z>
+					</Point>
+					<Point>
+						<X>25.36023171560373</X>
+						<Y>-24.947929496178403</Y>
+						<Z>0.61676025390625</Z>
+					</Point>
+					<Point>
+						<X>25.36023171560373</X>
+						<Y>-24.947929496178403</Y>
+						<Z>0.61676025390625</Z>
+					</Point>
+					<Point>
+						<X>29.468104795232648</X>
+						<Y>-27.332327851792797</Y>
+						<Z>0.569305419921875</Z>
+					</Point>
+					<Point>
+						<X>29.468104795232648</X>
+						<Y>-27.332327851792797</Y>
+						<Z>0.569305419921875</Z>
+					</Point>
+					<Point>
+						<X>29.468104795232648</X>
+						<Y>-27.332327851792797</Y>
+						<Z>0.569305419921875</Z>
+					</Point>
+					<Point>
+						<X>35.43529633838625</X>
+						<Y>-30.17731756903231</Y>
+						<Z>0.5721435546875</Z>
+					</Point>
+					<Point>
+						<X>35.43529633838625</X>
+						<Y>-30.17731756903231</Y>
+						<Z>0.5721435546875</Z>
+					</Point>
+					<Point>
+						<X>35.43529633838625</X>
+						<Y>-30.17731756903231</Y>
+						<Z>0.5721435546875</Z>
+					</Point>
+					<Point>
+						<X>41.16981236776337</X>
+						<Y>-32.09946495271288</Y>
+						<Z>0.65850830078125</Z>
+					</Point>
+					<Point>
+						<X>41.16981236776337</X>
+						<Y>-32.09946495271288</Y>
+						<Z>0.65850830078125</Z>
+					</Point>
+					<Point>
+						<X>41.16981236776337</X>
+						<Y>-32.09946495271288</Y>
+						<Z>0.65850830078125</Z>
+					</Point>
+					<Point>
+						<X>46.43817614328873</X>
+						<Y>-33.326389251393266</Y>
+						<Z>0.7066650390625</Z>
+					</Point>
+					<Point>
+						<X>46.43817614328873</X>
+						<Y>-33.326389251393266</Y>
+						<Z>0.7066650390625</Z>
+					</Point>
+					<Point>
+						<X>46.43817614328873</X>
+						<Y>-33.326389251393266</Y>
+						<Z>0.7066650390625</Z>
+					</Point>
+					<Point>
+						<X>52.71238211370655</X>
+						<Y>-34.31917813536711</Y>
+						<Z>0.75299072265625</Z>
+					</Point>
+					<Point>
+						<X>52.71238211370655</X>
+						<Y>-34.31917813536711</Y>
+						<Z>0.75299072265625</Z>
+					</Point>
+					<Point>
+						<X>52.71238211370655</X>
+						<Y>-34.31917813536711</Y>
+						<Z>0.75299072265625</Z>
+					</Point>
+					<Point>
+						<X>60.45739803831384</X>
+						<Y>-34.84992651781067</Y>
+						<Z>0.806243896484375</Z>
+					</Point>
+					<Point>
+						<X>60.45739803831384</X>
+						<Y>-34.84992651781067</Y>
+						<Z>0.806243896484375</Z>
+					</Point>
+					<Point>
+						<X>60.45739803831384</X>
+						<Y>-34.84992651781067</Y>
+						<Z>0.806243896484375</Z>
+					</Point>
+					<Point>
+						<X>67.4293562451785</X>
+						<Y>-34.84109288977925</Y>
+						<Z>0.8447265625</Z>
+					</Point>
+					<Point>
+						<X>67.4293562451785</X>
+						<Y>-34.84109288977925</Y>
+						<Z>0.8447265625</Z>
+					</Point>
+					<Point>
+						<X>67.4293562451785</X>
+						<Y>-34.84109288977925</Y>
+						<Z>0.8447265625</Z>
+					</Point>
+					<Point>
+						<X>73.85716108635825</X>
+						<Y>-34.06228558626026</Y>
+						<Z>0.899139404296875</Z>
+					</Point>
+					<Point>
+						<X>73.85716108635825</X>
+						<Y>-34.06228558626026</Y>
+						<Z>0.899139404296875</Z>
+					</Point>
+					<Point>
+						<X>73.85716108635825</X>
+						<Y>-34.06228558626026</Y>
+						<Z>0.899139404296875</Z>
+					</Point>
+					<Point>
+						<X>81.21192607046396</X>
+						<Y>-32.27877883031033</Y>
+						<Z>0.87823486328125</Z>
+					</Point>
+					<Point>
+						<X>81.21192607046396</X>
+						<Y>-32.27877883031033</Y>
+						<Z>0.87823486328125</Z>
+					</Point>
+					<Point>
+						<X>81.21192607046396</X>
+						<Y>-32.27877883031033</Y>
+						<Z>0.87823486328125</Z>
+					</Point>
+					<Point>
+						<X>87.25037601926306</X>
+						<Y>-29.8815131977899</Y>
+						<Z>0.813140869140625</Z>
+					</Point>
+					<Point>
+						<X>87.25037601926306</X>
+						<Y>-29.8815131977899</Y>
+						<Z>0.813140869140625</Z>
+					</Point>
+					<Point>
+						<X>87.25037601926306</X>
+						<Y>-29.8815131977899</Y>
+						<Z>0.813140869140625</Z>
+					</Point>
+					<Point>
+						<X>92.66954019441619</X>
+						<Y>-27.09969943226315</Y>
+						<Z>0.734375</Z>
+					</Point>
+					<Point>
+						<X>92.66954019441619</X>
+						<Y>-27.09969943226315</Y>
+						<Z>0.734375</Z>
+					</Point>
+					<Point>
+						<X>92.66954019441619</X>
+						<Y>-27.09969943226315</Y>
+						<Z>0.734375</Z>
+					</Point>
+					<Point>
+						<X>97.15771582724119</X>
+						<Y>-23.930951392510906</Y>
+						<Z>0.654541015625</Z>
+					</Point>
+					<Point>
+						<X>97.15771582724119</X>
+						<Y>-23.930951392510906</Y>
+						<Z>0.654541015625</Z>
+					</Point>
+					<Point>
+						<X>97.15771582724119</X>
+						<Y>-23.930951392510906</Y>
+						<Z>0.654541015625</Z>
+					</Point>
+					<Point>
+						<X>101.64542528032325</X>
+						<Y>-20.379644162370823</Y>
+						<Z>0.5810546875</Z>
+					</Point>
+					<Point>
+						<X>101.64542528032325</X>
+						<Y>-20.379644162370823</Y>
+						<Z>0.5810546875</Z>
+					</Point>
+					<Point>
+						<X>101.64542528032325</X>
+						<Y>-20.379644162370823</Y>
+						<Z>0.5810546875</Z>
+					</Point>
+					<Point>
+						<X>106.05397012575122</X>
+						<Y>-15.824895161669701</Y>
+						<Z>0.481048583984375</Z>
+					</Point>
+					<Point>
+						<X>106.05397012575122</X>
+						<Y>-15.824895161669701</Y>
+						<Z>0.481048583984375</Z>
+					</Point>
+					<Point>
+						<X>106.05397012575122</X>
+						<Y>-15.824895161669701</Y>
+						<Z>0.481048583984375</Z>
+					</Point>
+					<Point>
+						<X>109.45609128239448</X>
+						<Y>-11.041314258007333</Y>
+						<Z>0.39923095703125</Z>
+					</Point>
+					<Point>
+						<X>109.45609128239448</X>
+						<Y>-11.041314258007333</Y>
+						<Z>0.39923095703125</Z>
+					</Point>
+					<Point>
+						<X>109.45609128239448</X>
+						<Y>-11.041314258007333</Y>
+						<Z>0.39923095703125</Z>
+					</Point>
+					<Point>
+						<X>112.54814277222613</X>
+						<Y>-5.717538859928027</Y>
+						<Z>0.302734375</Z>
+					</Point>
+					<Point>
+						<X>112.54814277222613</X>
+						<Y>-5.717538859928027</Y>
+						<Z>0.302734375</Z>
+					</Point>
+					<Point>
+						<X>112.54814277222613</X>
+						<Y>-5.717538859928027</Y>
+						<Z>0.302734375</Z>
+					</Point>
+					<Point>
+						<X>114.94155191180471</X>
+						<Y>-0.7023556309286505</Y>
+						<Z>0.214996337890625</Z>
+					</Point>
+					<Point>
+						<X>114.94155191180471</X>
+						<Y>-0.7023556309286505</Y>
+						<Z>0.214996337890625</Z>
+					</Point>
+					<Point>
+						<X>114.94155191180471</X>
+						<Y>-0.7023556309286505</Y>
+						<Z>0.214996337890625</Z>
+					</Point>
+					<Point>
+						<X>116.48552819633915</X>
+						<Y>3.6159370337845758</Y>
+						<Z>0.162994384765625</Z>
+					</Point>
+					<Point>
+						<X>116.48552819633915</X>
+						<Y>3.6159370337845758</Y>
+						<Z>0.162994384765625</Z>
+					</Point>
+					<Point>
+						<X>116.48552819633915</X>
+						<Y>3.6159370337845758</Y>
+						<Z>0.162994384765625</Z>
+					</Point>
+					<Point>
+						<X>118.33575459037093</X>
+						<Y>10.482293891953304</Y>
+						<Z>0.14263916015625</Z>
+					</Point>
+					<Point>
+						<X>118.33575459037093</X>
+						<Y>10.482293891953304</Y>
+						<Z>0.14263916015625</Z>
+					</Point>
+					<Point>
+						<X>118.33575459037093</X>
+						<Y>10.482293891953304</Y>
+						<Z>0.14263916015625</Z>
+					</Point>
+					<Point>
+						<X>121.34255694523745</X>
+						<Y>21.7413067627931</Y>
+						<Z>-0.06719970703125</Z>
+					</Point>
+					<Point>
+						<X>121.34255694523745</X>
+						<Y>21.7413067627931</Y>
+						<Z>-0.06719970703125</Z>
+					</Point>
+					<Point>
+						<X>121.34255694523745</X>
+						<Y>21.7413067627931</Y>
+						<Z>-0.06719970703125</Z>
+					</Point>
+					<Point>
+						<X>122.80547091604967</X>
+						<Y>28.607178087113425</Y>
+						<Z>-0.28265380859375</Z>
+					</Point>
+					<Point>
+						<X>122.80547091604967</X>
+						<Y>28.607178087113425</Y>
+						<Z>-0.28265380859375</Z>
+					</Point>
+					<Point>
+						<X>122.80547091604967</X>
+						<Y>28.607178087113425</Y>
+						<Z>-0.28265380859375</Z>
+					</Point>
+					<Point>
+						<X>123.34053160090116</X>
+						<Y>35.1614063589368</Y>
+						<Z>-0.43408203125</Z>
+					</Point>
+					<Point>
+						<X>123.34053160090116</X>
+						<Y>35.1614063589368</Y>
+						<Z>-0.43408203125</Z>
+					</Point>
+					<Point>
+						<X>123.34053160090116</X>
+						<Y>35.1614063589368</Y>
+						<Z>-0.43408203125</Z>
+					</Point>
+					<Point>
+						<X>123.25485551950987</X>
+						<Y>41.404373515048064</Y>
+						<Z>-0.5933837890625</Z>
+					</Point>
+					<Point>
+						<X>123.25485551950987</X>
+						<Y>41.404373515048064</Y>
+						<Z>-0.5933837890625</Z>
+					</Point>
+					<Point>
+						<X>123.25485551950987</X>
+						<Y>41.404373515048064</Y>
+						<Z>-0.5933837890625</Z>
+					</Point>
+					<Point>
+						<X>122.16203896037769</X>
+						<Y>48.41954364895355</Y>
+						<Z>-0.7386474609375</Z>
+					</Point>
+					<Point>
+						<X>122.16203896037769</X>
+						<Y>48.41954364895355</Y>
+						<Z>-0.7386474609375</Z>
+					</Point>
+					<Point>
+						<X>122.16203896037769</X>
+						<Y>48.41954364895355</Y>
+						<Z>-0.7386474609375</Z>
+					</Point>
+					<Point>
+						<X>120.83888029531226</X>
+						<Y>52.65941975568421</Y>
+						<Z>-0.845916748046875</Z>
+					</Point>
+					<Point>
+						<X>120.83888029531226</X>
+						<Y>52.65941975568421</Y>
+						<Z>-0.845916748046875</Z>
+					</Point>
+					<Point>
+						<X>120.83888029531226</X>
+						<Y>52.65941975568421</Y>
+						<Z>-0.845916748046875</Z>
+					</Point>
+					<Point>
+						<X>118.43025423430663</X>
+						<Y>59.82819791371003</Y>
+						<Z>-0.9893798828125</Z>
+					</Point>
+					<Point>
+						<X>118.43025423430663</X>
+						<Y>59.82819791371003</Y>
+						<Z>-0.9893798828125</Z>
+					</Point>
+					<Point>
+						<X>118.43025423430663</X>
+						<Y>59.82819791371003</Y>
+						<Z>-0.9893798828125</Z>
+					</Point>
+					<Point>
+						<X>116.09974676198908</X>
+						<Y>64.98997259454336</Y>
+						<Z>-1.03564453125</Z>
+					</Point>
+					<Point>
+						<X>116.09974676198908</X>
+						<Y>64.98997259454336</Y>
+						<Z>-1.03564453125</Z>
+					</Point>
+					<Point>
+						<X>116.09974676198908</X>
+						<Y>64.98997259454336</Y>
+						<Z>-1.03564453125</Z>
+					</Point>
+					<Point>
+						<X>112.60708648482978</X>
+						<Y>70.22791986679658</Y>
+						<Z>-1.164276123046875</Z>
+					</Point>
+					<Point>
+						<X>112.60708648482978</X>
+						<Y>70.22791986679658</Y>
+						<Z>-1.164276123046875</Z>
+					</Point>
+					<Point>
+						<X>112.60708648482978</X>
+						<Y>70.22791986679658</Y>
+						<Z>-1.164276123046875</Z>
+					</Point>
+					<Point>
+						<X>108.4183107446006</X>
+						<Y>74.92717988416553</Y>
+						<Z>-1.301422119140625</Z>
+					</Point>
+					<Point>
+						<X>108.4183107446006</X>
+						<Y>74.92717988416553</Y>
+						<Z>-1.301422119140625</Z>
+					</Point>
+					<Point>
+						<X>108.4183107446006</X>
+						<Y>74.92717988416553</Y>
+						<Z>-1.301422119140625</Z>
+					</Point>
+					<Point>
+						<X>102.0600225192029</X>
+						<Y>80.62449730257504</Y>
+						<Z>-1.458770751953125</Z>
+					</Point>
+					<Point>
+						<X>102.0600225192029</X>
+						<Y>80.62449730257504</Y>
+						<Z>-1.458770751953125</Z>
+					</Point>
+					<Point>
+						<X>102.0600225192029</X>
+						<Y>80.62449730257504</Y>
+						<Z>-1.458770751953125</Z>
+					</Point>
+					<Point>
+						<X>96.7884360630851</X>
+						<Y>84.24121054122224</Y>
+						<Z>-1.605194091796875</Z>
+					</Point>
+					<Point>
+						<X>96.7884360630851</X>
+						<Y>84.24121054122224</Y>
+						<Z>-1.605194091796875</Z>
+					</Point>
+					<Point>
+						<X>96.7884360630851</X>
+						<Y>84.24121054122224</Y>
+						<Z>-1.605194091796875</Z>
+					</Point>
+					<Point>
+						<X>91.3641374407598</X>
+						<Y>87.16466148965992</Y>
+						<Z>-1.700927734375</Z>
+					</Point>
+					<Point>
+						<X>91.3641374407598</X>
+						<Y>87.16466148965992</Y>
+						<Z>-1.700927734375</Z>
+					</Point>
+					<Point>
+						<X>91.3641374407598</X>
+						<Y>87.16466148965992</Y>
+						<Z>-1.700927734375</Z>
+					</Point>
+					<Point>
+						<X>83.69183509235154</X>
+						<Y>89.69993162620813</Y>
+						<Z>-1.87109375</Z>
+					</Point>
+					<Point>
+						<X>83.69183509235154</X>
+						<Y>89.69993162620813</Y>
+						<Z>-1.87109375</Z>
+					</Point>
+					<Point>
+						<X>83.69183509235154</X>
+						<Y>89.69993162620813</Y>
+						<Z>-1.87109375</Z>
+					</Point>
+					<Point>
+						<X>75.71087240094494</X>
+						<Y>91.61657862341963</Y>
+						<Z>-2.01873779296875</Z>
+					</Point>
+					<Point>
+						<X>75.71087240094494</X>
+						<Y>91.61657862341963</Y>
+						<Z>-2.01873779296875</Z>
+					</Point>
+					<Point>
+						<X>75.71087240094494</X>
+						<Y>91.61657862341963</Y>
+						<Z>-2.01873779296875</Z>
+					</Point>
+					<Point>
+						<X>66.64922812780424</X>
+						<Y>92.60867652192246</Y>
+						<Z>-2.17816162109375</Z>
+					</Point>
+					<Point>
+						<X>66.64922812780424</X>
+						<Y>92.60867652192246</Y>
+						<Z>-2.17816162109375</Z>
+					</Point>
+					<Point>
+						<X>66.64922812780424</X>
+						<Y>92.60867652192246</Y>
+						<Z>-2.17816162109375</Z>
+					</Point>
+					<Point>
+						<X>55.9585329399124</X>
+						<Y>93.13570702204015</Y>
+						<Z>-2.27178955078125</Z>
+					</Point>
+					<Point>
+						<X>55.9585329399124</X>
+						<Y>93.13570702204015</Y>
+						<Z>-2.27178955078125</Z>
+					</Point>
+					<Point>
+						<X>55.9585329399124</X>
+						<Y>93.13570702204015</Y>
+						<Z>-2.27178955078125</Z>
+					</Point>
+					<Point>
+						<X>-0.6625909750146093</X>
+						<Y>93.98624443635345</Y>
+						<Z>-2.7102203369140625</Z>
+					</Point>
+					<Point>
+						<X>-0.6625909750146093</X>
+						<Y>93.98624443635345</Y>
+						<Z>-2.7102203369140625</Z>
+					</Point>
+					<Point>
+						<X>-0.6625909750146093</X>
+						<Y>93.98624443635345</Y>
+						<Z>-2.7102203369140625</Z>
+					</Point>
+					<Point>
+						<X>-57.51313317804306</X>
+						<Y>94.96261551044881</Y>
+						<Z>-2.8053131103515625</Z>
+					</Point>
+					<Point>
+						<X>-57.51313317804306</X>
+						<Y>94.96261551044881</Y>
+						<Z>-2.8053131103515625</Z>
+					</Point>
+					<Point>
+						<X>-57.51313317804306</X>
+						<Y>94.96261551044881</Y>
+						<Z>-2.8053131103515625</Z>
+					</Point>
+					<Point>
+						<X>-102.48613100481452</X>
+						<Y>95.7289697957458</Y>
+						<Z>-2.8573760986328125</Z>
+					</Point>
+					<Point>
+						<X>-102.48613100481452</X>
+						<Y>95.7289697957458</Y>
+						<Z>-2.8573760986328125</Z>
+					</Point>
+					<Point>
+						<X>-102.48613100481452</X>
+						<Y>95.7289697957458</Y>
+						<Z>-2.8573760986328125</Z>
+					</Point>
+					<Point>
+						<X>-181.8956151472521</X>
+						<Y>97.16820135223679</Y>
+						<Z>-3.3835906982421875</Z>
+					</Point>
+					<Point>
+						<X>-181.8956151472521</X>
+						<Y>97.16820135223679</Y>
+						<Z>-3.3835906982421875</Z>
+					</Point>
+					<Point>
+						<X>-181.8956151472521</X>
+						<Y>97.16820135223679</Y>
+						<Z>-3.3835906982421875</Z>
+					</Point>
+				</Points>
+				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796252952033</Id>
+						<Name><![CDATA[teardropBulkPos]]></Name>
+						<X>7125</X>
+						<Y>-5075</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796252952036</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796252952035</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>151.97627558134</Offset>
+						<EmbeddedObject>
+							<Id>1796252952036</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796252952035</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 		</Presentation>
 	</Railyard>
-	<Control Type="Button">
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Id>1795471976824</Id>
-		<Name><![CDATA[button1]]></Name>
-		<X>1969</X>
-		<Y>1850</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<BasicProperties Width="100" Height="30">
-			<EmbeddedIcon>false</EmbeddedIcon>
-			<TextColor>-16777216</TextColor>
-			<Enabled>true</Enabled>
-			<ActionCode>//function();
-trainSource.inject();</ActionCode>
-		</BasicProperties>
-		<ExtendedProperties>
-			<Font Name="Dialog" Size="11" Style="0"/>
-			<LabelText>inject</LabelText>
-		</ExtendedProperties>
-	</Control>
-	<Rectangle>
-		<Id>1795471976828</Id>
-		<Name><![CDATA[rectangle]]></Name>
-		<X>1740</X>
-		<Y>-6300</Y>
-		<Label>
-			<X>10</X>
-			<Y>10</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<Lock>true</Lock>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<OnClickCode>for(ShapeOval oval : ovals){
-	oval.setX(-100);
-	oval.setY(-100);
-}
-for(ShapeText text : texts){
-	text.setX(-100);
-	text.setY(-100);
-}
-
-i_oval=0;
-
-clickx = clickx+self.getX();
-clicky = clicky+self.getY();
-
-ShapeOval oval = ovals.get(ovals.size()-1);
-oval.setX(clickx);
-oval.setY(clicky);
-
-if(cursorState.equals("Select Train")){
-	railCar.jumpTo(clickx, clicky, 0);
-	RailCar rc = railCar.getNearestAgent(railCars);
-	railCar.jumpTo(0, 0, 0);
-	
-	targetTrain = rc.myGetTrain();
-	for(int i=0; i &lt; targetTrain.size(); i++){
-	
-		targetTrain.myGetCar(i).highlightCar(true, Color.green);
-	
-	}
-	cursorState="Train Selected";
-}
-else if(cursorState.equals("Train Selected")){
-
-
-	List&lt;RailwayTrack&gt; tracks = railwayNetwork.getTracks();
-	double minDistance = infinity;
-	RailwayTrack closestTrack = null;
-	Point bestPoint = new Point();
-	for(int i=0; i &lt;  tracks.size(); i++){
-		Point p = new Point();
-		double distance = tracks.get(i).getNearestPoint(clickx, clicky, 0, p);
-		ShapeOval marker = ovals.get(i_oval++);
-		marker.setX(p.getX());
-		marker.setY(p.getY());
-		
-		ShapeText t = texts.get(i_oval-1);
-		t.setX(p.getX());
-		t.setY(p.getY());
-		t.setText(String.format("%d", i));
-		
-		if(distance &lt; minDistance){
-			closestTrack=tracks.get(i);
-			minDistance = distance;
-			bestPoint = p;
-		}
-	}
-	
-	
-	if(closestTrack!=null){
-		double bestOffsetDistanceToPoint = infinity;
-		double bestSumOffset = 0;
-		double sumSegmentOffsets = 0;
-		Position bestP = new Position();
-		for(int i=0; i &lt; closestTrack.getSegmentCount(); i++){
-			try{
-				double offset = closestTrack.getSegment(i).getOffsetOfPoint(bestPoint.getX(), bestPoint.getY());
-				offset = toLengthUnits(offset, METER);
-				Position p = closestTrack.getPositionAtOffset(toPixels(sumSegmentOffsets+offset, METER), new Position());
-				
-				/*
-				double offset = closestTrack.getSegment(i).getOffsetOfPoint(bestPoint.getX(), bestPoint.getY());
-				offset = toLengthUnits(offset, METER);
-				sumSegmentOffsets+=offset;
-				Position p = closestTrack.getPositionAtOffset(toPixels(sumSegmentOffsets, METER), new Position());
-				if(p.distance(bestPoint) &lt; bestOffsetDistanceToPoint){
-					bestP=p;
-					bestSumOffset=sumSegmentOffsets;
-					bestOffsetDistanceToPoint = p.distance(bestPoint);
-				}
-				*/
-				//the issue is that the distance to the point is not being evaluated as the actual offset distance
-				
-				traceln("Seg: %d, SegLength: %f, P:(%f,%f), BestP:(%f,%f), dist:%f, bestDist: %f, offset: %f, sumSegOffsets: %f, bestSumOffset: %f", i, toLengthUnits(closestTrack.getSegment(i).length(),METER), p.getX(), p.getY(), bestP.getX(),bestP.getY(), p.distance(bestPoint), bestOffsetDistanceToPoint, offset, sumSegmentOffsets, bestSumOffset);
-				
-				ShapeOval marker = ovals.get(i_oval++);
-				marker.setX(p.getX());
-				marker.setY(p.getY());
-				marker.setFillColor(Color.red);
-				
-				ShapeText t = texts.get(i_oval-1);
-				t.setX(p.getX());
-				t.setY(p.getY());
-				t.setText(String.format("%d", i));
-				
-				if(p.distance(bestPoint) &gt; .1){
-					sumSegmentOffsets+=toLengthUnits(closestTrack.getSegment(i).length(),METER);
-				}else{
-					bestP=p;
-					bestSumOffset=sumSegmentOffsets+offset;
-					break;
-				}
-			}catch(Exception e){
-				error(e.toString());
-			}
-		}
-		ShapeOval marker = ovals.get(i_oval++);
-		marker.setX(bestP.getX());
-		marker.setY(bestP.getY());
-		marker.setFillColor(Color.blue);
-		marker.setZHeight(.2);
-		
-		trainAutoMove.setNewTarget(targetTrain, closestTrack, bestSumOffset);
-		
-	}
-}
-/*
-RailCar closestRailCar = null;
-
-for(RailCar aRailCar : railCars){
-	if dist
-}
-*/</OnClickCode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<ZHeight>10</ZHeight>
-		<LineWidth>1</LineWidth>
-		<LineColor>-16777216</LineColor>
-		<LineMaterial>null</LineMaterial>
-		<LineStyle>SOLID</LineStyle>
-		<Width>6120</Width>
-		<Height>5600</Height>
-		<Rotation>0.0</Rotation>
-		<FillColor>50331647</FillColor>
-		<FillMaterial>null</FillMaterial>
-	</Rectangle>
-	<EmbeddedObjectPresentation>
-		<Id>1795551216360</Id>
-		<Name><![CDATA[trainAutoMove1_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1795551436244</Id>
-		<Name><![CDATA[trainAutoMove4_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
 </Presentation>
