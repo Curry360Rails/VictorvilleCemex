@@ -6,14 +6,15 @@
 	<AdditionalClassCode xmlns:al="http://anylogic.com"/>
 	<StartupCode><![CDATA[//presentation.getOwner().setAgentVisible(false);
 //presentation.getOwner().setVisible(true);
-
+/*TODO make a function of the below for getting presentation handle
 double pixelOffset=getOwner().getScale().toPixels(offset, METER);
 
 Position pos = new Position();
 pos=track.getPositionAtOffset(pixelOffset, pos);
 
 presentation.getOwner().setX(pos.getX());
-presentation.getOwner().setY(pos.getY());]]></StartupCode>
+presentation.getOwner().setY(pos.getY());
+*/]]></StartupCode>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1796329965710</Id>

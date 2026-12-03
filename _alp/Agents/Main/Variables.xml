@@ -116,7 +116,7 @@
 			<ElementClass>RailwayTrack</ElementClass>
 			<ValueElementClass>String</ValueElementClass>
 			<CollectionInitializer Class="CodeValue">
-				<Code><![CDATA[{ railwayTrack, osmRail0089, osmRail0041, osmRail0133, osmRail0074, storageInnerLoopTrack_2, storageInnerLoopTrack, storageOuterLoopTrack, osmRail0180, osmRail0184, osmRail0185, osmRail0070, osmRail0092, osmRail0129, osmRail0177, osmRail0189, osmRail0174, osmRail0175, osmRail0129, osmRail0128, osmRail0123, osmRail0129, osmRail0128, osmRail0123, osmRail0122, osmRail0071, osmRail0060, osmRail0099, osmRail0100, osmRail0098 }]]></Code>
+				<Code><![CDATA[{ railwayTrack, osmRail0089, osmRail0041, osmRail0133, osmRail0074, storageInnerLoopTrack_2, storageInnerLoopTrack, storageOuterLoopTrack, osmRail0180, osmRail0184, osmRail0185, osmRail0070, osmRail0092, osmRail0129, osmRail0177, osmRail0174, osmRail0175, osmRail0129, osmRail0128, osmRail0123, osmRail0129, osmRail0128, osmRail0123, osmRail0122, osmRail0071, osmRail0060, osmRail0099, osmRail0100, osmRail0098 }]]></Code>
 			</CollectionInitializer>
 		</Properties>
 	</Variable>

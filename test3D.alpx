@@ -90,24 +90,6 @@
 			<VersionBuild>5</VersionBuild>
 		</RequiredLibraryReference>
 		<RequiredLibraryReference>
-			<LibraryName>easyTrainCouple</LibraryName>
-			<VersionMajor>0</VersionMajor>
-			<VersionMinor>0</VersionMinor>
-			<VersionBuild>0</VersionBuild>
-		</RequiredLibraryReference>
-		<RequiredLibraryReference>
-			<LibraryName>easy_train_routing</LibraryName>
-			<VersionMajor>0</VersionMajor>
-			<VersionMinor>0</VersionMinor>
-			<VersionBuild>0</VersionBuild>
-		</RequiredLibraryReference>
-		<RequiredLibraryReference>
-			<LibraryName>train_load_unload_tests</LibraryName>
-			<VersionMajor>0</VersionMajor>
-			<VersionMinor>0</VersionMinor>
-			<VersionBuild>0</VersionBuild>
-		</RequiredLibraryReference>
-		<RequiredLibraryReference>
 			<LibraryName>com.anylogic.libraries.fluid</LibraryName>
 			<VersionMajor>2</VersionMajor>
 			<VersionMinor>0</VersionMinor>

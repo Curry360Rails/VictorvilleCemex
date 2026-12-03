@@ -127,14 +127,14 @@ in2_onEnter(myTrain2);]]></Code>
 					<EntityEmbeddedObject>
 						<Id>1790805543767</Id>
 						<ActiveObjectClass>
-							<PackageName>easyTrainCouple</PackageName>
+							<PackageName>test3d</PackageName>
 							<ClassName>Train</ClassName>
 						</ActiveObjectClass>
 						<GenericParameterSubstitute>
 							<GenericParameterSubstituteReference>
-								<PackageName>easyTrainCouple</PackageName>
+								<PackageName>test3d</PackageName>
 								<ClassName>Train</ClassName>
-								<ItemName>1790808307390</ItemName>
+								<ItemName>1796332177705</ItemName>
 							</GenericParameterSubstituteReference>
 						</GenericParameterSubstitute>
 						<Parameters/>
