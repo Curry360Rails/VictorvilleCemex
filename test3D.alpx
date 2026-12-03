@@ -83,6 +83,12 @@
 			<VersionMinor>0</VersionMinor>
 			<VersionBuild>0</VersionBuild>
 		</RequiredLibraryReference>
+		<RequiredLibraryReference>
+			<LibraryName>train_load_unload_tests</LibraryName>
+			<VersionMajor>0</VersionMajor>
+			<VersionMinor>0</VersionMinor>
+			<VersionBuild>0</VersionBuild>
+		</RequiredLibraryReference>
 	</Model>
 	<ConvertersApplied>
 		<Uuid>9f7858c9-b2c8-4ead-9244-fd08833f642b</Uuid>
