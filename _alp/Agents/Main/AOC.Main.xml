@@ -2,7 +2,10 @@
 <ActiveObjectClass>
 	<Id>1792597976181</Id>
 	<Name><![CDATA[Main]]></Name>
-	<StartupCode><![CDATA[traceln("len: %f, meters",osmRail0180.length(METER));
+	<StartupCode><![CDATA[TestTrain.runBrakingMathTests();
+RailCargoTests.run();
+
+traceln("len: %f, meters",osmRail0180.length(METER));
 
 RailwayTrack t = osmRail0180;
 
@@ -33,8 +36,7 @@ for(int i=0; i < 50; i++){
 	presentation.add(text);
 	text.setFont(new Font(Font.MONOSPACED, Font.CENTER_BASELINE, 10));
 	texts.add(text);
-}
-trainSource.inject();]]></StartupCode>
+}]]></StartupCode>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1792597976184</Id>

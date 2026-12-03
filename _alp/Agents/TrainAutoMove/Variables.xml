@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Variables>
+	<Variable Class="PlainVariable">
+		<Id>1796331468698</Id>
+		<Name><![CDATA[currentRoute]]></Name>
+		<X>1120</X>
+		<Y>520</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[GraphRoute]]></Type>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468700</Id>
+		<Name><![CDATA[routeTrackIndex]]></Name>
+		<X>1120</X>
+		<Y>560</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[int]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[0]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468702</Id>
+		<Name><![CDATA[targetOffset]]></Name>
+		<X>1120</X>
+		<Y>660</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[double]]></Type>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468704</Id>
+		<Name><![CDATA[targetTrack]]></Name>
+		<X>1120</X>
+		<Y>630</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[RailwayTrack]]></Type>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468706</Id>
+		<Name><![CDATA[targetTrackChanged]]></Name>
+		<X>1120</X>
+		<Y>600</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[boolean]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468708</Id>
+		<Name><![CDATA[debugMovement]]></Name>
+		<X>1400</X>
+		<Y>240</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[boolean]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[true]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468710</Id>
+		<Name><![CDATA[claimedDangerZone1]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>1210</X>
+		<Y>990</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[boolean]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468712</Id>
+		<Name><![CDATA[trainHoldingLock]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>880</X>
+		<Y>910</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[Train]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[null]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="PlainVariable">
+		<Id>1796331468714</Id>
+		<Name><![CDATA[sameTrackTarget]]></Name>
+		<X>1270</X>
+		<Y>520</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true"
+              Constant="false"
+              AccessType="public"
+              StaticVariable="false">
+			<Type><![CDATA[boolean]]></Type>
+			<InitialValue Class="CodeValue">
+				<Code><![CDATA[false]]></Code>
+			</InitialValue>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468973</Id>
+		<Name><![CDATA[isAtDestination_condition]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>50</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[boolean]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[agent]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468971</Id>
+				<Label><![CDATA[isAtDestination, Condition]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468977</Id>
+		<Name><![CDATA[isForward_condition]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>100</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[boolean]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[agent]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468975</Id>
+				<Label><![CDATA[isForward, Condition]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468981</Id>
+		<Name><![CDATA[plainTransfer_onAtEnter]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>150</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="ACTION">
+			<Type><![CDATA[void]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[agent]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468979</Id>
+				<Label><![CDATA[plainTransfer, On at enter]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468985</Id>
+		<Name><![CDATA[trainMoveBackward_onEnter]]></Name>
+		<Description><![CDATA[Code executed when the train enters the object.
+
+<b>Parameter:</b> 
+T train - the train.
+
+]]></Description>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>200</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="ACTION">
+			<Type><![CDATA[void]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468983</Id>
+				<Name><![CDATA[null]]></Name>
+				<Label><![CDATA[trainMoveBackward, On enter]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468989</Id>
+		<Name><![CDATA[trainMoveBackward_onExit]]></Name>
+		<Description><![CDATA[Code executed when the train exits the object.
+
+<b>Parameter:</b> 
+T train - the train. 
+]]></Description>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>250</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="ACTION">
+			<Type><![CDATA[void]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468987</Id>
+				<Name><![CDATA[null]]></Name>
+				<Label><![CDATA[trainMoveBackward, On exit]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468993</Id>
+		<Name><![CDATA[trainMoveBackward_targetOffset]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>300</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type/>
+			<UnitType>LENGTH</UnitType>
+			<UnitOfValue Class="LengthUnits">METER</UnitOfValue>
+			<SdArray>false</SdArray>
+			<DefaultValue Class="CodeUnitValue">
+				<Code/>
+				<Unit Class="LengthUnits">METER</Unit>
+			</DefaultValue>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<MethodArgument>
+				<Name><![CDATA[tracklength]]></Name>
+				<Type><![CDATA[double]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468991</Id>
+				<Label><![CDATA[trainMoveBackward, Offset on track]]></Label>
+				<EditorContolType>UNIT_EDITOR</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331468997</Id>
+		<Name><![CDATA[trainMoveBackward_targetTrack]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>350</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[RailwayTrack]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468995</Id>
+				<Label><![CDATA[trainMoveBackward, Railway track]]></Label>
+				<EditorContolType>ELEMENT_CHOOSER</EditorContolType>
+				<RequiredParameter>true</RequiredParameter>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469001</Id>
+		<Name><![CDATA[trainMoveForward_onEnter]]></Name>
+		<Description><![CDATA[Code executed when the train enters the object.
+
+<b>Parameter:</b> 
+T train - the train.
+
+]]></Description>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>400</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="ACTION">
+			<Type><![CDATA[void]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331468999</Id>
+				<Name><![CDATA[null]]></Name>
+				<Label><![CDATA[trainMoveForward, On enter]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469005</Id>
+		<Name><![CDATA[trainMoveForward_onExit]]></Name>
+		<Description><![CDATA[Code executed when the train exits the object.
+
+<b>Parameter:</b> 
+T train - the train. 
+]]></Description>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>450</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="ACTION">
+			<Type><![CDATA[void]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331469003</Id>
+				<Name><![CDATA[null]]></Name>
+				<Label><![CDATA[trainMoveForward, On exit]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469009</Id>
+		<Name><![CDATA[trainMoveForward_targetOffset]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>500</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type/>
+			<UnitType>LENGTH</UnitType>
+			<UnitOfValue Class="LengthUnits">METER</UnitOfValue>
+			<SdArray>false</SdArray>
+			<DefaultValue Class="CodeUnitValue">
+				<Code/>
+				<Unit Class="LengthUnits">METER</Unit>
+			</DefaultValue>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<MethodArgument>
+				<Name><![CDATA[tracklength]]></Name>
+				<Type><![CDATA[double]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331469007</Id>
+				<Label><![CDATA[trainMoveForward, Offset on track]]></Label>
+				<EditorContolType>UNIT_EDITOR</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469013</Id>
+		<Name><![CDATA[trainMoveForward_targetTrack]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>50</X>
+		<Y>550</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[RailwayTrack]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[train]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331469011</Id>
+				<Label><![CDATA[trainMoveForward, Railway track]]></Label>
+				<EditorContolType>ELEMENT_CHOOSER</EditorContolType>
+				<RequiredParameter>true</RequiredParameter>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469017</Id>
+		<Name><![CDATA[targetTrack_input]]></Name>
+		<X>320</X>
+		<Y>540</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[RailwayTrack]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[agent]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331469015</Id>
+				<Label><![CDATA[Destination Track]]></Label>
+				<EditorContolType>ELEMENT_CHOOSER</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="Parameter">
+		<Id>1796331469021</Id>
+		<Name><![CDATA[targetOffset_input]]></Name>
+		<X>320</X>
+		<Y>580</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="false" ModificatorType="DYNAMIC">
+			<Type><![CDATA[double]]></Type>
+			<UnitType>NONE</UnitType>
+			<SdArray>false</SdArray>
+			<MethodArgument>
+				<Name><![CDATA[agent]]></Name>
+				<Type><![CDATA[Train]]></Type>
+			</MethodArgument>
+			<ParameterEditor>
+				<Id>1796331469019</Id>
+				<Label><![CDATA[Destination Track Offset (METER)]]></Label>
+				<EditorContolType>TEXT_BOX</EditorContolType>
+				<MinSliderValue>0</MinSliderValue>
+				<MaxSliderValue>100</MaxSliderValue>
+				<DelimeterType>NO_DELIMETER</DelimeterType>
+			</ParameterEditor>
+		</Properties>
+	</Variable>
+	<Variable Class="CollectionVariable">
+		<Id>1796331468656</Id>
+		<Name><![CDATA[pausedTrainsAtDangerZone]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>880</X>
+		<Y>840</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true" AccessType="public" StaticVariable="false">
+			<CollectionClass>ArrayList</CollectionClass>
+			<ElementClass>Train</ElementClass>
+			<ValueElementClass>String</ValueElementClass>
+		</Properties>
+	</Variable>
+	<Variable Class="CollectionVariable">
+		<Id>1796331468658</Id>
+		<Name><![CDATA[pausedTrainsAtDangerZone1]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>1210</X>
+		<Y>1010</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Properties SaveInSnapshot="true" AccessType="public" StaticVariable="false">
+			<CollectionClass>ArrayList</CollectionClass>
+			<ElementClass>Train</ElementClass>
+			<ValueElementClass>String</ValueElementClass>
+		</Properties>
+	</Variable>
+</Variables>

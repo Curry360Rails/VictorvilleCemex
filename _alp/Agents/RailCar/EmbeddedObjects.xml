@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmbeddedObjects>
+	<EmbeddedObject>
+		<Id>1796332177609</Id>
+		<Name><![CDATA[tank]]></Name>
+		<X>740</X>
+		<Y>230</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>Tank</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>Tank</ClassName>
+				<ItemName>1412618001571</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[capacity]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[118]]></Code>
+					<Unit Class="AmountUnits">TON</Unit>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[initialAmount]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[0]]></Code>
+					<Unit Class="AmountUnits">TON</Unit>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[limitRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[maxRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[customPriority]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[priorityOutCustom]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[customInitialBatch]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[initialBatch]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[customInitialBatchColor]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[initialBatchColor]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[maroon]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[modeOutputBatch]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[outputBatch]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[customOutputBatchColor]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[outputBatchColor]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[storageTank]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onFull]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onEmpty]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[/*
+((Train)getTrain()).getcar
+if(fluidSelectOutput.selectOutput1){
+	((Train)getTrain()).carsUnloaded++;
+	((Train)getTrain()).carEmptied=true;
+}
+
+if(getTrain().currentBlock().getName() == "emptyRemainderOfCar"){
+	((Delay)getTrain().currentBlock()).stopDelay(getTrain());
+}
+*/
+
+
+//Add Railcar So Trucks Know Where To Go When train Leaves and doesn't freak out
+/**
+if(main.itt == main.NRailcars-1 && main.loaders.size()>0)
+	{
+	main.add_railcarForUnloadings();
+	main.railcarForUnloadings.get(main.railcarForUnloadings.size()-1).jumpTo(main.object3d.getX(),main.object3d.getY());
+	for(int i = 0; i< main.loaders.size();i++)
+		{
+		main.loaders.get(i).setSpeed(200, MPH);
+		}
+	}
+**/
+/*	
+if(main.UnloadOption == UNLOADOPTION_MOBILECONVEYOR)
+	{
+	if(main.NMobileConveyors==5)
+		{
+		if(main.railcarForUnloadings.get(main.itt+4).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+3).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+2).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+1).tank.isEmpty() &&main.railcarForUnloadings.get(main.itt).tank.isEmpty())
+			{
+			main.hold3.unblock();
+			}
+		}
+	
+	else if(main.NMobileConveyors==4)
+		{
+		if(main.railcarForUnloadings.get(main.itt+3).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+2).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+1).tank.isEmpty() &&main.railcarForUnloadings.get(main.itt).tank.isEmpty())
+			{
+			main.hold3.unblock();
+			}
+		}
+	
+	else if(main.NMobileConveyors==3)
+		{
+		if(main.railcarForUnloadings.get(main.itt+2).tank.isEmpty() && main.railcarForUnloadings.get(main.itt+1).tank.isEmpty() &&main.railcarForUnloadings.get(main.itt).tank.isEmpty())
+			{
+			main.hold3.unblock();
+			}
+		}
+	
+	else if(main.NMobileConveyors==2)
+		{
+		if(main.railcarForUnloadings.get(main.itt+1).tank.isEmpty() &&main.railcarForUnloadings.get(main.itt).tank.isEmpty())
+			{
+			main.hold3.unblock();
+			}
+		}
+	
+	else if(main.NMobileConveyors==1)
+		{
+		if(main.railcarForUnloadings.get(main.itt).tank.isEmpty())
+			{
+			main.hold3.unblock();
+			}
+		}
+	}
+*/
+
+//When Railcar Empties
+//Train train = (Train) getTrain();
+/*boolean isOBT1 =false;
+boolean isOBT2 =false;
+for (int i=0; i< train.size(); i++){
+	if (((RailcarForUnloading) train.getCar(i)).isOBT1){
+		isOBT1=true;
+	}
+	if (((RailcarForUnloading) train.getCar(i)).isOBT2){
+		isOBT2=true;
+	}
+}
+*/
+//if(true /**main.UnloadOption.equals(UNLOADOPTION_PIT)**/)
+	
+	/*if(isOBT1) main.UnloadingatU1.stopDelayForAll();
+	if(isOBT1) main.delay6.stopDelayForAll();
+	if(isOBT2) main.Unloading1atU2.stopDelayForAll();
+	if(isOBT2) main.delay8.stopDelayForAll();
+	*/
+	//((Delay)train.currentBlock()).stopDelay(train);
+	// When Railcar Empties
+Train train = (Train) getTrain();
+
+if (true) {
+
+    if (train.currentBlock() instanceof Delay) {
+        ((Delay)train.currentBlock()).stopDelay(train);
+    }
+
+    fluidExit.disconnect();
+}
+if(false /**main.UnloadOption == UNLOADOPTION_STRADDLE**/)
+	{
+	
+	/**
+	main.straddleCarriers.get(0).statechart.receiveMessage("FULL");
+	main.CurrentScoupNumber = main.TotalNumberOfScoupsPerTruck;//No more scoops for this truck
+	**/
+	}
+//sandToPit1.setVisible(false);
+//sandToPit2.setVisible(false);]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[actionOnAbove]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[amountAbove]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onAbove]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[actionOnBelow]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[true]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[amountBelow]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[.5*self.capacity(TON)]]></Code>
+					<Unit Class="AmountUnits">TON</Unit>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onBelow]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[/*
+if (itt <= NRailcars)
+	{
+	RailcarForUnloading CarToUnload1;
+	CarToUnload1 = (RailcarForUnloading) railcarForUnloadings.get(itt);
+	main.CarToUnload1.fluidExit.disconnect);
+main.delay1.stopDelayForAll();
+*/]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchIn]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchOut]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[//batch = main.main1.routingToTank_new(self.amount(TON),((CoalBatch)batch).coalTypeIndex);]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[/*
+if(main.isDemoLoading == false && true main.UnloadOption.equals(UNLOADOPTION_PIT) && main.itt != main.NRailcars + 1)
+	{
+	if (main.railcarForUnloadings.get(main.itt).tank.isFull())
+		{
+		//sandToPit1.setVisible(!sandToPit1.isVisible());
+	
+		//create_SetSecondSandVisible(waitTime, SECOND);
+		}
+	}
+if(main.isDemoLoading == false && main.UnloadOption.equals(UNLOADOPTION_MOBILECONVEYOR))
+	{
+	if(tank.isEmpty() == false)
+		{
+		sandToConveyor.setVisible(true);
+		}
+	else
+		{
+		sandToConveyor.setVisible(false);
+		}
+	
+	}
+*/]]></Code>
+				</Value>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<XCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</XCode>
+		<YCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</YCode>
+		<ZCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ZCode>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177607</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796332177641</Id>
+		<Name><![CDATA[valve]]></Name>
+		<X>790</X>
+		<Y>280</Y>
+		<Label>
+			<X>-10</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>Valve</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>Valve</ClassName>
+				<ItemName>1412618001593</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[maxOpenRate]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[openRate]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[function()
+//main.UnloadOption.equals(UNLOADOPTION_PIT)?main.TrainSpeed*tank.capacity(TON)/14*1609.35/3600:2
+//main.flowRate]]></Code>
+					<Unit Class="FlowRateUnits">TON_PER_SECOND</Unit>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[closed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[actionOnPortion]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[portionSize]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onPortion]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onDispensed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchIn]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[/*
+if(rate<=Utils.RATE_TOLERANCE && tank.amount(TON) > Utils.TOLERANCE){
+	((Train)getTrain()).pauseTrain();
+}
+else{
+	((Train)getTrain()).resumeTrain();
+}*/]]></Code>
+				</Value>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<XCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</XCode>
+		<YCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</YCode>
+		<ZCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ZCode>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177639</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796332177656</Id>
+		<Name><![CDATA[fluidExit]]></Name>
+		<X>913</X>
+		<Y>243</Y>
+		<Label>
+			<X>-25</X>
+			<Y>-20</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>FluidExit</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>FluidExit</ClassName>
+				<ItemName>1414747502602</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[fluidEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchIn]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<XCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</XCode>
+		<YCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</YCode>
+		<ZCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ZCode>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177654</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796332177665</Id>
+		<Name><![CDATA[fluidEnter]]></Name>
+		<X>690</X>
+		<Y>230</Y>
+		<Label>
+			<X>-70</X>
+			<Y>5</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>FluidEnter</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>FluidEnter</ClassName>
+				<ItemName>1414749060515</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[limitRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[maxRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<XCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</XCode>
+		<YCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</YCode>
+		<ZCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ZCode>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177663</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796332177675</Id>
+		<Name><![CDATA[fluidSelectOutput]]></Name>
+		<X>850</X>
+		<Y>280</Y>
+		<Label>
+			<X>-47</X>
+			<Y>48</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>FluidSelectOutput</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>FluidSelectOutput</ClassName>
+				<ItemName>1412618001603</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[selectOnCondition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[condition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[selectOutput1]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[limitRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[maxRateOut]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchIn]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177673</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796332177688</Id>
+		<Name><![CDATA[fluidDispose]]></Name>
+		<X>923</X>
+		<Y>313</Y>
+		<Label>
+			<X>-35</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.fluid</PackageName>
+			<ClassName>FluidDispose</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.fluid</PackageName>
+				<ClassName>FluidDispose</ClassName>
+				<ItemName>1412618001589</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[showBatchesInFlowchart]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onNewBatchIn]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRateChange]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796332177686</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+</EmbeddedObjects>

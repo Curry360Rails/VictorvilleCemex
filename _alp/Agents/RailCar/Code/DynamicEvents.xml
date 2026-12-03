@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DynamicEvents>
+	<DynamicEventClass>
+		<Id>1796332177604</Id>
+		<Name><![CDATA[SetSecondSandVisible]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
+		<X>57</X>
+		<Y>197</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<Action xmlns:al="http://anylogic.com"/>
+	</DynamicEventClass>
+</DynamicEvents>

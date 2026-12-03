@@ -7,6 +7,12 @@
 		<Location>FILE_SYSTEM</Location>
 	</Resource>
 	<Resource>
+		<Id>1796242083597</Id>
+		<Path>3d/locomotive.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
 		<Id>1796243319609</Id>
 		<Path>EastProcessing3.png</Path>
 		<ReferencedFromUserCode>false</ReferencedFromUserCode>
@@ -63,6 +69,60 @@
 	<Resource>
 		<Id>1796257327945</Id>
 		<Path>Screenshot 2026-12-02 172200.png</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796329961108</Id>
+		<Path>3d/locomotive.jpg</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796329966043</Id>
+		<Path>3d/hoppercar.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796330013439</Id>
+		<Path>3d/locomotive_2_right.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796330435526</Id>
+		<Path>3d/hoppercar.jpg</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796330437192</Id>
+		<Path>3d/locomotive_1_right.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796330437237</Id>
+		<Path>3d/opencar.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796330437266</Id>
+		<Path>3d/opencar.jpg</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796332177751</Id>
+		<Path>3d/hopper_3.dae</Path>
+		<ReferencedFromUserCode>false</ReferencedFromUserCode>
+		<Location>FILE_SYSTEM</Location>
+	</Resource>
+	<Resource>
+		<Id>1796332177861</Id>
+		<Path>3d/open_top_hopper_48.8ft.dae</Path>
 		<ReferencedFromUserCode>false</ReferencedFromUserCode>
 		<Location>FILE_SYSTEM</Location>
 	</Resource>

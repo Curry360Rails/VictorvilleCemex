@@ -870,37 +870,11 @@
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
 	</Image>
-	<Control Type="Button">
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Id>1795471976824</Id>
-		<Name><![CDATA[button1]]></Name>
-		<X>1969</X>
-		<Y>1850</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<BasicProperties Width="100" Height="30">
-			<EmbeddedIcon>false</EmbeddedIcon>
-			<TextColor>-16777216</TextColor>
-			<Enabled>true</Enabled>
-			<ActionCode>//function();
-trainSource.inject();</ActionCode>
-		</BasicProperties>
-		<ExtendedProperties>
-			<Font Name="Dialog" Size="11" Style="0"/>
-			<LabelText>inject</LabelText>
-		</ExtendedProperties>
-	</Control>
 	<Rectangle>
 		<Id>1795471976828</Id>
 		<Name><![CDATA[rectangle]]></Name>
-		<X>1740</X>
-		<Y>-6300</Y>
+		<X>760</X>
+		<Y>-6840</Y>
 		<Label>
 			<X>10</X>
 			<Y>10</Y>
@@ -1039,56 +1013,12 @@ for(RailCar aRailCar : railCars){
 		<LineColor>-16777216</LineColor>
 		<LineMaterial>null</LineMaterial>
 		<LineStyle>SOLID</LineStyle>
-		<Width>6120</Width>
+		<Width>6540</Width>
 		<Height>5600</Height>
 		<Rotation>0.0</Rotation>
 		<FillColor>50331647</FillColor>
 		<FillMaterial>null</FillMaterial>
 	</Rectangle>
-	<EmbeddedObjectPresentation>
-		<Id>1795551216360</Id>
-		<Name><![CDATA[trainAutoMove1_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1795551436244</Id>
-		<Name><![CDATA[trainAutoMove4_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
 	<EmbeddedObjectPresentation>
 		<Id>1796253189687</Id>
 		<Name><![CDATA[trainLoadUnload_presentation]]></Name>
@@ -1331,8 +1261,8 @@ for(RailCar aRailCar : railCars){
 				<Z>0</Z>
 			</Point>
 			<Point>
-				<X>-78</X>
-				<Y>-77</Y>
+				<X>-64</X>
+				<Y>-89</Y>
 				<Z>0</Z>
 			</Point>
 			<Point>
@@ -1632,7 +1562,7 @@ for(RailCar aRailCar : railCars){
 			</Point>
 			<Point>
 				<X>70</X>
-				<Y>-12</Y>
+				<Y>-13</Y>
 				<Z>0</Z>
 			</Point>
 			<Point>
@@ -1791,6 +1721,7 @@ for(RailCar aRailCar : railCars){
 	<Polyline>
 		<Id>1796254584377</Id>
 		<Name><![CDATA[polyline]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
 		<X>3065</X>
 		<Y>-3280</Y>
 		<Label>
@@ -2505,7 +2436,7 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796250422620</Id>
-						<Name><![CDATA[northBulkLoadPos]]></Name>
+						<Name><![CDATA[loadClinkerPos2]]></Name>
 						<X>7688</X>
 						<Y>-5202</Y>
 						<Label>
@@ -5517,7 +5448,7 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796250368806</Id>
-						<Name><![CDATA[coalDumpPos]]></Name>
+						<Name><![CDATA[unloadCoalPos]]></Name>
 						<X>7699</X>
 						<Y>-5265</Y>
 						<Label>
@@ -9344,7 +9275,7 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796257211820</Id>
-						<Name><![CDATA[positionOnTrack]]></Name>
+						<Name><![CDATA[unloadClinkerPos]]></Name>
 						<X>3086</X>
 						<Y>-3410</Y>
 						<Label>
@@ -9980,6 +9911,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796257803909</Id>
+						<Name><![CDATA[aloneCoal19_B]]></Name>
+						<X>3090</X>
+						<Y>-3396</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796257803912</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796257803911</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>41.0</Offset>
+						<EmbeddedObject>
+							<Id>1796257803912</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796257803911</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791011209" TargetId="1792791019138">
 				<Id>1792791066803</Id>
@@ -12825,6 +12862,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796322127969</Id>
+						<Name><![CDATA[aloneCement100_F]]></Name>
+						<X>2882</X>
+						<Y>-3646</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796322127972</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796322127971</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>360.0</Offset>
+						<EmbeddedObject>
+							<Id>1796322127972</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796322127971</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791030968</Id>
@@ -15391,6 +15534,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258487041</Id>
+						<Name><![CDATA[aloneCement14_F]]></Name>
+						<X>2973</X>
+						<Y>-3494</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258487044</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258487043</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>56.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258487044</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258487043</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791013474</Id>
@@ -15916,9 +16165,9 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796256819767</Id>
-						<Name><![CDATA[outboundLoadPos]]></Name>
-						<X>3017</X>
-						<Y>-3404</Y>
+						<Name><![CDATA[loadCementPos]]></Name>
+						<X>3015</X>
+						<Y>-3406</Y>
 						<Label>
 							<X>10</X>
 							<Y>0</Y>
@@ -15972,7 +16221,7 @@ for(RailCar aRailCar : railCars){
 							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 							<QuantityColumn/>
 						</EmbeddedObject>
-						<Offset>4.0</Offset>
+						<Offset>7.0</Offset>
 						<EmbeddedObject>
 							<Id>1796256819770</Id>
 							<ActiveObjectClass>
@@ -16835,6 +17084,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796257899994</Id>
+						<Name><![CDATA[aloneCement13_F]]></Name>
+						<X>3069</X>
+						<Y>-3286</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796257899997</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796257899996</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>20.0</Offset>
+						<EmbeddedObject>
+							<Id>1796257899997</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796257899996</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791024049</Id>
@@ -21282,6 +21637,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258027253</Id>
+						<Name><![CDATA[aloneCement9_B]]></Name>
+						<X>3059</X>
+						<Y>-3315</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258027256</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258027255</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>11.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258027256</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258027255</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791017512" TargetId="1792791023382">
 				<Id>1792791120514</Id>
@@ -21868,6 +22329,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258642756</Id>
+						<Name><![CDATA[aloneCement19_B]]></Name>
+						<X>2965</X>
+						<Y>-3500</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258642759</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258642758</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>11.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258642759</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258642758</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791015080</Id>
@@ -22207,6 +22774,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258589571</Id>
+						<Name><![CDATA[aloneCement12_F_2]]></Name>
+						<X>2971</X>
+						<Y>-3494</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258589574</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258589573</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>57.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258589574</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258589573</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791014671</Id>
@@ -22440,6 +23113,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258613553</Id>
+						<Name><![CDATA[aloneCement11_F]]></Name>
+						<X>2970</X>
+						<Y>-3494</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258613556</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258613555</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>57.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258613556</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258613555</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791015080" TargetId="1792791015289">
 				<Id>1792791102539</Id>
@@ -22954,6 +23733,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258558476</Id>
+						<Name><![CDATA[aloneCement12_F]]></Name>
+						<X>2974</X>
+						<Y>-3492</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258558479</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258558478</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>53.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258558479</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258558478</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791018324" TargetId="1792791020352">
 				<Id>1792791123469</Id>
@@ -34822,6 +35707,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258735128</Id>
+						<Name><![CDATA[aloneCement22_B]]></Name>
+						<X>2954</X>
+						<Y>-3514</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258735131</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258735130</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>9.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258735131</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258735130</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791021007" TargetId="1792791021870">
 				<Id>1792791133774</Id>
@@ -35462,6 +36453,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258379392</Id>
+						<Name><![CDATA[aloneCement16_B]]></Name>
+						<X>2932</X>
+						<Y>-3552</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258379395</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258379394</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>20.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258379395</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258379394</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791021649" TargetId="1792791024477">
 				<Id>1792791139576</Id>
@@ -41988,6 +43085,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258139235</Id>
+						<Name><![CDATA[aloneCement58_B]]></Name>
+						<X>3021</X>
+						<Y>-3391</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258139238</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258139237</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>16.0</Offset>
+						<EmbeddedObject>
+							<Id>1796258139238</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258139237</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailTrack SourceId="1792791024244" TargetId="1792791024477">
 				<Id>1792791147336</Id>
@@ -42986,6 +44189,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796259458098</Id>
+						<Name><![CDATA[loadNorthPlantEast]]></Name>
+						<X>2204</X>
+						<Y>-4839</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796259458101</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259458100</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>74.0</Offset>
+						<EmbeddedObject>
+							<Id>1796259458101</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259458100</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791026034</Id>
@@ -43508,6 +44817,216 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796259367902</Id>
+						<Name><![CDATA[dumpNorthCoalPos]]></Name>
+						<X>2296</X>
+						<Y>-4823</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796259367905</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259367904</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>148.0</Offset>
+						<EmbeddedObject>
+							<Id>1796259367905</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259367904</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+					<RailStopline>
+						<Id>1796259513237</Id>
+						<Name><![CDATA[loadNorthPlantOther]]></Name>
+						<X>2210</X>
+						<Y>-4865</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796259513240</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259513239</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>51.0</Offset>
+						<EmbeddedObject>
+							<Id>1796259513240</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259513239</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791027435</Id>
@@ -45304,6 +46823,112 @@ for(RailCar aRailCar : railCars){
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796259461240</Id>
+						<Name><![CDATA[loadNorthPlantWest]]></Name>
+						<X>2203</X>
+						<Y>-4839</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796259461243</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259461242</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>36.0</Offset>
+						<EmbeddedObject>
+							<Id>1796259461243</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796259461242</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
 			</RailTrack>
 			<RailroadSwitch>
 				<Id>1792791026733</Id>
@@ -49117,7 +50742,7 @@ for(RailCar aRailCar : railCars){
 				</Points>
 				<Bidirectional>true</Bidirectional>
 			</RailTrack>
-			<RailTrack SourceId="1796256549512" TargetId="1792791030028">
+			<RailTrack SourceId="1796256549512" TargetId="1796329726365">
 				<Id>1792791180799</Id>
 				<Name><![CDATA[osmRail0175]]></Name>
 				<X>2988.954648478255</X>
@@ -49169,351 +50794,6 @@ for(RailCar aRailCar : railCars){
 						<X>-7.746568381444376</X>
 						<Y>-2.107381791156513</Y>
 						<Z>0.0074310302734375</Z>
-					</Point>
-					<Point>
-						<X>-9.470229475402448</X>
-						<Y>-2.464680569992197</Y>
-						<Z>0.0145416259765625</Z>
-					</Point>
-					<Point>
-						<X>-9.470229475402448</X>
-						<Y>-2.464680569992197</Y>
-						<Z>0.0145416259765625</Z>
-					</Point>
-					<Point>
-						<X>-9.470229475402448</X>
-						<Y>-2.464680569992197</Y>
-						<Z>0.0145416259765625</Z>
-					</Point>
-					<Point>
-						<X>-11.017263722642383</X>
-						<Y>-2.8297618650140066</Y>
-						<Z>0.0172271728515625</Z>
-					</Point>
-					<Point>
-						<X>-11.017263722642383</X>
-						<Y>-2.8297618650140066</Y>
-						<Z>0.0172271728515625</Z>
-					</Point>
-					<Point>
-						<X>-11.017263722642383</X>
-						<Y>-2.8297618650140066</Y>
-						<Z>0.0172271728515625</Z>
-					</Point>
-					<Point>
-						<X>-12.85061765730643</X>
-						<Y>-3.317691145279241</Y>
-						<Z>0.0052490234375</Z>
-					</Point>
-					<Point>
-						<X>-12.85061765730643</X>
-						<Y>-3.317691145279241</Y>
-						<Z>0.0052490234375</Z>
-					</Point>
-					<Point>
-						<X>-12.85061765730643</X>
-						<Y>-3.317691145279241</Y>
-						<Z>0.0052490234375</Z>
-					</Point>
-					<Point>
-						<X>-14.578040053522273</X>
-						<Y>-3.9466849393684242</Y>
-						<Z>-0.002105712890625</Z>
-					</Point>
-					<Point>
-						<X>-14.578040053522273</X>
-						<Y>-3.9466849393684242</Y>
-						<Z>-0.002105712890625</Z>
-					</Point>
-					<Point>
-						<X>-14.578040053522273</X>
-						<Y>-3.9466849393684242</Y>
-						<Z>-0.002105712890625</Z>
-					</Point>
-					<Point>
-						<X>-16.183619030001864</X>
-						<Y>-4.669566609478352</Y>
-						<Z>-0.0040130615234375</Z>
-					</Point>
-					<Point>
-						<X>-16.183619030001864</X>
-						<Y>-4.669566609478352</Y>
-						<Z>-0.0040130615234375</Z>
-					</Point>
-					<Point>
-						<X>-16.183619030001864</X>
-						<Y>-4.669566609478352</Y>
-						<Z>-0.0040130615234375</Z>
-					</Point>
-					<Point>
-						<X>-17.75211372711783</X>
-						<Y>-5.519860035088641</Y>
-						<Z>0.0216522216796875</Z>
-					</Point>
-					<Point>
-						<X>-17.75211372711783</X>
-						<Y>-5.519860035088641</Y>
-						<Z>0.0216522216796875</Z>
-					</Point>
-					<Point>
-						<X>-17.75211372711783</X>
-						<Y>-5.519860035088641</Y>
-						<Z>0.0216522216796875</Z>
-					</Point>
-					<Point>
-						<X>-19.423125548033568</X>
-						<Y>-6.597789631854539</Y>
-						<Z>-0.019683837890625</Z>
-					</Point>
-					<Point>
-						<X>-19.423125548033568</X>
-						<Y>-6.597789631854539</Y>
-						<Z>-0.019683837890625</Z>
-					</Point>
-					<Point>
-						<X>-19.423125548033568</X>
-						<Y>-6.597789631854539</Y>
-						<Z>-0.019683837890625</Z>
-					</Point>
-					<Point>
-						<X>-20.45307904129004</X>
-						<Y>-7.302293650620413</Y>
-						<Z>-0.0284271240234375</Z>
-					</Point>
-					<Point>
-						<X>-20.45307904129004</X>
-						<Y>-7.302293650620413</Y>
-						<Z>-0.0284271240234375</Z>
-					</Point>
-					<Point>
-						<X>-20.45307904129004</X>
-						<Y>-7.302293650620413</Y>
-						<Z>-0.0284271240234375</Z>
-					</Point>
-					<Point>
-						<X>-21.542410800211655</X>
-						<Y>-8.090145714744722</Y>
-						<Z>-0.0324554443359375</Z>
-					</Point>
-					<Point>
-						<X>-21.542410800211655</X>
-						<Y>-8.090145714744722</Y>
-						<Z>-0.0324554443359375</Z>
-					</Point>
-					<Point>
-						<X>-21.542410800211655</X>
-						<Y>-8.090145714744722</Y>
-						<Z>-0.0324554443359375</Z>
-					</Point>
-					<Point>
-						<X>-22.59941372412868</X>
-						<Y>-8.949978442211432</Y>
-						<Z>-0.044952392578125</Z>
-					</Point>
-					<Point>
-						<X>-22.59941372412868</X>
-						<Y>-8.949978442211432</Y>
-						<Z>-0.044952392578125</Z>
-					</Point>
-					<Point>
-						<X>-22.59941372412868</X>
-						<Y>-8.949978442211432</Y>
-						<Z>-0.044952392578125</Z>
-					</Point>
-					<Point>
-						<X>-23.6516099173532</X>
-						<Y>-9.881875380571728</Y>
-						<Z>-0.043548583984375</Z>
-					</Point>
-					<Point>
-						<X>-23.6516099173532</X>
-						<Y>-9.881875380571728</Y>
-						<Z>-0.043548583984375</Z>
-					</Point>
-					<Point>
-						<X>-23.6516099173532</X>
-						<Y>-9.881875380571728</Y>
-						<Z>-0.043548583984375</Z>
-					</Point>
-					<Point>
-						<X>-24.71062685452489</X>
-						<Y>-10.833199231001345</Y>
-						<Z>-0.0535430908203125</Z>
-					</Point>
-					<Point>
-						<X>-24.71062685452489</X>
-						<Y>-10.833199231001345</Y>
-						<Z>-0.0535430908203125</Z>
-					</Point>
-					<Point>
-						<X>-24.71062685452489</X>
-						<Y>-10.833199231001345</Y>
-						<Z>-0.0535430908203125</Z>
-					</Point>
-					<Point>
-						<X>-25.88121644405328</X>
-						<Y>-12.050997888949496</Y>
-						<Z>-0.0531158447265625</Z>
-					</Point>
-					<Point>
-						<X>-25.88121644405328</X>
-						<Y>-12.050997888949496</Y>
-						<Z>-0.0531158447265625</Z>
-					</Point>
-					<Point>
-						<X>-25.88121644405328</X>
-						<Y>-12.050997888949496</Y>
-						<Z>-0.0531158447265625</Z>
-					</Point>
-					<Point>
-						<X>-27.540636298632307</X>
-						<Y>-13.921759759123233</Y>
-						<Z>-0.04534912109375</Z>
-					</Point>
-					<Point>
-						<X>-27.540636298632307</X>
-						<Y>-13.921759759123233</Y>
-						<Z>-0.04534912109375</Z>
-					</Point>
-					<Point>
-						<X>-27.540636298632307</X>
-						<Y>-13.921759759123233</Y>
-						<Z>-0.04534912109375</Z>
-					</Point>
-					<Point>
-						<X>-28.806547489635705</X>
-						<Y>-15.469746556529572</Y>
-						<Z>-0.0699462890625</Z>
-					</Point>
-					<Point>
-						<X>-28.806547489635705</X>
-						<Y>-15.469746556529572</Y>
-						<Z>-0.0699462890625</Z>
-					</Point>
-					<Point>
-						<X>-28.806547489635705</X>
-						<Y>-15.469746556529572</Y>
-						<Z>-0.0699462890625</Z>
-					</Point>
-					<Point>
-						<X>-42.23381301730842</X>
-						<Y>-32.482271845383366</Y>
-						<Z>-0.1316375732421875</Z>
-					</Point>
-					<Point>
-						<X>-42.23381301730842</X>
-						<Y>-32.482271845383366</Y>
-						<Z>-0.1316375732421875</Z>
-					</Point>
-					<Point>
-						<X>-42.23381301730842</X>
-						<Y>-32.482271845383366</Y>
-						<Z>-0.1316375732421875</Z>
-					</Point>
-					<Point>
-						<X>-43.42412876137678</X>
-						<Y>-33.9939976070782</Y>
-						<Z>-0.1349945068359375</Z>
-					</Point>
-					<Point>
-						<X>-43.42412876137678</X>
-						<Y>-33.9939976070782</Y>
-						<Z>-0.1349945068359375</Z>
-					</Point>
-					<Point>
-						<X>-43.42412876137678</X>
-						<Y>-33.9939976070782</Y>
-						<Z>-0.1349945068359375</Z>
-					</Point>
-					<Point>
-						<X>-44.2827400077731</X>
-						<Y>-35.22471691824103</Y>
-						<Z>-0.1350250244140625</Z>
-					</Point>
-					<Point>
-						<X>-44.2827400077731</X>
-						<Y>-35.22471691824103</Y>
-						<Z>-0.1350250244140625</Z>
-					</Point>
-					<Point>
-						<X>-44.2827400077731</X>
-						<Y>-35.22471691824103</Y>
-						<Z>-0.1350250244140625</Z>
-					</Point>
-					<Point>
-						<X>-45.06121339629317</X>
-						<Y>-36.41083651750887</Y>
-						<Z>-0.1432037353515625</Z>
-					</Point>
-					<Point>
-						<X>-45.06121339629317</X>
-						<Y>-36.41083651750887</Y>
-						<Z>-0.1432037353515625</Z>
-					</Point>
-					<Point>
-						<X>-45.06121339629317</X>
-						<Y>-36.41083651750887</Y>
-						<Z>-0.1432037353515625</Z>
-					</Point>
-					<Point>
-						<X>-57.62189239977306</X>
-						<Y>-58.48847754921371</Y>
-						<Z>-0.1100311279296875</Z>
-					</Point>
-					<Point>
-						<X>-57.62189239977306</X>
-						<Y>-58.48847754921371</Y>
-						<Z>-0.1100311279296875</Z>
-					</Point>
-					<Point>
-						<X>-57.62189239977306</X>
-						<Y>-58.48847754921371</Y>
-						<Z>-0.1100311279296875</Z>
-					</Point>
-					<Point>
-						<X>-58.87675712302007</X>
-						<Y>-60.63525263725387</Y>
-						<Z>-0.1066741943359375</Z>
-					</Point>
-					<Point>
-						<X>-58.87675712302007</X>
-						<Y>-60.63525263725387</Y>
-						<Z>-0.1066741943359375</Z>
-					</Point>
-					<Point>
-						<X>-58.87675712302007</X>
-						<Y>-60.63525263725387</Y>
-						<Z>-0.1066741943359375</Z>
-					</Point>
-					<Point>
-						<X>-59.657237009691016</X>
-						<Y>-61.91009541105086</Y>
-						<Z>-0.1008453369140625</Z>
-					</Point>
-					<Point>
-						<X>-59.657237009691016</X>
-						<Y>-61.91009541105086</Y>
-						<Z>-0.1008453369140625</Z>
-					</Point>
-					<Point>
-						<X>-59.657237009691016</X>
-						<Y>-61.91009541105086</Y>
-						<Z>-0.1008453369140625</Z>
-					</Point>
-					<Point>
-						<X>-60.5820178799986</X>
-						<Y>-63.24636844678389</Y>
-						<Z>-0.1049041748046875</Z>
-					</Point>
-					<Point>
-						<X>-60.5820178799986</X>
-						<Y>-63.24636844678389</Y>
-						<Z>-0.1049041748046875</Z>
-					</Point>
-					<Point>
-						<X>-43.28871209219407</X>
-						<Y>-45.19251636670175</Y>
-						<Z>-0.1049041748046875</Z>
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
@@ -52135,7 +53415,7 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796250472052</Id>
-						<Name><![CDATA[southBulkLoadPos]]></Name>
+						<Name><![CDATA[loadClinkerPos1]]></Name>
 						<X>7687</X>
 						<Y>-5201</Y>
 						<Label>
@@ -52958,7 +54238,7 @@ for(RailCar aRailCar : railCars){
 				<Presentation>
 					<RailStopline>
 						<Id>1796252952033</Id>
-						<Name><![CDATA[teardropBulkPos]]></Name>
+						<Name><![CDATA[loadAggregatePos]]></Name>
 						<X>7125</X>
 						<Y>-5075</Y>
 						<Label>
@@ -53404,7 +54684,7 @@ for(RailCar aRailCar : railCars){
 				</Points>
 				<Bidirectional>true</Bidirectional>
 			</RailTrack>
-			<RailTrack SourceId="1792791029565" TargetId="1792791030312">
+			<RailTrack SourceId="1792791029565" TargetId="1796329726361">
 				<Id>1792791182669</Id>
 				<Name><![CDATA[osmRail0177]]></Name>
 				<X>2996</X>
@@ -53547,84 +54827,779 @@ for(RailCar aRailCar : railCars){
 						<Y>-35.09755117109232</Y>
 						<Z>-0.07244873046875</Z>
 					</Point>
+				</Points>
+				<Bidirectional>true</Bidirectional>
+			</RailTrack>
+			<RailroadSwitch>
+				<Id>1796329726365</Id>
+				<Name><![CDATA[railwaySwitch116]]></Name>
+				<X>2981.2080800968106</X>
+				<Y>-3499.7530798466178</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>0</Z>
+				<RailroadSwitchType>ALL_TO_ALL</RailroadSwitchType>
+			</RailroadSwitch>
+			<RailTrack SourceId="1796329726361" TargetId="1796329726365">
+				<Id>1796329699346</Id>
+				<Name><![CDATA[railwayTrack]]></Name>
+				<X>2960.091</X>
+				<Y>-3516.077</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>11.45843505859375</Z>
+				<LineColor>-16777216</LineColor>
+				<LineMaterial>null</LineMaterial>
+				<LineWidth>1</LineWidth>
+				<PathType>railroad</PathType>
+				<Width Class="UnitValue">
+					<Value Class="Double">1.5</Value>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Width>
+				<Points>
 					<Point>
-						<X>-48.33455146212806</X>
-						<Y>-31.784551171092318</Y>
-						<Z>-0.143585205078125</Z>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-32.20155146212806</X>
-						<Y>-12.686551171092317</Y>
-						<Z>-0.143585205078125</Z>
+						<X>-19.819</X>
+						<Y>-15.239</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-48.33455146212806</X>
-						<Y>-31.784551171092318</Y>
-						<Z>-0.143585205078125</Z>
+						<X>14.761</X>
+						<Y>20.177</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-49.504247210381436</X>
-						<Y>-33.28268861875404</Y>
-						<Z>-0.1490478515625</Z>
+						<X>5.909</X>
+						<Y>8.077</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-49.504247210381436</X>
-						<Y>-33.28268861875404</Y>
-						<Z>-0.1490478515625</Z>
+						<X>-8.852</X>
+						<Y>-12.1</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-49.504247210381436</X>
-						<Y>-33.28268861875404</Y>
-						<Z>-0.1490478515625</Z>
+						<X>26.252</X>
+						<Y>22.608</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-50.40180580796732</X>
-						<Y>-34.52738742087968</Y>
-						<Z>-0.15350341796875</Z>
+						<X>12.909</X>
+						<Y>13.077</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-50.40180580796732</X>
-						<Y>-34.52738742087968</Y>
-						<Z>-0.15350341796875</Z>
+						<X>-7.434</X>
+						<Y>-1.454</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-50.40180580796732</X>
-						<Y>-34.52738742087968</Y>
-						<Z>-0.15350341796875</Z>
+						<X>36.156</X>
+						<Y>22.273</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-51.125337085468345</X>
-						<Y>-35.68007242225576</Y>
-						<Z>-0.1513214111328125</Z>
+						<X>21.116999999999997</X>
+						<Y>16.324</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-51.125337085468345</X>
-						<Y>-35.68007242225576</Y>
-						<Z>-0.1513214111328125</Z>
+						<X>-2.1300000000000003</X>
+						<Y>7.128</Y>
+						<Z>0</Z>
 					</Point>
 					<Point>
-						<X>-51.125337085468345</X>
-						<Y>-35.68007242225576</Y>
-						<Z>-0.1513214111328125</Z>
-					</Point>
-					<Point>
-						<X>-58.77155528537696</X>
-						<Y>-49.32895531516988</Y>
-						<Z>-0.1308135986328125</Z>
-					</Point>
-					<Point>
-						<X>-58.77155528537696</X>
-						<Y>-49.32895531516988</Y>
-						<Z>-0.1308135986328125</Z>
-					</Point>
-					<Point>
-						<X>-39.62265276340167</X>
-						<Y>-33.25663338571961</Y>
-						<Z>-0.1308135986328125</Z>
+						<X>-324.844</X>
+						<Y>1006.558</Y>
+						<Z>0</Z>
 					</Point>
 				</Points>
 				<Bidirectional>true</Bidirectional>
 			</RailTrack>
+			<RailroadSwitch>
+				<Id>1796329726361</Id>
+				<Name><![CDATA[railwaySwitch115]]></Name>
+				<X>2960.091</X>
+				<Y>-3516.077</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>0</Z>
+				<RailroadSwitchType>ALL_TO_ALL</RailroadSwitchType>
+			</RailroadSwitch>
+			<RailTrack SourceId="1796329726361" TargetId="1792791030312">
+				<Id>1796329726364</Id>
+				<Name><![CDATA[railwayTrack1]]></Name>
+				<X>2961.0004485378718</X>
+				<Y>-3514.999551171092</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>11.538162231445312</Z>
+				<LineColor>-16777216</LineColor>
+				<LineMaterial>null</LineMaterial>
+				<LineWidth>1</LineWidth>
+				<PathType>railroad</PathType>
+				<Width Class="UnitValue">
+					<Value Class="Double">1.5</Value>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Width>
+				<Points>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>17.678</X>
+						<Y>17.677999999999997</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>-16.134</X>
+						<Y>-19.098000000000006</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>-13.335</X>
+						<Y>-15.785000000000002</Y>
+						<Z>-0.071136474609375</Z>
+					</Point>
+					<Point>
+						<X>2.798000000000002</X>
+						<Y>3.312999999999999</Y>
+						<Z>-0.071136474609375</Z>
+					</Point>
+					<Point>
+						<X>-13.335</X>
+						<Y>-15.785000000000002</Y>
+						<Z>-0.071136474609375</Z>
+					</Point>
+					<Point>
+						<X>-14.504695748253376</X>
+						<Y>-17.283137447661723</Y>
+						<Z>-0.07659912109375</Z>
+					</Point>
+					<Point>
+						<X>-14.504695748253376</X>
+						<Y>-17.283137447661723</Y>
+						<Z>-0.07659912109375</Z>
+					</Point>
+					<Point>
+						<X>-14.504695748253376</X>
+						<Y>-17.283137447661723</Y>
+						<Z>-0.07659912109375</Z>
+					</Point>
+					<Point>
+						<X>-15.40225434583926</X>
+						<Y>-18.527836249787363</Y>
+						<Z>-0.0810546875</Z>
+					</Point>
+					<Point>
+						<X>-15.40225434583926</X>
+						<Y>-18.527836249787363</Y>
+						<Z>-0.0810546875</Z>
+					</Point>
+					<Point>
+						<X>-15.40225434583926</X>
+						<Y>-18.527836249787363</Y>
+						<Z>-0.0810546875</Z>
+					</Point>
+					<Point>
+						<X>-16.125785623340285</X>
+						<Y>-19.680521251163448</Y>
+						<Z>-0.0788726806640625</Z>
+					</Point>
+					<Point>
+						<X>-16.125785623340285</X>
+						<Y>-19.680521251163448</Y>
+						<Z>-0.0788726806640625</Z>
+					</Point>
+					<Point>
+						<X>-16.125785623340285</X>
+						<Y>-19.680521251163448</Y>
+						<Z>-0.0788726806640625</Z>
+					</Point>
+					<Point>
+						<X>-23.7720038232489</X>
+						<Y>-33.329404144077564</Y>
+						<Z>-0.0583648681640625</Z>
+					</Point>
+					<Point>
+						<X>-23.7720038232489</X>
+						<Y>-33.329404144077564</Y>
+						<Z>-0.0583648681640625</Z>
+					</Point>
+					<Point>
+						<X>-4.623101301273607</X>
+						<Y>-17.257082214627296</Y>
+						<Z>-0.0583648681640625</Z>
+					</Point>
+				</Points>
+				<Bidirectional>true</Bidirectional>
+			</RailTrack>
+			<RailTrack SourceId="1796329726365" TargetId="1792791030028">
+				<Id>1796329726368</Id>
+				<Name><![CDATA[railwayTrack2]]></Name>
+				<X>2981.2080800968106</X>
+				<Y>-3499.7530798466178</Y>
+				<Label>
+					<X>10</X>
+					<Y>0</Y>
+				</Label>
+				<PublicFlag>true</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Z>11.465866088867188</Z>
+				<LineColor>-16777216</LineColor>
+				<LineMaterial>null</LineMaterial>
+				<LineWidth>1</LineWidth>
+				<PathType>railroad</PathType>
+				<Width Class="UnitValue">
+					<Value Class="Double">1.5</Value>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Width>
+				<Points>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>24.123294979140173</X>
+						<Y>6.562517759929537</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+					</Point>
+					<Point>
+						<X>-1.7236610939580714</X>
+						<Y>-0.35729877883568406</Y>
+						<Z>0.007110595703125</Z>
+					</Point>
+					<Point>
+						<X>-1.7236610939580714</X>
+						<Y>-0.35729877883568406</Y>
+						<Z>0.007110595703125</Z>
+					</Point>
+					<Point>
+						<X>-1.7236610939580714</X>
+						<Y>-0.35729877883568406</Y>
+						<Z>0.007110595703125</Z>
+					</Point>
+					<Point>
+						<X>-3.2706953411980066</X>
+						<Y>-0.7223800738574937</Y>
+						<Z>0.009796142578125</Z>
+					</Point>
+					<Point>
+						<X>-3.2706953411980066</X>
+						<Y>-0.7223800738574937</Y>
+						<Z>0.009796142578125</Z>
+					</Point>
+					<Point>
+						<X>-3.2706953411980066</X>
+						<Y>-0.7223800738574937</Y>
+						<Z>0.009796142578125</Z>
+					</Point>
+					<Point>
+						<X>-5.104049275862053</X>
+						<Y>-1.210309354122728</Y>
+						<Z>-0.0021820068359375</Z>
+					</Point>
+					<Point>
+						<X>-5.104049275862053</X>
+						<Y>-1.210309354122728</Y>
+						<Z>-0.0021820068359375</Z>
+					</Point>
+					<Point>
+						<X>-5.104049275862053</X>
+						<Y>-1.210309354122728</Y>
+						<Z>-0.0021820068359375</Z>
+					</Point>
+					<Point>
+						<X>-6.831471672077896</X>
+						<Y>-1.8393031482119113</Y>
+						<Z>-0.0095367431640625</Z>
+					</Point>
+					<Point>
+						<X>-6.831471672077896</X>
+						<Y>-1.8393031482119113</Y>
+						<Z>-0.0095367431640625</Z>
+					</Point>
+					<Point>
+						<X>-6.831471672077896</X>
+						<Y>-1.8393031482119113</Y>
+						<Z>-0.0095367431640625</Z>
+					</Point>
+					<Point>
+						<X>-8.437050648557488</X>
+						<Y>-2.562184818321839</Y>
+						<Z>-0.011444091796875</Z>
+					</Point>
+					<Point>
+						<X>-8.437050648557488</X>
+						<Y>-2.562184818321839</Y>
+						<Z>-0.011444091796875</Z>
+					</Point>
+					<Point>
+						<X>-8.437050648557488</X>
+						<Y>-2.562184818321839</Y>
+						<Z>-0.011444091796875</Z>
+					</Point>
+					<Point>
+						<X>-10.005545345673454</X>
+						<Y>-3.412478243932128</Y>
+						<Z>0.01422119140625</Z>
+					</Point>
+					<Point>
+						<X>-10.005545345673454</X>
+						<Y>-3.412478243932128</Y>
+						<Z>0.01422119140625</Z>
+					</Point>
+					<Point>
+						<X>-10.005545345673454</X>
+						<Y>-3.412478243932128</Y>
+						<Z>0.01422119140625</Z>
+					</Point>
+					<Point>
+						<X>-11.676557166589191</X>
+						<Y>-4.490407840698026</Y>
+						<Z>-0.0271148681640625</Z>
+					</Point>
+					<Point>
+						<X>-11.676557166589191</X>
+						<Y>-4.490407840698026</Y>
+						<Z>-0.0271148681640625</Z>
+					</Point>
+					<Point>
+						<X>-11.676557166589191</X>
+						<Y>-4.490407840698026</Y>
+						<Z>-0.0271148681640625</Z>
+					</Point>
+					<Point>
+						<X>-12.706510659845662</X>
+						<Y>-5.1949118594639</Y>
+						<Z>-0.035858154296875</Z>
+					</Point>
+					<Point>
+						<X>-12.706510659845662</X>
+						<Y>-5.1949118594639</Y>
+						<Z>-0.035858154296875</Z>
+					</Point>
+					<Point>
+						<X>-12.706510659845662</X>
+						<Y>-5.1949118594639</Y>
+						<Z>-0.035858154296875</Z>
+					</Point>
+					<Point>
+						<X>-13.795842418767279</X>
+						<Y>-5.982763923588209</Y>
+						<Z>-0.039886474609375</Z>
+					</Point>
+					<Point>
+						<X>-13.795842418767279</X>
+						<Y>-5.982763923588209</Y>
+						<Z>-0.039886474609375</Z>
+					</Point>
+					<Point>
+						<X>-13.795842418767279</X>
+						<Y>-5.982763923588209</Y>
+						<Z>-0.039886474609375</Z>
+					</Point>
+					<Point>
+						<X>-14.852845342684304</X>
+						<Y>-6.842596651054919</Y>
+						<Z>-0.0523834228515625</Z>
+					</Point>
+					<Point>
+						<X>-14.852845342684304</X>
+						<Y>-6.842596651054919</Y>
+						<Z>-0.0523834228515625</Z>
+					</Point>
+					<Point>
+						<X>-14.852845342684304</X>
+						<Y>-6.842596651054919</Y>
+						<Z>-0.0523834228515625</Z>
+					</Point>
+					<Point>
+						<X>-15.905041535908822</X>
+						<Y>-7.774493589415215</Y>
+						<Z>-0.0509796142578125</Z>
+					</Point>
+					<Point>
+						<X>-15.905041535908822</X>
+						<Y>-7.774493589415215</Y>
+						<Z>-0.0509796142578125</Z>
+					</Point>
+					<Point>
+						<X>-15.905041535908822</X>
+						<Y>-7.774493589415215</Y>
+						<Z>-0.0509796142578125</Z>
+					</Point>
+					<Point>
+						<X>-16.964058473080513</X>
+						<Y>-8.725817439844832</Y>
+						<Z>-0.06097412109375</Z>
+					</Point>
+					<Point>
+						<X>-16.964058473080513</X>
+						<Y>-8.725817439844832</Y>
+						<Z>-0.06097412109375</Z>
+					</Point>
+					<Point>
+						<X>-16.964058473080513</X>
+						<Y>-8.725817439844832</Y>
+						<Z>-0.06097412109375</Z>
+					</Point>
+					<Point>
+						<X>-18.134648062608903</X>
+						<Y>-9.943616097792983</Y>
+						<Z>-0.060546875</Z>
+					</Point>
+					<Point>
+						<X>-18.134648062608903</X>
+						<Y>-9.943616097792983</Y>
+						<Z>-0.060546875</Z>
+					</Point>
+					<Point>
+						<X>-18.134648062608903</X>
+						<Y>-9.943616097792983</Y>
+						<Z>-0.060546875</Z>
+					</Point>
+					<Point>
+						<X>-19.79406791718793</X>
+						<Y>-11.81437796796672</Y>
+						<Z>-0.0527801513671875</Z>
+					</Point>
+					<Point>
+						<X>-19.79406791718793</X>
+						<Y>-11.81437796796672</Y>
+						<Z>-0.0527801513671875</Z>
+					</Point>
+					<Point>
+						<X>-19.79406791718793</X>
+						<Y>-11.81437796796672</Y>
+						<Z>-0.0527801513671875</Z>
+					</Point>
+					<Point>
+						<X>-21.059979108191328</X>
+						<Y>-13.362364765373059</Y>
+						<Z>-0.0773773193359375</Z>
+					</Point>
+					<Point>
+						<X>-21.059979108191328</X>
+						<Y>-13.362364765373059</Y>
+						<Z>-0.0773773193359375</Z>
+					</Point>
+					<Point>
+						<X>-21.059979108191328</X>
+						<Y>-13.362364765373059</Y>
+						<Z>-0.0773773193359375</Z>
+					</Point>
+					<Point>
+						<X>-34.487244635864045</X>
+						<Y>-30.374890054226853</Y>
+						<Z>-0.139068603515625</Z>
+					</Point>
+					<Point>
+						<X>-34.487244635864045</X>
+						<Y>-30.374890054226853</Y>
+						<Z>-0.139068603515625</Z>
+					</Point>
+					<Point>
+						<X>-34.487244635864045</X>
+						<Y>-30.374890054226853</Y>
+						<Z>-0.139068603515625</Z>
+					</Point>
+					<Point>
+						<X>-35.6775603799324</X>
+						<Y>-31.886615815921687</Y>
+						<Z>-0.142425537109375</Z>
+					</Point>
+					<Point>
+						<X>-35.6775603799324</X>
+						<Y>-31.886615815921687</Y>
+						<Z>-0.142425537109375</Z>
+					</Point>
+					<Point>
+						<X>-35.6775603799324</X>
+						<Y>-31.886615815921687</Y>
+						<Z>-0.142425537109375</Z>
+					</Point>
+					<Point>
+						<X>-36.53617162632872</X>
+						<Y>-33.117335127084516</Y>
+						<Z>-0.1424560546875</Z>
+					</Point>
+					<Point>
+						<X>-36.53617162632872</X>
+						<Y>-33.117335127084516</Y>
+						<Z>-0.1424560546875</Z>
+					</Point>
+					<Point>
+						<X>-36.53617162632872</X>
+						<Y>-33.117335127084516</Y>
+						<Z>-0.1424560546875</Z>
+					</Point>
+					<Point>
+						<X>-37.31464501484879</X>
+						<Y>-34.303454726352356</Y>
+						<Z>-0.150634765625</Z>
+					</Point>
+					<Point>
+						<X>-37.31464501484879</X>
+						<Y>-34.303454726352356</Y>
+						<Z>-0.150634765625</Z>
+					</Point>
+					<Point>
+						<X>-37.31464501484879</X>
+						<Y>-34.303454726352356</Y>
+						<Z>-0.150634765625</Z>
+					</Point>
+					<Point>
+						<X>-49.87532401832868</X>
+						<Y>-56.3810957580572</Y>
+						<Z>-0.117462158203125</Z>
+					</Point>
+					<Point>
+						<X>-49.87532401832868</X>
+						<Y>-56.3810957580572</Y>
+						<Z>-0.117462158203125</Z>
+					</Point>
+					<Point>
+						<X>-49.87532401832868</X>
+						<Y>-56.3810957580572</Y>
+						<Z>-0.117462158203125</Z>
+					</Point>
+					<Point>
+						<X>-51.130188741575694</X>
+						<Y>-58.52787084609736</Y>
+						<Z>-0.114105224609375</Z>
+					</Point>
+					<Point>
+						<X>-51.130188741575694</X>
+						<Y>-58.52787084609736</Y>
+						<Z>-0.114105224609375</Z>
+					</Point>
+					<Point>
+						<X>-51.130188741575694</X>
+						<Y>-58.52787084609736</Y>
+						<Z>-0.114105224609375</Z>
+					</Point>
+					<Point>
+						<X>-51.91066862824664</X>
+						<Y>-59.80271361989435</Y>
+						<Z>-0.1082763671875</Z>
+					</Point>
+					<Point>
+						<X>-51.91066862824664</X>
+						<Y>-59.80271361989435</Y>
+						<Z>-0.1082763671875</Z>
+					</Point>
+					<Point>
+						<X>-51.91066862824664</X>
+						<Y>-59.80271361989435</Y>
+						<Z>-0.1082763671875</Z>
+					</Point>
+					<Point>
+						<X>-52.835449498554226</X>
+						<Y>-61.13898665562738</Y>
+						<Z>-0.112335205078125</Z>
+					</Point>
+					<Point>
+						<X>-52.835449498554226</X>
+						<Y>-61.13898665562738</Y>
+						<Z>-0.112335205078125</Z>
+					</Point>
+					<Point>
+						<X>-35.54214371074969</X>
+						<Y>-43.08513457554524</Y>
+						<Z>-0.112335205078125</Z>
+					</Point>
+				</Points>
+				<Bidirectional>true</Bidirectional>
+				<Presentation>
+					<RailStopline>
+						<Id>1796258315331</Id>
+						<Name><![CDATA[aloneCoal12_F]]></Name>
+						<X>2936</X>
+						<Y>-3548</Y>
+						<Label>
+							<X>10</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>true</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+						<Z>0</Z>
+						<EmbeddedObject>
+							<Id>1796258315334</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258315333</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+						<Offset>67.97190061707681</Offset>
+						<EmbeddedObject>
+							<Id>1796258315334</Id>
+							<ActiveObjectClass>
+								<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+								<ClassName>RailStopLineDescriptor</ClassName>
+							</ActiveObjectClass>
+							<GenericParameterSubstitute>
+								<GenericParameterSubstituteReference>
+									<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+									<ClassName>RailStopLineDescriptor</ClassName>
+									<ItemName>1588157718720</ItemName>
+								</GenericParameterSubstituteReference>
+							</GenericParameterSubstitute>
+							<Parameters>
+								<Parameter>
+									<Name><![CDATA[onTrainEnter]]></Name>
+								</Parameter>
+								<Parameter>
+									<Name><![CDATA[onTrainExit]]></Name>
+								</Parameter>
+							</Parameters>
+							<ReplicationFlag>false</ReplicationFlag>
+							<Replication Class="CodeValue">
+								<Code><![CDATA[100]]></Code>
+							</Replication>
+							<CollectionType>ARRAY_LIST_BASED</CollectionType>
+							<InitialLocationType>XYZ</InitialLocationType>
+							<ColumnCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</ColumnCode>
+							<RowCode Class="CodeValue">
+								<Code><![CDATA[0]]></Code>
+							</RowCode>
+							<LocationNameCode Class="CodeValue">
+								<Code><![CDATA[""]]></Code>
+							</LocationNameCode>
+							<InitializationType>SPECIFIED_NUMBER</InitializationType>
+							<InitializationDatabaseTableQuery>
+								<Id>1796258315333</Id>
+								<TableReference/>
+							</InitializationDatabaseTableQuery>
+							<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+							<QuantityColumn/>
+						</EmbeddedObject>
+					</RailStopline>
+				</Presentation>
+			</RailTrack>
 		</Presentation>
 	</Railyard>
+	<EmbeddedObjectPresentation>
+		<Id>1796331884588</Id>
+		<Name><![CDATA[trainAutoMove_presentation]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Rotation>0.0</Rotation>
+		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
+		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
+		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
+		<Latitude>0.0</Latitude>
+		<Longitude>0.0</Longitude>
+	</EmbeddedObjectPresentation>
+	<EmbeddedObjectPresentation>
+		<Id>1796332302476</Id>
+		<Name><![CDATA[railCar_presentation]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Rotation>0.0</Rotation>
+		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
+		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
+		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
+		<Latitude>0.0</Latitude>
+		<Longitude>0.0</Longitude>
+	</EmbeddedObjectPresentation>
 </Presentation>

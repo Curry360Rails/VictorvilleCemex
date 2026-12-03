@@ -53,6 +53,24 @@
 			<Inputs/>
 			<Outputs/>
 		</RunConfiguration>
+		<JavaClasses>
+			<JavaClass>
+				<Id>1796331376372</Id>
+				<Name><![CDATA[RailCargo]]></Name>
+			</JavaClass>
+			<JavaClass>
+				<Id>1796331376385</Id>
+				<Name><![CDATA[RailCargoTests]]></Name>
+			</JavaClass>
+			<JavaClass>
+				<Id>1796331469022</Id>
+				<Name><![CDATA[AStarIsBorn]]></Name>
+			</JavaClass>
+			<JavaClass>
+				<Id>1796331469023</Id>
+				<Name><![CDATA[RailwayAStarProvider]]></Name>
+			</JavaClass>
+		</JavaClasses>
 		<RequiredLibraryReference>
 			<LibraryName>com.anylogic.libraries.modules.markup_descriptors</LibraryName>
 			<VersionMajor>1</VersionMajor>
@@ -86,6 +104,12 @@
 		<RequiredLibraryReference>
 			<LibraryName>train_load_unload_tests</LibraryName>
 			<VersionMajor>0</VersionMajor>
+			<VersionMinor>0</VersionMinor>
+			<VersionBuild>0</VersionBuild>
+		</RequiredLibraryReference>
+		<RequiredLibraryReference>
+			<LibraryName>com.anylogic.libraries.fluid</LibraryName>
+			<VersionMajor>2</VersionMajor>
 			<VersionMinor>0</VersionMinor>
 			<VersionBuild>0</VersionBuild>
 		</RequiredLibraryReference>

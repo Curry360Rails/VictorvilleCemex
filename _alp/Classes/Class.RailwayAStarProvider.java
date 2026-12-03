@@ -1,0 +1,306 @@
+import com.anylogic.engine.Agent;
+import com.anylogic.engine.Position;
+import com.anylogic.engine.markup.RailwayNetwork;
+import com.anylogic.engine.markup.RailwaySwitch;
+import com.anylogic.engine.markup.RailwayTrack;
+import com.anylogic.engine.routing.astar.IAStarProvider;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RailwayAStarProvider implements IAStarProvider {
+
+    private final RailwayNetwork network;
+    private final Train train;
+    
+    private final RailwayTrack sourceTrack;
+    private final double sourceOffset;
+    
+    private final RailwayTrack targetTrack;
+    private final double targetOffset;
+
+    // Small distance used to estimate local track direction near a switch.
+    // Use your model distance units.
+    private static final double directionProbeOffset = 1.0;
+
+    /*
+    public RailwayAStarProvider(
+    		RailwayNetwork network,
+    		Train train,
+    		RailwayTrack targetTrack,
+    		double targetOffset
+	) {
+        this(network, train, targetTrack, targetOffset);
+    }
+    */
+
+    public RailwayAStarProvider(
+            RailwayNetwork network,
+            Train train,
+            //double directionProbeOffset,
+            RailwayTrack targetTrack,
+            double targetOffset
+    ) {
+        this.network = network;
+        this.train = train;
+        //this.directionProbeOffset = directionProbeOffset;
+        
+        this.sourceTrack = train.getTrack(true);
+        this.sourceOffset = train.getOffset(true, METER);
+        
+        this.targetTrack = targetTrack;
+        this.targetOffset = targetOffset;
+    }
+
+    @Override
+    public List<Object> getOutgoingEdges(Object vertex, Object fromEdge) {
+        RailwayTrack currentTrack = (RailwayTrack) vertex;
+
+        List<Object> result = new ArrayList<>();
+
+        RailwaySwitch startSwitch = currentTrack.getStartSwitch();
+        RailwaySwitch endSwitch = currentTrack.getEndSwitch();
+
+        if (startSwitch != null) {
+            result.add(startSwitch);
+        }
+
+        if (endSwitch != null && endSwitch != startSwitch) {
+            result.add(endSwitch);
+        }
+
+        return result;
+    }
+    
+    private boolean isTrackOccupiedByOtherTrain(RailwayTrack track) {
+    	List<Agent> trainsToAvoid = track.getTrains();
+        if (track == null || trainsToAvoid == null) {
+            return false;
+        }
+
+        for (Agent otherTrain : trainsToAvoid) {
+            if (otherTrain == null) {
+                continue;
+            }
+
+            if (otherTrain == train) {
+                continue;
+            }
+
+            if (((Train)otherTrain).getTrack(true) == track
+            		|| ((Train)otherTrain).getTrack(false) == track) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    public List<Object> getOppositeVertices(Object vertex, Object edge) {
+        RailwayTrack currentTrack = (RailwayTrack) vertex;
+        RailwaySwitch sw = (RailwaySwitch) edge;
+
+        List<Object> result = new ArrayList<>();
+
+        for (RailwayTrack candidateTrack : sw.getTracks()) {
+            if (candidateTrack == currentTrack) {
+                continue;
+            }
+
+            if (candidateTrack.isBlocked()) {
+                continue;
+            }
+
+            if (train != null && !candidateTrack.isAvailableFor(train)) {
+                continue;
+            }
+            
+         // Avoid occupied tracks entirely, unless this is the destination track.
+            if (candidateTrack != targetTrack
+                    && isTrackOccupiedByOtherTrain(candidateTrack)) {
+                continue;
+            }
+
+            // Reject sharp diverging turns:
+            // if the angle between the two tracks at the switch is acute,
+            // do not allow currentTrack -> candidateTrack.
+            if (angleAtSwitchIsAcute(sw, currentTrack, candidateTrack)) {
+                continue;
+            }
+
+            result.add(candidateTrack);
+        }
+
+        return result;
+    }
+
+    @Override
+    public double getEdgeScore(Object edge, Object fromVertex, Object toVertex) {
+        return 0.0;
+    }
+
+    @Override
+    public double getVertexScore(Object vertex, Object fromEdge, Object toEdge) {
+        RailwayTrack track = (RailwayTrack) vertex;
+
+        // Source and target are the same track.
+        if (track == sourceTrack && track == targetTrack) {
+            return Math.abs(targetOffset - sourceOffset);
+        }
+
+        // Source track:
+        // charge only distance from the train's current offset to the exit switch.
+        if (track == sourceTrack) {
+            RailwaySwitch exitSwitch = (RailwaySwitch) toEdge;
+
+            if (exitSwitch == null) {
+                return 0.0;
+            }
+
+            double exitOffset = exitSwitch.trackStarts(track)
+                    ? 0.0
+                    : track.length();
+
+            return Math.abs(exitOffset - sourceOffset);
+        }
+
+        // Destination track:
+        // charge only distance from the entry switch to the requested destination offset.
+        if (track == targetTrack) {
+            RailwaySwitch entrySwitch = (RailwaySwitch) fromEdge;
+
+            if (entrySwitch == null) {
+                return 0.0;
+            }
+
+            double entryOffset = entrySwitch.trackStarts(track)
+                    ? 0.0
+                    : track.length();
+
+            return Math.abs(targetOffset - entryOffset);
+        }
+
+        // Intermediate tracks:
+        // full traversal cost.
+        return track.length();
+    }
+
+    @Override
+    public double getHeuristicScore(Object sourceVertex, Object targetVertex) {
+        RailwayTrack sourceTrack = (RailwayTrack) sourceVertex;
+        RailwayTrack destinationTrack = (RailwayTrack) targetVertex;
+
+        Position ps = new Position();
+        Position pt = new Position();
+
+        sourceTrack.getPositionAtOffset(sourceTrack.length() / 2.0, ps);
+
+        if (destinationTrack == targetTrack) {
+            destinationTrack.getPositionAtOffset(targetOffset, pt);
+        } else {
+            destinationTrack.getPositionAtOffset(destinationTrack.length() / 2.0, pt);
+        }
+
+        double dx = ps.getX() - pt.getX();
+        double dy = ps.getY() - pt.getY();
+        double dz = ps.getZ() - pt.getZ();
+
+        return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+    
+    /*
+     *  makes the search behave more like Dijkstra’s algorithm and 
+     * 	avoids a bad heuristic producing surprising route choices
+    @Override
+    public double getHeuristicScore(Object sourceVertex, Object targetVertex) {
+        return 0.0;
+    }
+    */
+
+    public static boolean angleAtSwitchIsAcute(
+            RailwaySwitch sw,
+            RailwayTrack trackA,
+            RailwayTrack trackB
+    ) {
+        Vector3D a = outwardDirectionAtSwitch(sw, trackA);
+        Vector3D b = outwardDirectionAtSwitch(sw, trackB);
+
+        if (a == null || b == null) {
+            return false;
+        }
+
+        double dot = a.dot(b);
+
+        // If both vectors are normalized:
+        // dot > 0 means angle < 90 degrees, i.e. acute.
+        return dot > 0.0;
+    }
+
+    private static Vector3D outwardDirectionAtSwitch(
+            RailwaySwitch sw,
+            RailwayTrack track
+    ) {
+        double len = track.length();
+
+        if (len <= 0) {
+            return null;
+        }
+
+        double d = Math.min(directionProbeOffset, len / 2.0);
+
+        Position p0 = new Position();
+        Position p1 = new Position();
+
+        if (sw.trackStarts(track)) {
+            // Track begins at this switch.
+            // Outward direction is from offset 0 toward offset d.
+            track.getPositionAtOffset(0.0, p0);
+            track.getPositionAtOffset(d, p1);
+        } else {
+            // Track ends at this switch.
+            // Outward direction is from the switch/end backward along the track.
+            // p0 = position at switch/end
+            // p1 = nearby point away from the switch
+            track.getPositionAtOffset(len, p0);
+            track.getPositionAtOffset(len - d, p1);
+        }
+
+        double vx = p1.getX() - p0.getX();
+        double vy = p1.getY() - p0.getY();
+        double vz = p1.getZ() - p0.getZ();
+
+        Vector3D v = new Vector3D(vx, vy, vz);
+
+        if (v.length() == 0.0) {
+            return null;
+        }
+
+        return v.normalized();
+    }
+
+    private static class Vector3D {
+        final double x;
+        final double y;
+        final double z;
+
+        Vector3D(double x, double y, double z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        double length() {
+            return Math.sqrt(x * x + y * y + z * z);
+        }
+
+        Vector3D normalized() {
+            double len = length();
+            return new Vector3D(x / len, y / len, z / len);
+        }
+
+        double dot(Vector3D other) {
+            return x * other.x + y * other.y + z * other.z;
+        }
+    }
+}
