@@ -340,6 +340,36 @@ public class RailwayAStarProvider implements IAStarProvider {
         return null;
     }
 
+    // Service traversal: unlike reversal clearance, do not choose an ambiguous branch.
+    // All distances are metres. A null result means the operation is not feasible.
+    public static Clearance servicePoint(Train train, RailwayTrack track, double offset,
+                                         int sign, double distance) {
+        if (track == null || !Double.isFinite(offset) || !Double.isFinite(distance)
+            || distance < 0 || (sign != 1 && sign != -1)) return null;
+        java.util.Set<RailwayTrack> seen = new java.util.HashSet<>();
+        while (track != null && seen.add(track)) {
+            double len = track.length(METER);
+            if (offset < 0 || offset > len || track.isBlocked() || !track.isAvailableFor(train)) return null;
+            for (Agent other : track.getTrains()) if (other != train) return null;
+            double room = sign > 0 ? len-offset : offset;
+            if (distance <= room + 1e-8)
+                return new Clearance(track, Math.max(0, Math.min(len, offset+sign*distance)));
+            distance -= room;
+            RailwaySwitch exit = sign > 0 ? track.getEndSwitch() : track.getStartSwitch();
+            if (exit == null) return null;
+            RailwayTrack next = null;
+            for (RailwayTrack candidate : exit.getTracks()) {
+                if (candidate == track || seen.contains(candidate) || angleAtSwitchIsAcute(exit,track,candidate)) continue;
+                if (next != null) return null; // no arbitrary turnout selection
+                next = candidate;
+            }
+            if (next == null) return null;
+            sign = exit.trackStarts(next) ? 1 : -1;
+            track = next; offset = sign > 0 ? 0 : track.length(METER);
+        }
+        return null;
+    }
+
     private static class Vector3D {
         final double x;
         final double y;

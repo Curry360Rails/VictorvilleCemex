@@ -578,7 +578,7 @@ arrivedAtStation(train);]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[track]]></Code>
+					<Code><![CDATA[carTargetTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -947,7 +947,7 @@ finishCar(agent);]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[track]]></Code>
+					<Code><![CDATA[carTargetTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

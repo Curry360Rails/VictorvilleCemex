@@ -26,7 +26,7 @@ private void beginTrain(Agent train) {
     lastCrawlSpeed=plan.speed;
     if (RailCargo.side(train,"getTrack",forward)==track && plan.eligible>0) {
         int sign=((Boolean)RailCargo.side(train,"getOrientation",forward))==forward?1:-1;
-        plan.validateFootprint(offset,sign,track.length(METER));
+        validateServicePath((Train)train,sign);
         double current=((Number)RailCargo.side(train,"getOffset",forward)).doubleValue();
         if(sign*(offset-current)<-0.001)
             throw new IllegalArgumentException("Station is behind the leading end; choose the other direction or route upstream first");
@@ -35,12 +35,23 @@ private void beginTrain(Agent train) {
 // Resolve physical track direction after native routing.
 private void arrivedAtStation(Agent train) {
     travelSign = ((Boolean)RailCargo.side(train,"getOrientation",plan.forward))==plan.forward?1:-1;
-    plan.validateFootprint(offset,travelSign,track.length(METER));
+    validateServicePath((Train)train,travelSign);
 }
 // Bypass movement entirely if no cars can transfer cargo.
 private boolean hasWork() { return plan.eligible>0; }
 // Pure target lookup: never advance the plan from a parameter expression.
-private double carTarget() { return plan.target(offset,travelSign,plan.rolling); }
+private void validateServicePath(Train train,int sign) {
+    if (RailwayAStarProvider.servicePoint(train,track,offset,sign,plan.length)==null)
+        throw new IllegalStateException("[SERVICE PATH] no clear continuous footprint: "+track.getName()+" offset_m="+offset+" sign="+sign+" required_m="+plan.length);
+}
+private RailwayAStarProvider.Clearance carPosition() {
+    double distance=plan.rolling?plan.current().end():plan.current().center();
+    RailwayAStarProvider.Clearance point=RailwayAStarProvider.servicePoint((Train)activeTrain,track,offset,travelSign,distance);
+    if(point==null) throw new IllegalStateException("[SERVICE TARGET] unavailable path car="+plan.index+" distance_m="+distance);
+    return point;
+}
+private RailwayTrack carTargetTrack() { return carPosition().track; }
+private double carTarget() { return carPosition().offset; }
 // Stationary transfer duration = tonnes / short tons per second.
 private double dwellSeconds() { return plan.current().quantity/plan.rate; }
 // Capture a stable routing decision for this step, not a mutable index expression.

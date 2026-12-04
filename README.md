@@ -1,1 +1,3 @@
-Parametric single-worker service baseline. Default: clinker loading, maximum 20 cars per cut, all matching startup inventory. Configure taskCommodity, taskLoading, maxLoadCars, maxUnloadCars, maxTaskCars in Main Additional class code. Zero maximum means unlimited. Coal startup is empty by default; set its startupLoaded entry true for unloading. Existing native split/drop blocks and one-locomotive controller retained. Mainline and concurrent dispatch not implemented. Native runtime unverified.
+Incremental service geometry revision
+
+Baseline: test3D (8)(1).zip. Existing dispatcher and regression scenario retained. Service targets now traverse connected tracks in metres, rejecting occupied or ambiguous continuations. Approach must still fit on station track. Native runtime tests required. Multi-worker dispatch, mainline scenarios and aggregate scheduling are not implemented in this revision.

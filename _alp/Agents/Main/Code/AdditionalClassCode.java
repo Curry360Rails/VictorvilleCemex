@@ -63,6 +63,15 @@ void setDemoDestination(Job j,RailwayTrack track,double offset) {
     if(track!=null) traceln("[DEST SET] step="+j.step+" action="+j.action+" track="+track.getName()+" offset_m="+offset+" length_m="+track.length(METER)+" length_model="+track.length()+" equivalent_model="+(offset*track.length()/track.length(METER)));
     if(track==null || offset<0 || offset>track.length(METER)) throw new IllegalArgumentException("Invalid job destination");
 }
+// Prefer the original single-track service direction, then test connected geometry.
+int connectedServiceDirection(Train t,RailwayTrack tr,double off,double gap){
+ int preferred=serviceDirection(off,tr.length(METER),t.getLength(METER),gap);
+ for(int sign:new int[]{preferred==0?1:preferred,preferred==0?-1:-preferred}){
+  double approach=off-sign*gap;
+  if(approach>=0 && approach<=tr.length(METER) && RailwayAStarProvider.servicePoint(t,tr,off,sign,t.getLength(METER))!=null)return sign;
+ }
+ return 0;
+}
 // Executed on entry to the one-second preparation delay, never in an upstream exit callback.
 void prepareDemoJob(Train t) {
     if(runClinkerJobs){prepareClinkerJob(t);return;}
@@ -91,7 +100,7 @@ void prepareDemoJob(Train t) {
     if(j.action==1 || j.action==2) {
         j.serviceOffset=j.offset;
         double len=j.track.length(METER), consist=t.getLength(METER), gap=10;
-        j.serviceSign=serviceDirection(j.serviceOffset,len,consist,gap);
+        j.serviceSign=connectedServiceDirection(t,j.track,j.serviceOffset,gap);
         // Prefer the direction already facing the station when feasible.
         for(boolean end : new boolean[]{true,false}) {
             if(t.getTrack(end)!=j.track) continue;
@@ -117,7 +126,7 @@ void configureDemoService(Train t) {
         int sign=t.getOrientation(end)==end?1:-1;
         double distance=sign*(j.serviceOffset-t.getOffset(end,METER));
         double finish=j.serviceOffset+sign*t.getLength(METER);
-        if(distance>0.05 && finish>=0 && finish<=j.track.length(METER)) {
+        if(distance>0.05 && RailwayAStarProvider.servicePoint(t,j.track,j.serviceOffset,sign,t.getLength(METER))!=null) {
             forward=end; found=true; break;
         }
     }
@@ -566,8 +575,8 @@ void prepareClinkerJob(Train t){
   else if(!taskLoading && j.commodity.equals("clinker")){tr=unloadClinkerPos.getTrack();off=unloadClinkerPos.getOffset(METER);}
   else throw new IllegalArgumentException("No configured service for "+j.commodity);
   checkDemo(tr!=null,"configured service track");
-  int sign=serviceDirection(off,tr.length(METER),length,10);
-  if(sign==0 && taskLoading && j.commodity.equals("clinker")){tr=loadClinkerPos2.getTrack();off=loadClinkerPos2.getOffset(METER);sign=serviceDirection(off,tr.length(METER),length,10);}
+  int sign=connectedServiceDirection(t,tr,off,10);
+  if(sign==0 && taskLoading && j.commodity.equals("clinker")){tr=loadClinkerPos2.getTrack();off=loadClinkerPos2.getOffset(METER);sign=connectedServiceDirection(t,tr,off,10);}
   jobLog("JOB DECISION","loader="+tr.getName()+" service_m="+off+" direction="+sign+" consist_m="+length);
   checkDemo(sign!=0,"task service footprint");j.serviceOffset=off;j.serviceSign=sign;setDemoDestination(j,tr,off-sign*10);
  }else if(jobPhase==5){
