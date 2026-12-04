@@ -140,6 +140,7 @@ if(debugMovement){
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = true;
 routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
@@ -491,6 +492,7 @@ if(debugMovement){
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = false;
 routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
@@ -880,6 +882,7 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = true;
 routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
@@ -1052,6 +1055,7 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = false;
 routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>

@@ -152,32 +152,18 @@ if (commonSwitch == null) {
     return true;
 }
 
-double trainOffset = train.getOffset(true);
-
-double switchOffset = commonSwitch.trackStarts(currentTrack)
-        ? 0.0
-        : currentTrack.length();
-
-boolean isSwitchAtEndOfTrack = commonSwitch.trackStarts(currentTrack)
-        ? false
-        : true;
-        
-boolean isTrainFacingEndOfTrack = train.getOrientation(true); 
-/*
-if(debugMovement){ 
-	traceln();
-	traceln("isTrainMovingForwardToNextTrack");
-	traceln(currentTrack.getName());
-	traceln(commonSwitch.trackStarts(currentTrack));
-	traceln(trainOffset);
-	traceln(switchOffset);
+// After a completed leg, retain its direction unless the planned route
+// returns through the same switch (a clearance/reversal maneuver).
+if (routeTrackIndex > 0) {
+    RailwayTrack previousTrack = getRouteTrack(routeTrackIndex - 1);
+    RailwaySwitch entry = getCommonSwitch(previousTrack, currentTrack);
+    boolean reverse = entry != null && entry == commonSwitch;
+    boolean forward = reverse ? !lastLegForward : lastLegForward;
+    if (debugMovement) traceln("[LEG DIRECTION] index="+routeTrackIndex+" previousForward="+lastLegForward+" reversal="+reverse+" forward="+forward);
+    return forward;
 }
-*/
-//boolean switchIsAtBeginning
-
-//if(train.orien)
-
-return isSwitchAtEndOfTrack == isTrainFacingEndOfTrack;
+// Preserve the original initial direction selection.
+return !commonSwitch.trackStarts(currentTrack) == train.getOrientation(true);
 /*ALCODEEND*/}
 
 double setNewTarget(Train train,RailwayTrack newTrack,double newOffset)
