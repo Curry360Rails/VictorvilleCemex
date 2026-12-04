@@ -2142,6 +2142,7 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<PresentationFlag>true</PresentationFlag>
 				<ShowLabel>false</ShowLabel>
 				<DrawMode>SHAPE_DRAW_2D</DrawMode>
+				<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 				<EmbeddedIcon>false</EmbeddedIcon>
 				<Z>0</Z>
 				<ZHeight>0</ZHeight>
@@ -2154,7 +2155,6 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<Rotation>0.0</Rotation>
 				<FillColor>-8355712</FillColor>
 				<FillMaterial>null</FillMaterial>
-			<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 			</Oval>
 			<Rectangle>
 				<Id>1900000000103</Id>
@@ -2169,6 +2169,7 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<PresentationFlag>true</PresentationFlag>
 				<ShowLabel>false</ShowLabel>
 				<DrawMode>SHAPE_DRAW_2D</DrawMode>
+				<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 				<EmbeddedIcon>false</EmbeddedIcon>
 				<Z>0</Z>
 				<ZHeight>0</ZHeight>
@@ -2181,7 +2182,6 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<Rotation>0.0</Rotation>
 				<FillColor>-14540254</FillColor>
 				<FillMaterial>null</FillMaterial>
-			<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 			</Rectangle>
 			<Text>
 				<Id>1900000000104</Id>

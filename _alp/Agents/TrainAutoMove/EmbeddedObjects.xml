@@ -210,7 +210,7 @@ routeTrackIndex++;]]></Code>
 			<Parameter>
 				<Name><![CDATA[condition]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[isAtDestination(agent) || sameTrackTarget]]></Code>
+					<Code><![CDATA[(isAtDestination(agent) || sameTrackTarget)]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

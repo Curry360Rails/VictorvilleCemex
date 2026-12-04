@@ -182,7 +182,13 @@ if(!isTrainOccupyingOffset(train, newTrack, newOffset)){
 		traceln(train.getTrack(false).getName());
 		traceln(train.myGetCar(train.size()-1).getOffset(false, METER));
 		//traceln("isAtDestination: %b", b);
-		traceln();
+	    traceln("[TARGET CHANGED] time_s=" + time(SECOND)
+		    + " index=" + routeTrackIndex
+		    + " target=" + targetTrack.getName()
+		    + " offset_m=" + targetOffset
+		    + " sameTrackTarget=" + sameTrackTarget
+		    + " changed=" + targetTrackChanged);
+	    traceln();
 	}
 }else{
 	getExperimentHost().showMessageDialog("Invalid Target, ambiguous destination.\nPlease choose somewhere the train is not occupying");
@@ -643,6 +649,7 @@ if(debugMovement){
 	traceln(agent.getTrack(false).getName());
 	traceln(agent.myGetCar(agent.size()-1).getOffset(false, METER));
 	traceln("isAtDestination: %b", b);
+    traceln("[ROUTE DECISION] time_s="+time(SECOND)+" index="+routeTrackIndex+" reached="+b+" sameTrackTarget="+sameTrackTarget+" changed="+targetTrackChanged);
 	traceln();
 }
 return b;
