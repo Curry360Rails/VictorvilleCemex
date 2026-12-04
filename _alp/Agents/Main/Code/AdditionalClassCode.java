@@ -163,11 +163,21 @@ void startDemo() {
 }
 
 // Presentation-only layout. Coordinates are in Main model units.
-public double trainOverlayZoomThreshold = 0.25;
-public double trainOverlaySizeMultiplier = 0.32;
+public double trainOverlayZoomThreshold = 1000;
+public double trainOverlaySizeMultiplier = 0.85;
 private int nextOverlayId=1;
 private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
 private RailCar selectedOverlay;
+private final java.util.Map<Train,Boolean> overlayDirection = new java.util.WeakHashMap<Train,Boolean>();
+boolean overlayLeadingForward(Train t) {
+    TrainAutoMove m=moveToCoupleDecoupleLoadUnloadOrStaging;
+    Object b=t.currentBlock();
+    if(b==m.trainMoveForward) overlayDirection.put(t,true);
+    else if(b==m.trainMoveBackward) overlayDirection.put(t,false);
+    else if(loadAtTarget.getActiveTrain()==t) overlayDirection.put(t,loadAtTarget.overlayServiceForward());
+    else if(unloadAtTarget.getActiveTrain()==t) overlayDirection.put(t,unloadAtTarget.overlayServiceForward());
+    return !Boolean.FALSE.equals(overlayDirection.get(t));
+}
 public void selectTrainOverlay(RailCar car) {
     selectedOverlay = selectedOverlay==car ? null : car;
     refreshTrainOverlays();
@@ -190,13 +200,14 @@ public void refreshTrainOverlays() {
         ArrayList<java.awt.geom.Rectangle2D.Double> used=new ArrayList<>();
         double unit=trainOverlaySizeMultiplier/Math.max(zoom,0.001);
         for(Train tr:list) {
-            RailCar car=tr.myGetCar(0);
             boolean powered=overlayPriority(tr)>0;
+            boolean leadingForward=!powered || overlayLeadingForward(tr);
+            RailCar car=tr.myGetCar(leadingForward?0:tr.size()-1);
             boolean expanded=powered || car==selectedOverlay;
             double w=expanded?248:86, h=expanded?58:20;
-            RailwayTrack track=tr.getTrack(true);
+            RailwayTrack track=tr.getTrack(leadingForward);
             if(track==null) continue;
-            double off=tr.getOffset(true,METER)*track.length()/track.length(METER);
+            double off=tr.getOffset(leadingForward,METER)*track.length()/track.length(METER);
             Position p=track.getPositionAtOffset(Math.max(0,Math.min(track.length(),off)),new Position());
             // Conservative padding also covers the first car's center vs front offset.
             double pad=12*unit+4.0;
@@ -441,7 +452,7 @@ void observeClinkerProgress(){
 }
 void validateStartupInventory(){
  checkDemo(startupCompleted.size()==12 && startupCarsCreated==305,"startup regression counts");
- Set<RailCar> unique=Collections.newSetFromMap(new IdentityHashMap<RailCar,Boolean>());
+ Set<RailCar> unique=Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar,Boolean>());
  for(int i=0;i<12;i++){
   Train t=startupCompleted.get(i);
   checkDemo(t.size()==startupCounts[i] && t.getTrack(true)==startupTracks[i] && Math.abs(t.getOffset(true,METER)-startupOffsets[i])<0.05,"startup regression anchor "+startupNames[i]);

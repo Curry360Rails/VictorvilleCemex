@@ -63,11 +63,11 @@ public class RailwayAStarProvider implements IAStarProvider {
         RailwaySwitch startSwitch = currentTrack.getStartSwitch();
         RailwaySwitch endSwitch = currentTrack.getEndSwitch();
 
-        if (startSwitch != null) {
+        if (startSwitch != null && (currentTrack != sourceTrack || sourceExitClear(currentTrack, startSwitch))) {
             result.add(startSwitch);
         }
 
-        if (endSwitch != null && endSwitch != startSwitch) {
+        if (endSwitch != null && endSwitch != startSwitch && (currentTrack != sourceTrack || sourceExitClear(currentTrack, endSwitch))) {
             result.add(endSwitch);
         }
 
@@ -98,6 +98,31 @@ public class RailwayAStarProvider implements IAStarProvider {
         return false;
     }
 
+    // Check the occupied interval of each other consist wholly on this track.
+    // Contact at the destination boundary is permitted for startup assembly.
+    static boolean crossesOccupied(double a, double b, double lo, double hi) {
+        return Math.min(Math.max(a,b),hi)-Math.max(Math.min(a,b),lo)>0.00001;
+    }
+    private boolean intervalClear(RailwayTrack track, double a, double b) {
+        for (Agent item:track.getTrains()) {
+            if (item==train || !(item instanceof Train)) continue;
+            Train other=(Train)item;
+            if(other.getTrack(true)!=track || other.getTrack(false)!=track) continue;
+            double x=other.getOffset(true,METER), y=other.getOffset(false,METER);
+            if(crossesOccupied(a,b,Math.min(x,y),Math.max(x,y))) {
+                traceln("[ROUTE OCCUPIED INTERVAL] track="+track.getName()+" path="+a+".."+b+" occupied="+x+".."+y);
+                return false;
+            }
+        }
+        return true;
+    }
+    private boolean sourceExitClear(RailwayTrack track, RailwaySwitch sw) {
+        if(train.getTrack(false)!=track) return true;
+        double a=train.getOffset(true,METER), b=train.getOffset(false,METER);
+        boolean start=sw.trackStarts(track);
+        return intervalClear(track,start?Math.min(a,b):Math.max(a,b),start?0:track.length(METER));
+    }
+
     @Override
     public List<Object> getOppositeVertices(Object vertex, Object edge) {
         RailwayTrack currentTrack = (RailwayTrack) vertex;
@@ -109,6 +134,8 @@ public class RailwayAStarProvider implements IAStarProvider {
             if (excluded.contains(candidateTrack) || candidateTrack == currentTrack) {
                 continue;
             }
+
+            if (candidateTrack == targetTrack && !intervalClear(candidateTrack, sw.trackStarts(candidateTrack)?0:candidateTrack.length(METER), targetOffset*candidateTrack.length(METER)/candidateTrack.length())) continue;
 
             if (candidateTrack.isBlocked()) {
                 continue;
