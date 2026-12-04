@@ -55136,28 +55136,6 @@ for(RailCar aRailCar : railCars){
 		</Presentation>
 	</Railyard>
 	<EmbeddedObjectPresentation>
-		<Id>1796331884588</Id>
-		<Name><![CDATA[trainAutoMove_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
 		<Id>1796332302476</Id>
 		<Name><![CDATA[railCar_presentation]]></Name>
 		<X>0</X>
@@ -55181,7 +55159,7 @@ for(RailCar aRailCar : railCars){
 	</EmbeddedObjectPresentation>
 	<EmbeddedObjectPresentation>
 		<Id>1796337807509</Id>
-		<Name><![CDATA[trainLoadUnload5_presentation]]></Name>
+		<Name><![CDATA[unloadAtTarget_presentation]]></Name>
 		<X>0</X>
 		<Y>0</Y>
 		<Label>
@@ -55203,7 +55181,7 @@ for(RailCar aRailCar : railCars){
 	</EmbeddedObjectPresentation>
 	<EmbeddedObjectPresentation>
 		<Id>1796337818574</Id>
-		<Name><![CDATA[trainLoadUnload6_presentation]]></Name>
+		<Name><![CDATA[loadAtTarget_presentation]]></Name>
 		<X>0</X>
 		<Y>0</Y>
 		<Label>
@@ -55224,96 +55202,8 @@ for(RailCar aRailCar : railCars){
 		<Longitude>0.0</Longitude>
 	</EmbeddedObjectPresentation>
 	<EmbeddedObjectPresentation>
-		<Id>1796337821944</Id>
-		<Name><![CDATA[trainLoadUnload3_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1796337825836</Id>
-		<Name><![CDATA[trainLoadUnload2_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1796337829660</Id>
-		<Name><![CDATA[trainLoadUnload1_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1796337833130</Id>
-		<Name><![CDATA[trainLoadUnload_presentation]]></Name>
-		<X>0</X>
-		<Y>0</Y>
-		<Label>
-			<X>10</X>
-			<Y>0</Y>
-		</Label>
-		<PublicFlag>true</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>false</ShowLabel>
-		<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-		<EmbeddedIcon>false</EmbeddedIcon>
-		<Z>0</Z>
-		<Rotation>0.0</Rotation>
-		<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
-		<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
-		<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
-		<Latitude>0.0</Latitude>
-		<Longitude>0.0</Longitude>
-	</EmbeddedObjectPresentation>
-	<EmbeddedObjectPresentation>
-		<Id>1796337837196</Id>
-		<Name><![CDATA[trainLoadUnload4_presentation]]></Name>
+		<Id>1796344009901</Id>
+		<Name><![CDATA[moveToCoupleDecoupleLoadUnloadOrStaging_presentation]]></Name>
 		<X>0</X>
 		<Y>0</Y>
 		<Label>

@@ -34,6 +34,7 @@ for(int i=0; i < 50; i++){
 	text.setFont(new Font(Font.MONOSPACED, Font.CENTER_BASELINE, 10));
 	texts.add(text);
 }]]></StartupCode>
+	<DestroyCode>coupleDecouple.set</DestroyCode>
 	<Generic>true</Generic>
 	<GenericParameter>
 		<Id>1792597976184</Id>
