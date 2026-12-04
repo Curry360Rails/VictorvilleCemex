@@ -138,6 +138,7 @@ startDemo();]]></StartupCode>
     <InheritedFromParentAgentType>true</InheritedFromParentAgentType>
   </ScaleRuler>
   <CurrentLevel>1792597976185</CurrentLevel>
+  <Events xmlns:al="http://anylogic.com"/>
   <Variables xmlns:al="http://anylogic.com"/>
   <EmbeddedObjects xmlns:al="http://anylogic.com"/>
   <Presentation>

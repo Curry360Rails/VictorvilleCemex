@@ -153,3 +153,27 @@ void startDemo() {
     if(demoCars<1 || demoCars>3) throw new IllegalArgumentException("Initial tests use 1-3 cars plus locomotive");
     workerTrains.inject(1);
 }
+
+// Train identification overlay; 2D presentation only.
+public double trainOverlayZoomThreshold = 0.25;
+public double trainOverlaySizeMultiplier = 1.0;
+private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
+public void refreshTrainOverlays() {
+    double zoom = getExperimentHost().getZoom();
+    Set<RailCar> next = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
+    if (Double.isFinite(zoom) && zoom > 0 && zoom < trainOverlayZoomThreshold) {
+        Set<Train> seen = Collections.newSetFromMap(new java.util.IdentityHashMap<Train, Boolean>());
+        for (RailwayTrack track : railwayNetwork.getTracks()) {
+            for (Object item : track.getTrains()) {
+                if (!(item instanceof Train)) continue;
+                Train train = (Train)item;
+                if (!seen.add(train) || train.size()==0) continue;
+                RailCar first = train.myGetCar(0);
+                first.refreshTrainOverlay(train, zoom, trainOverlaySizeMultiplier);
+                next.add(first);
+            }
+        }
+    }
+    for (RailCar car : overlayPrevious) if (!next.contains(car)) car.hideTrainOverlay();
+    overlayPrevious.clear(); overlayPrevious.addAll(next);
+}
