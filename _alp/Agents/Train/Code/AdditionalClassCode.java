@@ -1,0 +1,1 @@
+public Main.Job currentJob;
