@@ -49,7 +49,7 @@ in2_onEnter(myTrain2);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
-			<Value Class="CodeValue"><Code><![CDATA[myTrain1=train;]]></Code></Value></Parameter>
+			<Value Class="CodeValue"><Code><![CDATA[myTrain1=train1;]]></Code></Value></Parameter>
 		</Parameters>
 		<ReplicationFlag>false</ReplicationFlag>
 		<Replication Class="CodeValue">

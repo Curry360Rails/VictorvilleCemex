@@ -145,7 +145,7 @@ void completeDemoService(Train t,boolean loading) {
         checkDemo(Math.abs(s.amount-(loading?s.capacity:0))<0.001,"actual cargo transfer");
     }
     if(loading) demoLoads++; else demoUnloads++;
-    if(runClinkerJobs){checkDemo(loading==taskLoading && t.size()==selectedCars+1,"task service size");jobLog("JOB PHASE COMPLETE","loading "+jobPosition(t));jobPhase=5;return;}
+    if(runClinkerJobs){checkDemo(loading==(taskLoading && !recordingUnloadPending) && t.size()==selectedCars+1,"task service size");jobLog("JOB PHASE COMPLETE","loading="+loading+" "+jobPosition(t));if(recordingRoundTrip && loading){recordingUnloadPending=true;jobPhase=4;jobLog("SCENARIO DECISION","loaded clinker now eligible for river unloading");}else {recordingUnloadPending=false;jobPhase=5;}return;}
     j.step++; traceln("PASS native cargo service: "+j.commodity+" loading="+loading);
 }
 void completeDemoStage(Train t) {
@@ -315,6 +315,8 @@ boolean[] startupLoaded={false,false,false,true,false,false,false,false,false,tr
 RailwayTrack[] startupTracks;
 double[] startupOffsets;
 void initStartupInventory(){
+ configureRecordingScenario();
+ runJobTests();
  startupTracks=new RailwayTrack[]{aloneCoal19_B.getTrack(),aloneCement100_F.getTrack(),aloneCement14_F.getTrack(),aloneCement13_F.getTrack(),aloneCement9_B.getTrack(),aloneCement19_B.getTrack(),aloneCement12_F_2.getTrack(),aloneCement11_F.getTrack(),aloneCement12_F.getTrack(),aloneCement22_B.getTrack(),aloneCement16_B.getTrack(),aloneCement58_B.getTrack()};
  startupOffsets=new double[]{aloneCoal19_B.getOffset(METER),aloneCement100_F.getOffset(METER),aloneCement14_F.getOffset(METER),aloneCement13_F.getOffset(METER),aloneCement9_B.getOffset(METER),aloneCement19_B.getOffset(METER),aloneCement12_F_2.getOffset(METER),aloneCement11_F.getOffset(METER),aloneCement12_F.getOffset(METER),aloneCement22_B.getOffset(METER),aloneCement16_B.getOffset(METER),aloneCement58_B.getOffset(METER)};
  traceln("[STARTUP] inventory initialized: "+startupNames.length+" consists");
@@ -426,6 +428,23 @@ void startupArrived(Train t){
 }
 
 // Startup regression and five sequential native clinker jobs.
+// Select before running; restart the experiment between recordings.
+public String recordingScenario="CLINKER_REGRESSION";
+public int recordingCutMax=20;
+public int recordingCarLimit=20;
+boolean recordingRoundTrip=false;
+boolean recordingUnloadPending=false;
+void configureRecordingScenario(){
+ switch(recordingScenario.trim().toUpperCase(java.util.Locale.ROOT)){
+ case "CLINKER_REGRESSION": break;
+ case "INVENTORY": runClinkerJobs=false; break;
+ case "CLINKER_ROUND_TRIP": taskCommodity="clinker"; taskLoading=true; recordingRoundTrip=true; maxTaskCars=recordingCarLimit; maxLoadCars=recordingCutMax; break;
+ case "CEMENT_LOADING": taskCommodity="cement"; taskLoading=true; maxTaskCars=recordingCarLimit; maxLoadCars=recordingCutMax; break;
+ case "STORAGE_WAIT": taskCommodity="clinker"; taskLoading=true; maxTaskCars=recordingCarLimit; maxLoadCars=recordingCutMax; demoForceStorageFull=true; break;
+ default: throw new IllegalArgumentException("Unknown recording scenario: "+recordingScenario);
+ }
+ traceln("[SCENARIO START] "+recordingScenario+" maxCars="+maxTaskCars+" maxLoad="+maxLoadCars);
+}
 public boolean runClinkerJobs=true;
 // Scenario configuration, not execution assumptions. Zero maximum means no limit.
 public String taskCommodity="clinker";
@@ -534,7 +553,7 @@ void jobParked(Train t){
   if(++splitReceived==2){jobPhase=2;traceln("PASS native split: "+selectedCars+" + "+splitExpected);}
  }else if(jobPhase==6){
   checkDemo(t.size()==expectedParkedCars,"loaded drop size");
-  for(int i=0;i<t.size();i++){RailCar c=t.myGetCar(i);checkDemo(!c.isEngine && Math.abs(c.cargo.amount-(taskLoading?c.cargo.capacity:0))<0.001,"loaded drop cargo");}
+  for(int i=0;i<t.size();i++){RailCar c=t.myGetCar(i);checkDemo(!c.isEngine && Math.abs(c.cargo.amount-(taskLoading && !recordingRoundTrip?c.cargo.capacity:0))<0.001,"loaded drop cargo");}
   clinkerParked.add(t);lastParked=t;parkedReady=true;jobLog("JOB PARKED",jobPosition(t));finishClinkerDrop();
  }else throw new IllegalStateException("Unexpected parked train phase="+jobPhase);
 }
@@ -550,7 +569,7 @@ void finishClinkerDrop(){
  dropWorkerReady=false;parkedReady=false;consolidationPartner=null;consolidationJob=null;clinkerDone++;clinkerJobs.remove();jobProgressAt=time(SECOND);jobPhase=0;
  taskProcessedCars+=selectedCars;
  traceln("PASS task job "+clinkerDone+"; processed="+taskProcessedCars+" / "+taskTotalCars);
- if(taskProcessedCars==taskTotalCars){checkDemo(clinkerPicked==clinkerDone && (taskLoading?demoLoads:demoUnloads)==clinkerDone && clinkerJobs.isEmpty(),"task job totals");traceln("PASS task complete: "+taskProcessedCars+" cars");}
+ if(taskProcessedCars==taskTotalCars){checkDemo(clinkerPicked==clinkerDone && (taskLoading?demoLoads:demoUnloads)==clinkerDone && (!recordingRoundTrip || demoUnloads==clinkerDone) && clinkerJobs.isEmpty(),"task job totals");traceln("PASS task complete: "+taskProcessedCars+" cars");traceln("[SCENARIO COMPLETE] "+recordingScenario);}
 }
 void prepareClinkerJob(Train t){
  if(clinkerWorker==null){clinkerWorker=t;checkDemo(t.size()==1,"worker source");t.myGetCar(0).isEngine=true;RailCargo.setLocomotive(t.myGetCar(0));}
@@ -566,17 +585,18 @@ void prepareClinkerJob(Train t){
   jobLog("JOB DECISION","pickup cut="+jobPosition(clinkerCut)+" contact_m="+contact+" approach_m="+approach);
   j.action=3;j.contactOffset=contact;setDemoDestination(j,tr,approach);
  }else if(jobPhase==4){
-  j.action=taskLoading?1:2;double length=t.getLength(METER);
+  boolean loadingNow=taskLoading && !recordingUnloadPending;
+  j.action=loadingNow?1:2;double length=t.getLength(METER);
   RailwayTrack tr; double off;
-  if(taskLoading && j.commodity.equals("clinker")){tr=loadClinkerPos1.getTrack();off=loadClinkerPos1.getOffset(METER);}
-  else if(taskLoading && j.commodity.equals("cement")){tr=loadCementPos.getTrack();off=loadCementPos.getOffset(METER);}
-  else if(taskLoading && j.commodity.equals("aggregate")){tr=demoAggregateTrack;off=demoAggregateOffset;}
-  else if(!taskLoading && j.commodity.equals("coal")){tr=unloadCoalPos.getTrack();off=unloadCoalPos.getOffset(METER);}
-  else if(!taskLoading && j.commodity.equals("clinker")){tr=unloadClinkerPos.getTrack();off=unloadClinkerPos.getOffset(METER);}
+  if(loadingNow && j.commodity.equals("clinker")){tr=loadClinkerPos1.getTrack();off=loadClinkerPos1.getOffset(METER);}
+  else if(loadingNow && j.commodity.equals("cement")){tr=loadCementPos.getTrack();off=loadCementPos.getOffset(METER);}
+  else if(loadingNow && j.commodity.equals("aggregate")){tr=demoAggregateTrack;off=demoAggregateOffset;}
+  else if(!loadingNow && j.commodity.equals("coal")){tr=unloadCoalPos.getTrack();off=unloadCoalPos.getOffset(METER);}
+  else if(!loadingNow && j.commodity.equals("clinker")){tr=unloadClinkerPos.getTrack();off=unloadClinkerPos.getOffset(METER);}
   else throw new IllegalArgumentException("No configured service for "+j.commodity);
   checkDemo(tr!=null,"configured service track");
   int sign=connectedServiceDirection(t,tr,off,10);
-  if(sign==0 && taskLoading && j.commodity.equals("clinker")){tr=loadClinkerPos2.getTrack();off=loadClinkerPos2.getOffset(METER);sign=connectedServiceDirection(t,tr,off,10);}
+  if(sign==0 && loadingNow && j.commodity.equals("clinker")){tr=loadClinkerPos2.getTrack();off=loadClinkerPos2.getOffset(METER);sign=connectedServiceDirection(t,tr,off,10);}
   jobLog("JOB DECISION","loader="+tr.getName()+" service_m="+off+" direction="+sign+" consist_m="+length);
   checkDemo(sign!=0,"task service footprint");j.serviceOffset=off;j.serviceSign=sign;setDemoDestination(j,tr,off-sign*10);
  }else if(jobPhase==5){
