@@ -706,7 +706,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>teardrop.png</ClassName>
+				<ClassName>2d/teardrop.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>true</OriginalSize>
@@ -732,7 +732,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>Screenshot 2026-12-02 145154.png</ClassName>
+				<ClassName>2d/Screenshot 2026-12-02 145154.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -758,7 +758,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>Screenshot 2026-12-02 150031.png</ClassName>
+				<ClassName>2d/Screenshot 2026-12-02 150031.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -785,7 +785,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>Screenshot 2026-12-02 145141.png</ClassName>
+				<ClassName>2d/Screenshot 2026-12-02 145141.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -812,7 +812,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>main plant.png</ClassName>
+				<ClassName>2d/main plant.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -839,7 +839,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>main3.png</ClassName>
+				<ClassName>2d/main3.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -865,7 +865,7 @@
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>EastProcessing3.png</ClassName>
+				<ClassName>2d/EastProcessing3.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -1507,7 +1507,7 @@ for(RailCar aRailCar : railCars){
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>main1.png</ClassName>
+				<ClassName>2d/main1.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -1534,7 +1534,7 @@ for(RailCar aRailCar : railCars){
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>Screenshot 2026-12-02 170021.png</ClassName>
+				<ClassName>2d/Screenshot 2026-12-02 170021.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>
@@ -1560,7 +1560,7 @@ for(RailCar aRailCar : railCars){
 		<ImageFiles>
 			<ImageResourceReference>
 				<PackageName>test3d</PackageName>
-				<ClassName>Screenshot 2026-12-02 172200.png</ClassName>
+				<ClassName>2d/Screenshot 2026-12-02 172200.png</ClassName>
 			</ImageResourceReference>
 		</ImageFiles>
 		<OriginalSize>false</OriginalSize>

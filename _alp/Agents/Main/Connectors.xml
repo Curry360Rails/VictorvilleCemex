@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Connectors>
 	<Connector>
 		<Id>1796343964273</Id>
@@ -154,12 +154,12 @@
 		<TargetEmbeddedObjectReference>
 			<PackageName>test3d</PackageName>
 			<ClassName>Main</ClassName>
-			<ItemName>coupleDecouple</ItemName>
+			<ItemName>couplingForBeginner</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
 			<PackageName>test3d</PackageName>
 			<ClassName>CoupleDecouple</ClassName>
-			<ItemName>in2</ItemName>
+			<ItemName>in1</ItemName>
 		</TargetConnectableItemReference>
 		<Points>
 			<Point>
@@ -383,8 +383,8 @@
 	<Connector>
 		<Id>1796344823411</Id>
 		<Name><![CDATA[connector13]]></Name>
-		<X>4150</X>
-		<Y>-2700</Y>
+		<X>3850</X>
+		<Y>-2600</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -405,7 +405,7 @@
 		<TargetEmbeddedObjectReference>
 			<PackageName>test3d</PackageName>
 			<ClassName>Main</ClassName>
-			<ItemName>unpoweredRailCarWait</ItemName>
+			<ItemName>startupPrepareDelay</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
 			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
@@ -419,7 +419,50 @@
 			</Point>
 			<Point>
 				<X>40</X>
-				<Y>-30</Y>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+<Connector>
+		<Id>1999000000813</Id>
+		<Name><![CDATA[startupPrepareConnector]]></Name>
+		<X>3850</X>
+		<Y>-2600</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>startupPrepareDelay</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+			<ItemName>out</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>isAnchorOfIntendedString</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput</ClassName>
+			<ItemName>in</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>40</X>
+				<Y>0</Y>
 			</Point>
 		</Points>
 	</Connector>
@@ -936,6 +979,178 @@
 			<Point>
 				<X>-770</X>
 				<Y>-390</Y>
+			</Point>
+		</Points>
+	</Connector>
+	<Connector>
+		<Id>1796358855683</Id>
+		<Name><![CDATA[connector1]]></Name>
+		<X>4030</X>
+		<Y>-2580</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>moveToAnchor</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>TrainAutoMove</ClassName>
+			<ItemName>port1</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>couplingForBeginner</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+			<ItemName>in2</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>-50</X>
+				<Y>35</Y>
+			</Point>
+		</Points>
+	</Connector>
+	<Connector>
+		<Id>1796358885362</Id>
+		<Name><![CDATA[connector2]]></Name>
+		<X>3910</X>
+		<Y>-2600</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>isAnchorOfIntendedString</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput</ClassName>
+			<ItemName>outT</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>unpoweredRailCarWait</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+			<ItemName>in</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>120</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+	<Connector>
+		<Id>1796358934054</Id>
+		<Name><![CDATA[connector9]]></Name>
+		<X>3940</X>
+		<Y>-2545</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>isAnchorOfIntendedString</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput</ClassName>
+			<ItemName>outF</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>moveToAnchor</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>TrainAutoMove</ClassName>
+			<ItemName>port</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>-40</X>
+				<Y>-45</Y>
+			</Point>
+		</Points>
+	</Connector>
+	<Connector>
+		<Id>1796358952804</Id>
+		<Name><![CDATA[connector11]]></Name>
+		<X>4050</X>
+		<Y>-2600</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>couplingForBeginner</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+			<ItemName>out1</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>unpoweredRailCarWait</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+			<ItemName>in</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>140</X>
+				<Y>-130</Y>
 			</Point>
 		</Points>
 	</Connector>
