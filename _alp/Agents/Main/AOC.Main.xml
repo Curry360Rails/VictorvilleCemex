@@ -3,6 +3,7 @@
 	<Id>1792597976181</Id>
 	<Name><![CDATA[Main]]></Name>
 	<AdditionalClassCode xmlns:al="http://anylogic.com"/>
+	<Import><![CDATA[import java.util.IdentityHashMap;]]></Import>
 	<StartupCode><![CDATA[traceln("len: %f, meters",osmRail0180.length(METER));
 
 RailwayTrack t = osmRail0180;

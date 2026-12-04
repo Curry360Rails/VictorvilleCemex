@@ -1,6 +1,5 @@
-Startup assembly test
-=====================
+# Victorville startup and five clinker jobs
 
-One anchor is generated at each named position. Additional strings are generated on single tracks in nearest-first order, one at a time, and move to the exposed rear of the anchor. The anchor is released from the holding delay into coupling input 1; the moving string enters input 2. The merged train returns to the holding delay. Worker jobs remain disabled. The two long consists use explicit continuation tracks inferred from geometry; verify these in AnyLogic. The 100-car string fits on its anchor track. Runtime assertions check counts, cargo and anchor position; timeout detects stalled coupling. Native coupling and exact endpoint behavior have not been tested in AnyLogic. The holding delay output is temporarily dedicated to startup assembly, not regular worker pickup.
+Run the model normally. Set `runClinkerJobs=false` in Main additional class code for startup-only regression. Startup must pass 12 anchors, 305 unique cars and cargo checks before any worker is injected. Five jobs split 20 cars from the accessible front of the 100-car clinker consist, couple a single locomotive, load, park and decouple. Native assertions report each stage. Storage uses empty reachable tracks with room on either side of midpoint; if none exists the worker waits and retries. Worker remains in workerIdle after final drop.
 
-Place all PNG image assets in the 2d/ folder beside test3D.alpx. Keep 3D assets in their existing locations.
+Native AnyLogic compilation and execution have not been tested here. Pickup contact, native split output identity, storage accessibility and 20-car service footprint require runtime verification. Routing and startup assembly logic preserved.
