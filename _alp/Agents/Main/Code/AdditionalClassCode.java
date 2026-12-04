@@ -163,7 +163,7 @@ void startDemo() {
 }
 
 // Presentation-only layout. Coordinates are in Main model units.
-public double trainOverlayZoomThreshold = 400;
+public double trainOverlayZoomThreshold = 0.25;
 public double trainOverlaySizeMultiplier = 0.32;
 private int nextOverlayId=1;
 private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
@@ -191,7 +191,8 @@ public void refreshTrainOverlays() {
         double unit=trainOverlaySizeMultiplier/Math.max(zoom,0.001);
         for(Train tr:list) {
             RailCar car=tr.myGetCar(0);
-            boolean expanded=overlayPriority(tr)>0;
+            boolean powered=overlayPriority(tr)>0;
+            boolean expanded=powered || car==selectedOverlay;
             double w=expanded?248:86, h=expanded?58:20;
             RailwayTrack track=tr.getTrack(true);
             if(track==null) continue;
@@ -199,7 +200,16 @@ public void refreshTrainOverlays() {
             Position p=track.getPositionAtOffset(Math.max(0,Math.min(track.length(),off)),new Position());
             // Conservative padding also covers the first car's center vs front offset.
             double pad=12*unit+4.0;
-            double[] chosen=chooseOverlaySlot(p.getX(),p.getY(),w,h,unit,pad,used);
+            double[] chosen;
+            if(powered) {
+                chosen=chooseOverlaySlot(p.getX(),p.getY(),w,h,unit,pad,used);
+            } else {
+                // Parked labels never relocate. Suppress their box if it would cover a higher priority label.
+                chosen=new double[]{14,-10};
+                java.awt.geom.Rectangle2D.Double rect=new java.awt.geom.Rectangle2D.Double(p.getX()+chosen[0]*unit-pad,p.getY()+chosen[1]*unit-pad,w*unit+2*pad,h*unit+2*pad);
+                for(java.awt.geom.Rectangle2D.Double other:used) if(other.intersects(rect)){chosen=null;break;}
+                if(chosen!=null) used.add(rect);
+            }
             car.refreshTrainOverlay(tr,zoom,trainOverlaySizeMultiplier,expanded?timingLabel(tr):"",expanded,chosen);
             next.add(car);
         }
@@ -209,8 +219,7 @@ public void refreshTrainOverlays() {
     if(selectedOverlay!=null && !next.contains(selectedOverlay)) selectedOverlay=null;
 }
 int overlayPriority(Train tr) {
-    if(tr.myGetCar(0)==selectedOverlay) return 3;
-    for(int i=0;i<tr.size();i++) if(tr.myGetCar(i).isEngine) return 2;
+    for(int i=0;i<tr.size();i++) if(tr.myGetCar(i).isEngine) return tr.myGetCar(0)==selectedOverlay?3:2;
     return 0;
 }
 // Candidate offsets are in local label units; no slot means marker only.
@@ -413,6 +422,23 @@ RailCar splitFirst;
 int jobPhase=0, splitExpected, splitReceived, clinkerDone, clinkerPicked;
 boolean jobsInitialized=false, workerInjected=false;
 double jobProgressAt;
+public double jobStallSeconds=14400;
+private Train progressTrain;
+private RailwayTrack progressFront, progressRear;
+private double progressFrontM, progressRearM, progressCargo;
+private int progressPhase=-1, progressSize=-1;
+void observeClinkerProgress(){
+ Train t=clinkerWorker;
+ boolean changed=progressPhase!=jobPhase || progressTrain!=t;
+ if(t!=null && t.size()>0){
+  RailwayTrack f=t.getTrack(true), r=t.getTrack(false);
+  double fm=t.getOffset(true,METER), rm=t.getOffset(false,METER), cargo=0;
+  for(int i=0;i<t.size();i++) cargo+=t.myGetCar(i).cargo.amount;
+  changed |= f!=progressFront || r!=progressRear || t.size()!=progressSize || Math.abs(fm-progressFrontM)>=0.05 || Math.abs(rm-progressRearM)>=0.05 || Math.abs(cargo-progressCargo)>=0.001;
+  if(changed){progressFront=f;progressRear=r;progressFrontM=fm;progressRearM=rm;progressCargo=cargo;progressSize=t.size();}
+ }
+ if(changed){jobProgressAt=time(SECOND);progressPhase=jobPhase;progressTrain=t;}
+}
 void validateStartupInventory(){
  checkDemo(startupCompleted.size()==12 && startupCarsCreated==305,"startup regression counts");
  Set<RailCar> unique=Collections.newSetFromMap(new IdentityHashMap<RailCar,Boolean>());
@@ -427,7 +453,8 @@ void validateStartupInventory(){
 void clinkerTick(){
  if(!jobsInitialized){validateStartupInventory();jobsInitialized=true;if(!runClinkerJobs)return;clinkerRemainder=startupCompleted.get(1);for(int i=1;i<=5;i++)clinkerJobs.add(i);jobProgressAt=time(SECOND);traceln("[CLINKER] five jobs queued");}
  if(!runClinkerJobs || clinkerDone==5)return;
- if(time(SECOND)-jobProgressAt>14400)throw new IllegalStateException("Clinker job stalled phase="+jobPhase+" completed="+clinkerDone);
+ observeClinkerProgress();
+ if(time(SECOND)-jobProgressAt>jobStallSeconds)throw new IllegalStateException("Clinker job stalled phase="+jobPhase+" completed="+clinkerDone);
  if(jobPhase==0){
   checkDemo(clinkerRemainder!=null && clinkerRemainder.size()==100-20*clinkerDone,"remaining empty cars");
   if(clinkerRemainder.size()==20){clinkerCut=clinkerRemainder;clinkerRemainder=null;jobPhase=2;}
