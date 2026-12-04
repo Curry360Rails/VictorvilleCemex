@@ -1,0 +1,337 @@
+RailCar / myGetTrain
+return (Train) getTrain();
+
+RailCar / function
+return 118.0; /// (main.unloadTimePerCut*60/30);
+
+Train / myGetCar
+return (RailCar) getCar(i);
+
+Train / getLengthToCarMETER
+double lengthMeters = 0;
+if(fromFront){
+	int carIndex = 0;
+	int carCount = 0;
+	while(carCount < numCars){
+		RailCar car = (RailCar) getCar(carIndex);
+		lengthMeters += car.getLength(METER);
+		carIndex++;
+		if(!car.isEngine){
+			carCount++;
+			continue;
+		}
+		if((car.isEngine && includeLocos)){
+			carCount++;
+		}
+	}
+}
+else{
+
+	int carIndex = size()-1;
+	int carCount = 0;
+	while(carCount < numCars){
+		RailCar car = (RailCar) getCar(carIndex);
+		lengthMeters += car.getLength(METER);
+		carIndex--;
+		if(!car.isEngine){
+			carCount++;
+			continue;
+		}
+		if((car.isEngine && includeLocos)){
+			carCount++;
+		}
+	}
+}
+return lengthMeters;
+
+Train / recordTime
+double duration = time(HOUR)-startTime;
+startTime=0;
+return duration;
+
+TrainAutoMove / getRouteTrack
+if (currentRoute == null) {
+    return null;
+}
+
+List<Object> vertices = currentRoute.getVertices();
+
+if (vertices == null || index < 0 || index >= vertices.size()) {
+    return null;
+}
+
+return (RailwayTrack) vertices.get(index);
+
+TrainAutoMove / getCurrentRouteTrack
+return getRouteTrack(routeTrackIndex);
+
+TrainAutoMove / getNextRouteTrack
+return getRouteTrack(routeTrackIndex+1);
+
+TrainAutoMove / getNextNextRouteTrack
+return getRouteTrack(routeTrackIndex+2);
+
+TrainAutoMove / getCommonSwitch
+if (a == null || b == null) {
+    return null;
+}
+
+RailwaySwitch aStart = a.getStartSwitch();
+RailwaySwitch aEnd = a.getEndSwitch();
+
+if (aStart != null) {
+    for (RailwayTrack t : aStart.getTracks()) {
+        if (t == b) {
+            return aStart;
+        }
+    }
+}
+
+if (aEnd != null) {
+    for (RailwayTrack t : aEnd.getTracks()) {
+        if (t == b) {
+            return aEnd;
+        }
+    }
+}
+
+return null;
+
+TrainAutoMove / nextNextTrackIsAcuteWithCurrentTrack
+RailwayTrack currentTrack = getCurrentRouteTrack();
+RailwayTrack nextTrack = getNextRouteTrack();
+RailwayTrack nextNextTrack = getNextNextRouteTrack();
+
+if (currentTrack == null || nextTrack == null || nextNextTrack == null) {
+    return false;
+}
+
+RailwaySwitch sw = getCommonSwitch(currentTrack, nextNextTrack);
+
+if (sw == null) {
+    return false;
+}
+
+return getCommonSwitch(currentTrack,nextTrack)==sw && getCommonSwitch(nextTrack,nextNextTrack)==sw
+    && RailwayAStarProvider.angleAtSwitchIsAcute(sw, currentTrack, nextNextTrack);
+
+TrainAutoMove / getMoveToOffset
+RailwayTrack currentTrack = getCurrentRouteTrack();
+RailwayTrack nextTrack = getNextRouteTrack();
+
+if (currentTrack == null || nextTrack == null) {
+    return 0.0;
+}
+if (nextTrack == targetTrack) {
+    return targetOffset;
+}
+RailwaySwitch entrySwitch = getCommonSwitch(currentTrack, nextTrack);
+
+if (entrySwitch == null) {
+    if(debugMovement)traceln("null entry Switch");
+    return 0.0;
+}
+
+boolean isNextTrackForwards = entrySwitch.trackStarts(nextTrack);
+
+// IMPORTANT: offset is on nextTrack, not currentTrack
+double len = nextTrack.length(METER);
+
+if (nextNextTrackIsAcuteWithCurrentTrack()) {
+    RailwayAStarProvider.Clearance c=RailwayAStarProvider.clearance(train,nextTrack,entrySwitch);
+    if(c==null) throw new IllegalStateException("No switchback clearance on "+nextTrack.getName());
+    return c.offset;
+}
+
+// If nextTrack starts at the entry switch,
+// moving away from the entry switch means increasing offset.
+if (isNextTrackForwards) {
+    if(debugMovement)traceln("d");
+    return len;
+}
+
+if(debugMovement)traceln("e");
+
+// If nextTrack ends at the entry switch,
+// the far end of nextTrack is offset 0.
+return 0.0;
+
+TrainAutoMove / isTrainMovingForwardToNextTrack
+RailwayTrack currentTrack = getCurrentRouteTrack();
+RailwayTrack nextTrack = getNextRouteTrack();
+
+if (currentTrack == null || nextTrack == null) {
+    return true;
+}
+
+RailwaySwitch commonSwitch = getCommonSwitch(currentTrack, nextTrack);
+
+if (commonSwitch == null) {
+    return true;
+}
+
+// After a completed leg, retain its direction unless the planned route
+// returns through the same switch (a clearance/reversal maneuver).
+if (routeTrackIndex > 0) {
+    RailwayTrack previousTrack = getRouteTrack(routeTrackIndex - 1);
+    RailwaySwitch entry = getCommonSwitch(previousTrack, currentTrack);
+    boolean reverse = entry != null && entry == commonSwitch;
+    boolean forward = reverse ? !lastLegForward : lastLegForward;
+    if (debugMovement) traceln("[LEG DIRECTION] index="+routeTrackIndex+" previousForward="+lastLegForward+" reversal="+reverse+" forward="+forward);
+    return forward;
+}
+// Preserve the original initial direction selection.
+return !commonSwitch.trackStarts(currentTrack) == train.getOrientation(true);
+
+TrainAutoMove / isForwardOnTargetTrack
+if(train.getTrack(true).equals(track) && train.getOrientation(true)
+		|| train.getTrack(false).equals(track) && train.getOrientation(false))
+{
+	return true;	
+}
+return false;
+
+TrainAutoMove / getOffsetOnTrack
+if(train.getTrack(true).equals(track)){
+	return train.getOffset(true, METER);
+}
+else if(train.getTrack(false).equals(track)){
+	return train.getOffset(false, METER);	
+}
+error(String.format("getOffsetOnTrack | Train: %d | Neither head or tail track matches target", train.id));
+return -1.0;
+
+TrainAutoMove / isTrainOccupyingOffset
+double minOffset=infinity;
+double maxOffset=0.0;
+
+if(train==null){
+	error("null train");
+}
+if(track==null){
+	error("null track");
+}
+
+train.highlightCar(0, true, Color.green);
+train.highlightCar(train.size()-1, true, Color.red);
+boolean isFrontOnTrack = train.getTrack(true).equals(track);
+boolean isBackOnTrack = train.getTrack(false).equals(track);
+
+RailCar firstCar = train.myGetCar(0);
+RailCar lastCar  = train.myGetCar(train.size()-1);
+
+ArrayList<Double> offsets = new ArrayList();
+offsets.add(firstCar.getOffset(true, METER));
+offsets.add(firstCar.getOffset(false, METER));
+offsets.add(lastCar.getOffset(true, METER));
+offsets.add(lastCar.getOffset(false, METER));
+offsets.sort(null);//null tells to automatically sort low to high or alphabetically
+
+
+traceln("\n==================");
+traceln("targetTrack %s", track.getName());
+traceln("targetOffset %f", offset);
+
+List<RailwayTrack> occupiedTracks = train.getAllOccupiedTracks();
+if(occupiedTracks.size()==1 && occupiedTracks.get(0).equals(track))
+{
+	if(offset > offsets.get(0) && offset < offsets.get(3)){
+		traceln("Only occupying target track train ON offset\n");
+		return true;
+	}else{
+		traceln("Only occupying target track train NOT ON offset\n");
+		return false;	
+	}
+}
+
+if(!isFrontOnTrack && !isBackOnTrack && occupiedTracks.contains(track)){
+	traceln("Occupying entire track, but head and tail are not on it\n");
+	return true;
+}
+
+
+
+
+if(isFrontOnTrack && isBackOnTrack && occupiedTracks.size()>1){
+
+	if(offsets.get(1) < offset && offset < offsets.get(2)){
+		traceln("Offset in empty middle between head and tail\n");
+		return false;
+	}
+	traceln("Offset NOT in empty middle between head and tail\n");
+	return true;
+	
+}
+
+if(firstCar.getTrack(true).equals(track) && firstCar.getTrack(false).equals(track)){
+	if(firstCar.getOffset(true) > firstCar.getOffset(false)){
+		traceln("First Towards Beginning\n");
+		return offset < firstCar.getOffset(true);
+	}else{
+		traceln("First Towards End\n");
+		return offset > firstCar.getOffset(true);
+	}
+}else if(lastCar.getTrack(true).equals(track) && lastCar.getTrack(false).equals(track)){
+	if(lastCar.getOffset(false) > lastCar.getOffset(true)){
+		traceln("Last Towards Beginning\n");
+		return offset < lastCar.getOffset(false);
+	}else{
+		traceln("Last Towards End\n");
+		return offset > lastCar.getOffset(false);
+	}
+}
+
+return false;
+/**
+train.getAllOccupiedTracks().size()==1 && train.getAllOccupiedTracks().get(0).equals(getTrack)
+if(train.getTrack(true).equals(track) && train.getTrack(false).equals(track){
+	return train.getOffset(true, METER) > offset && train.getOffset(false, METER) < offset;
+}
+else if(train.getTrack(true).equals(track) && !train.getTrack(false).equals(track){
+	boolean getFrontOffset = train.myGetCar(0).getOffset(true, METER) > train.myGetCar(0).getOffset(false, METER)
+	
+	return train.getOffset(getFrontOffset, METER) > offset	
+}
+if(!train.getTrack(true).equals(track) && train.getTrack(false).equals(track){
+	boolean getFrontOffset = train.myGetCar(train.size()-1).getOffset(true, METER) > train.myGetCar(train.size()-1).getOffset(false, METER)
+	return train.getOffset(getFrontOffset, METER) < offset && train.getOffset(getFrontOffset, METER) < offset	
+}
+
+train.getTra
+if(train.getTrack(true).equals(track) && train.getOrientation(true)
+		|| train.getTrack(false).equals(track) && train.getOrientation(false))
+{
+	return true;	
+}
+return false;
+**/
+
+TrainAutoMove / isAtDestination
+boolean b = (agent.getTrack(true) == targetTrack 
+				&& (Math.abs(agent.getOffset(true, METER)-targetOffset) < .00001)
+			)
+			|| 
+			(agent.getTrack(false) == targetTrack 
+				&& (Math.abs(agent.getOffset(false, METER)-targetOffset) < .00001)
+			);
+if(debugMovement){
+	traceln("\n+++++++++++");
+	traceln(targetTrack.getName());
+	traceln(targetOffset);
+	traceln(agent.getTrack(true).getName());
+	traceln(agent.getOffset(true, METER));
+	traceln(agent.getTrack(false).getName());
+	traceln(agent.getOffset(false, METER));
+	traceln("isAtDestination: %b", b);
+    traceln("[ROUTE DECISION] time_s="+time(SECOND)+" index="+routeTrackIndex+" reached="+b+" sameTrackTarget="+sameTrackTarget+" changed="+targetTrackChanged);
+	traceln();
+}
+return b;
+
+TrainAutoMove / shouldMoveForward
+return (isForwardOnTargetTrack(agent, targetTrack) 
+	&& targetOffset > getOffsetOnTrack(agent, targetTrack)
+) ||
+(!isForwardOnTargetTrack(agent, targetTrack) 
+	&& targetOffset < getOffsetOnTrack(agent, targetTrack)
+);

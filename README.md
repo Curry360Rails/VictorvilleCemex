@@ -1,3 +1,1 @@
-Incremental service geometry revision
-
-Baseline: test3D (8)(1).zip. Existing dispatcher and regression scenario retained. Service targets now traverse connected tracks in metres, rejecting occupied or ambiguous continuations. Approach must still fit on station track. Native runtime tests required. Multi-worker dispatch, mainline scenarios and aggregate scheduling are not implemented in this revision.
+Incremental recording revision. Default TWO_WORKERS creates two powered workers and alternates complete jobs through the existing shared execution blocks. Only one worker moves at a time; this is not independent concurrent dispatch. Existing regression and other recording modes remain. Automatic pause at completion, inventory ready, or illustrative storage wait. Restart experiment and change recordingScenario to reset. Mainline and aggregate scenarios are not implemented in this revision. Native AnyLogic compilation/runtime not verified. Preserve local asset folders.

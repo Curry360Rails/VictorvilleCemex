@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Connectors>
 	<Connector>
 		<Id>1796343964273</Id>
@@ -2107,4 +2107,47 @@
 			</Point>
 		</Points>
 	</Connector>
-</Connectors>
+<Connector>
+		<Id>1999999910103</Id>
+		<Name><![CDATA[recordingWorkerConnector]]></Name>
+		<X>3480</X>
+		<Y>-3000</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>workerIdle</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+			<ItemName>in</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>recordingWorkerSource</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.rail</PackageName>
+			<ClassName>TrainSource</ClassName>
+			<ItemName>out</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>-70</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+	</Connectors>
