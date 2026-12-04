@@ -7,6 +7,7 @@ traceln(train.getRailYard().getName());
 traceln(targetTrack.getName());
 traceln(targetOffset);
 currentRoute=star.computeAndTraceTrackRoute(train.getRailYard(), train, targetTrack, targetOffset);
+if(currentRoute == null || currentRoute.getVertices() == null || currentRoute.getVertices().isEmpty()) error("No route to " + targetTrack.getName());
 routeTrackIndex = 0;
 /*ALCODEEND*/}
 

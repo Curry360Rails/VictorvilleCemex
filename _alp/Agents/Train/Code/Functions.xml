@@ -3,10 +3,10 @@
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
 		<ReturnType>RailCar</ReturnType>
-		<Id>1796332177712</Id>
+		<Id>1796339655088</Id>
 		<Name><![CDATA[myGetCar]]></Name>
-		<X>90</X>
-		<Y>170</Y>
+		<X>160</X>
+		<Y>340</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -23,10 +23,10 @@
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
 		<ReturnType>double</ReturnType>
-		<Id>1796332177714</Id>
+		<Id>1796339655090</Id>
 		<Name><![CDATA[getLengthToCarMETER]]></Name>
-		<X>90</X>
-		<Y>200</Y>
+		<X>160</X>
+		<Y>370</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -51,10 +51,10 @@
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
 		<ReturnType>double</ReturnType>
-		<Id>1796332177716</Id>
+		<Id>1796339655092</Id>
 		<Name><![CDATA[highlightCar]]></Name>
-		<X>90</X>
-		<Y>280</Y>
+		<X>160</X>
+		<Y>450</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -75,10 +75,10 @@
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
 		<ReturnType>double</ReturnType>
-		<Id>1796332177718</Id>
+		<Id>1796339655094</Id>
 		<Name><![CDATA[highlightCar]]></Name>
-		<X>90</X>
-		<Y>310</Y>
+		<X>160</X>
+		<Y>480</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>
@@ -103,10 +103,10 @@
 	<Function AccessType="default" StaticFunction="false">
 		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
 		<ReturnType>double</ReturnType>
-		<Id>1796332177720</Id>
+		<Id>1796339655096</Id>
 		<Name><![CDATA[recordTime]]></Name>
-		<X>730</X>
-		<Y>230</Y>
+		<X>800</X>
+		<Y>400</Y>
 		<Label>
 			<X>10</X>
 			<Y>0</Y>

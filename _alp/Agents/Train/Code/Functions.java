@@ -1,10 +1,10 @@
 RailCar myGetCar(int i)
-{/*ALCODESTART::1796332177712*/
+{/*ALCODESTART::1796339655088*/
 return (RailCar) getCar(i);
 /*ALCODEEND*/}
 
 double getLengthToCarMETER(int numCars,boolean fromFront,boolean includeLocos)
-{/*ALCODESTART::1796332177714*/
+{/*ALCODESTART::1796339655090*/
 
 double lengthMeters = 0;
 if(fromFront){
@@ -44,17 +44,17 @@ return lengthMeters;
 /*ALCODEEND*/}
 
 double highlightCar(int index,boolean yes)
-{/*ALCODESTART::1796332177716*/
+{/*ALCODESTART::1796339655092*/
 ((RailCar)getCar(index)).highlightCar(yes);
 /*ALCODEEND*/}
 
 double highlightCar(int index,boolean yes,Color color)
-{/*ALCODESTART::1796332177718*/
+{/*ALCODESTART::1796339655094*/
 ((RailCar)getCar(index)).highlightCar(yes, color);
 /*ALCODEEND*/}
 
 double recordTime()
-{/*ALCODESTART::1796332177720*/
+{/*ALCODESTART::1796339655096*/
 double duration = time(HOUR)-startTime;
 startTime=0;
 return duration;

@@ -21,6 +21,7 @@
 		<ReturnType>double</ReturnType>
 		<Id>1796332177436</Id>
 		<Name><![CDATA[function]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
 		<X>57</X>
 		<Y>437</Y>
 		<Label>
@@ -30,7 +31,6 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
@@ -50,7 +50,6 @@
 			<Name><![CDATA[yes]]></Name>
 			<Type><![CDATA[boolean]]></Type>
 		</Parameter>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
@@ -70,7 +69,6 @@
 			<Name><![CDATA[yes]]></Name>
 			<Type><![CDATA[boolean]]></Type>
 		</Parameter>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
@@ -90,7 +88,6 @@
 			<Name><![CDATA[yes]]></Name>
 			<Type><![CDATA[boolean]]></Type>
 		</Parameter>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="default" StaticFunction="false">
 		<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -111,7 +108,6 @@
 			<Name><![CDATA[index]]></Name>
 			<Type><![CDATA[int]]></Type>
 		</Parameter>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="default" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
@@ -127,7 +123,6 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 	<Function AccessType="public" StaticFunction="false">
 		<ReturnModificator>VOID</ReturnModificator>
@@ -151,6 +146,5 @@
 			<Name><![CDATA[color]]></Name>
 			<Type><![CDATA[Color]]></Type>
 		</Parameter>
-		<Body xmlns:al="http://anylogic.com"/>
 	</Function>
 </Functions>

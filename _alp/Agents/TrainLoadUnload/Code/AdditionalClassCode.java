@@ -27,7 +27,7 @@ private void beginTrain(Agent train) {
     if (RailCargo.side(train,"getTrack",forward)==track && plan.eligible>0) {
         int sign=((Boolean)RailCargo.side(train,"getOrientation",forward))==forward?1:-1;
         plan.validateFootprint(offset,sign,track.length(METER));
-        double current=((Number)RailCargo.side(train,"getOffset",forward)).doubleValue();
+        double current=train instanceof Train ? ((Train)train).getOffset(forward, METER) : ((Number)RailCargo.side(train,"getOffset",forward)).doubleValue();
         if(sign*(offset-current)<-0.001)
             throw new IllegalArgumentException("Station is behind the leading end; choose the other direction or route upstream first");
     }

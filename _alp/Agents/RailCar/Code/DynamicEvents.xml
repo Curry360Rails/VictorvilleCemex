@@ -13,6 +13,5 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<Action xmlns:al="http://anylogic.com"/>
 	</DynamicEventClass>
 </DynamicEvents>

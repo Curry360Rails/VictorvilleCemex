@@ -338,7 +338,7 @@ if(main.isDemoLoading == false && main.UnloadOption.equals(UNLOADOPTION_MOBILECO
 			<Parameter>
 				<Name><![CDATA[openRate]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[function()
+					<Code><![CDATA[118.0//function()
 //main.UnloadOption.equals(UNLOADOPTION_PIT)?main.TrainSpeed*tank.capacity(TON)/14*1609.35/3600:2
 //main.flowRate]]></Code>
 					<Unit Class="FlowRateUnits">TON_PER_SECOND</Unit>

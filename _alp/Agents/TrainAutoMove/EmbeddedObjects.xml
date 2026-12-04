@@ -57,12 +57,7 @@
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-//traceln("track:");
-//traceln(_value.getName());
-if(debugMovement)traceln("F track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : getNextRouteTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -74,10 +69,7 @@ if(debugMovement)traceln("F track %s", _value.getName());]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetOffset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getMoveToOffset(train)
-	: targetOffset;
-if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetOffset : getMoveToOffset(train)]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
@@ -98,6 +90,10 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[6.0]]></Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -148,6 +144,9 @@ if(debugMovement){
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[error("Native train movement hit another train");]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>
@@ -409,10 +408,7 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : getNextRouteTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -424,10 +420,7 @@ if(debugMovement)traceln("B track %s", _value.getName());]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetOffset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getMoveToOffset(train)
-	: targetOffset;
-if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetOffset : getMoveToOffset(train)]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
@@ -448,6 +441,10 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[6.0]]></Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -500,6 +497,9 @@ if(debugMovement){
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[error("Native train movement hit another train");]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>
@@ -707,15 +707,6 @@ sameTrackTarget = agent.getTrack(true).equals(targetTrack) || agent.getTrack(fal
 		<Parameters>
 			<Parameter>
 				<Name><![CDATA[onAtEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[if(targetTrack==null){
-	targetTrack = targetTrack_input(agent);
-	targetOffset = targetOffset_input(agent);
-}
-computeRoute(agent);
-targetTrackChanged = false;
-sameTrackTarget = agent.getTrack(true).equals(targetTrack) || agent.getTrack(false).equals(targetTrack)]]></Code>
-				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onCancelEnter]]></Name>
@@ -810,12 +801,7 @@ sameTrackTarget = false;]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-traceln("track:");
-traceln(_value.getName());
-if(debugMovement)traceln("F track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : getNextRouteTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -827,10 +813,7 @@ if(debugMovement)traceln("F track %s", getNextRouteTrack().getName());]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetOffset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getMoveToOffset(train)
-	: targetOffset;
-if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetOffset : getMoveToOffset(train)]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
@@ -851,6 +834,10 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[6.0]]></Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -890,6 +877,9 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[error("Native train movement hit another train");]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>
@@ -979,10 +969,7 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : getNextRouteTrack()]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -994,10 +981,7 @@ if(debugMovement)traceln("B track %s", getNextRouteTrack().getName());]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetOffset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getMoveToOffset(train)
-	: targetOffset;
-if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetOffset : getMoveToOffset(train)]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
@@ -1018,6 +1002,10 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[6.0]]></Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[startOptions]]></Name>
@@ -1063,6 +1051,9 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[error("Native train movement hit another train");]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>

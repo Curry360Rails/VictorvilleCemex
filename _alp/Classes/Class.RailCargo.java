@@ -130,7 +130,7 @@ public class RailCargo implements Serializable {
             int n=(int)number(train,"size"), count=0; double d=0, safe=Double.POSITIVE_INFINITY;
             for(int k=0;k<n;k++) {
                 Object car=car(train,forward?k:n-1-k);
-                Step step=new Step(car,number(car,"getLength"),d,this.commodity,loading);
+                Step step=new Step(car,(car instanceof RailCar ? ((RailCar)car).getLength(METER) : number(car,"getLength")),d,this.commodity,loading);
                 d+=step.length;
                 if(step.quantity>EPS) { count++; safe=Math.min(safe,step.length*rate/step.quantity); }
                 if(rolling || step.quantity>EPS) steps.add(step);

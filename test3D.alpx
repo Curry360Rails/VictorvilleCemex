@@ -40,12 +40,12 @@
 				<InitialDate>1792540800000</InitialDate>
 				<InitialTime>0.0</InitialTime>
 				<FinalDate>1795219200000</FinalDate>
-				<FinalTime>100.0</FinalTime>
+				<FinalTime>604800.0</FinalTime>
 			</ModelTimeProperties>
 			<AnimationProperties>
 				<StopNever>true</StopNever>
 				<ExecutionMode>realTimeScaled</ExecutionMode>
-				<RealTimeScale>1.0</RealTimeScale>
+				<RealTimeScale>120.0</RealTimeScale>
 				<EnableZoomAndPanning>true</EnableZoomAndPanning>
 				<EnableDeveloperPanel>false</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>

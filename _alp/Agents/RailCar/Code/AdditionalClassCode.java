@@ -9,6 +9,7 @@ public RailCargo.State getCargoState() {
 
 private static final Map<String, Color> commodityColors =
     Map.ofEntries(
+        Map.entry("clinker", new Color(160, 105, 65)),
         Map.entry("coal",      new Color(40, 40, 40)),
         Map.entry("coke",      new Color(90, 90, 90)),
         Map.entry("cement",    new Color(200, 195, 180)),

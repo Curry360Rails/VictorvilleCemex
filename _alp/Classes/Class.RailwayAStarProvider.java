@@ -46,10 +46,10 @@ public class RailwayAStarProvider implements IAStarProvider {
         //this.directionProbeOffset = directionProbeOffset;
         
         this.sourceTrack = train.getTrack(true);
-        this.sourceOffset = train.getOffset(true, METER);
+        this.sourceOffset = train.getOffset(true);
         
         this.targetTrack = targetTrack;
-        this.targetOffset = targetOffset;
+        this.targetOffset = targetOffset * targetTrack.length() / targetTrack.length(METER);
     }
 
     @Override
