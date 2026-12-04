@@ -57,12 +57,8 @@
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-//traceln("track:");
-//traceln(_value.getName());
-if(debugMovement)traceln("F track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -143,7 +139,8 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -409,10 +406,8 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -495,7 +490,8 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -558,9 +554,10 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onAtEnter]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[if(targetTrack==null){
+					<Code><![CDATA[traceln("[MOVE ENTRY] train="+agent.id+" cached_target="+(targetTrack==null?"null":targetTrack.getName())+" cached_offset="+targetOffset);
+if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = toPixels(targetOffset_input(agent), METER);
+	targetOffset = targetOffset_input(agent);
 }
 computeRoute(agent);
 targetTrackChanged = false;
@@ -708,9 +705,10 @@ sameTrackTarget = agent.getTrack(true).equals(targetTrack) || agent.getTrack(fal
 			<Parameter>
 				<Name><![CDATA[onAtEnter]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[if(targetTrack==null){
+					<Code><![CDATA[traceln("[MOVE ENTRY] train="+agent.id+" cached_target="+(targetTrack==null?"null":targetTrack.getName())+" cached_offset="+targetOffset);
+if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = toPixels(targetOffset_input(agent), METER);
+	targetOffset = targetOffset_input(agent);
 }
 computeRoute(agent);
 targetTrackChanged = false;
@@ -810,12 +808,8 @@ sameTrackTarget = false;]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-traceln("track:");
-traceln(_value.getName());
-if(debugMovement)traceln("F track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -885,7 +879,8 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -979,10 +974,8 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -1058,7 +1051,8 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

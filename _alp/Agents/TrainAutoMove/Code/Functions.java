@@ -6,7 +6,12 @@ traceln("testststststs");
 traceln(train.getRailYard().getName());
 traceln(targetTrack.getName());
 traceln(targetOffset);
+traceln("[MOVE ROUTE] train="+train.id+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER)+" target="+targetTrack.getName()+" raw_offset="+targetOffset+" length_m="+targetTrack.length(METER)+" length_model="+targetTrack.length());
 currentRoute=star.computeAndTraceTrackRoute(train.getRailYard(), train, targetTrack, targetOffset);
+traceln("[MOVE ROUTE RESULT] "+(currentRoute==null?"NULL":String.valueOf(currentRoute.getVertices())));
+if (train.getTrack(true)!=targetTrack && train.getTrack(false)!=targetTrack &&
+    (currentRoute==null || currentRoute.getVertices()==null || currentRoute.getVertices().isEmpty()))
+    throw new IllegalStateException("No feasible route with switchback clearance to "+targetTrack.getName());
 routeTrackIndex = 0;
 /*ALCODEEND*/}
 
@@ -84,7 +89,8 @@ if (sw == null) {
     return false;
 }
 
-return RailwayAStarProvider.angleAtSwitchIsAcute(sw, currentTrack, nextNextTrack);
+return getCommonSwitch(currentTrack,nextTrack)==sw && getCommonSwitch(nextTrack,nextNextTrack)==sw
+    && RailwayAStarProvider.angleAtSwitchIsAcute(sw, currentTrack, nextNextTrack);
 /*ALCODEEND*/}
 
 double getMoveToOffset(Train train)
@@ -111,13 +117,9 @@ boolean isNextTrackForwards = entrySwitch.trackStarts(nextTrack);
 double len = nextTrack.length(METER);
 
 if (nextNextTrackIsAcuteWithCurrentTrack()) {
-    if (isNextTrackForwards) {
-        if(debugMovement) traceln("track is Forwards");
-        return Math.min(train.getLength(METER)+.01 /* train length */, len);
-    } else {
-        if(debugMovement)traceln("track is Backwards");
-        return Math.max(len - train.getLength(METER) -.01 /* train length */, 0);
-    }
+    RailwayAStarProvider.Clearance c=RailwayAStarProvider.clearance(train,nextTrack,entrySwitch);
+    if(c==null) throw new IllegalStateException("No switchback clearance on "+nextTrack.getName());
+    return c.offset;
 }
 
 // If nextTrack starts at the entry switch,
@@ -639,11 +641,11 @@ return false;
 
 boolean isAtDestination(Train agent)
 {/*ALCODESTART::1796331468694*/
-boolean b = (agent.getTrack(true) == getRouteTrack(currentRoute.getVertices().size()-1) 
+boolean b = (agent.getTrack(true) == targetTrack 
 				&& (Math.abs(agent.myGetCar(0).getOffset(true, METER)-targetOffset) < .00001)
 			)
 			|| 
-			(agent.getTrack(false) == getRouteTrack(currentRoute.getVertices().size()-1) 
+			(agent.getTrack(false) == targetTrack 
 				&& (Math.abs(agent.myGetCar(agent.size()-1).getOffset(false, METER)-targetOffset) < .00001)
 			);
 if(debugMovement){

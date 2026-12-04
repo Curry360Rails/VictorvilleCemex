@@ -1,0 +1,6 @@
+PASS multi-track clearance
+PASS occupied extension
+PASS blocked extension
+PASS reverse offset
+PASS dead end
+PASS single-track clearance

@@ -64,6 +64,7 @@ RailwayTrack findDemoStorage(Train t) {
 }
 void setDemoDestination(Job j,RailwayTrack track,double offset) {
     j.track=track; j.offset=offset;
+    if(track!=null) traceln("[DEST SET] step="+j.step+" action="+j.action+" track="+track.getName()+" offset_m="+offset+" length_m="+track.length(METER)+" length_model="+track.length()+" equivalent_model="+(offset*track.length()/track.length(METER)));
     if(track==null || offset<0 || offset>track.length(METER)) throw new IllegalArgumentException("Invalid job destination");
 }
 // Executed on entry to the one-second preparation delay, never in an upstream exit callback.
@@ -89,6 +90,7 @@ void prepareDemoJob(Train t) {
         RailwayTrack track=findDemoStorage(t);
         if(track==null) { j.action=6; j.track=null; demoOverflowWaits++; traceln("STORAGE FULL: waiting and retrying"); return; }
         // Stop at the middle only if the full consist fits on either side.
+        traceln("[STORAGE SELECT] train="+t.id+" track="+track.getName()+" consist_m="+t.getLength(METER)+" midpoint_m="+track.length(METER)/2+" midpoint_model="+track.length()/2);
         setDemoDestination(j,track,track.length(METER)/2);
     } else setDemoDestination(j,osmRail0180,250);
     if(j.action==1 || j.action==2) {
@@ -106,6 +108,7 @@ void prepareDemoJob(Train t) {
         checkDemo(j.serviceSign!=0,"service footprint on "+j.track.getName());
         j.offset=j.serviceOffset-j.serviceSign*gap;
     }
+    traceln("[JOB READY] train="+t.id+" step="+j.step+" front="+t.getTrack(true).getName()+" front_m="+t.getOffset(true,METER)+" rear="+t.getTrack(false).getName()+" rear_m="+t.getOffset(false,METER)+" service_m="+j.serviceOffset+" service_sign="+j.serviceSign);
     traceln("JOB "+j.commodity+" action="+j.action+" track="+j.track.getName()+" offset(m)="+j.offset);
 }
 // Called after a separate delay following the movement block. Resolve the actual leading end.
@@ -155,7 +158,7 @@ void startDemo() {
 }
 
 // Train identification overlay; 2D presentation only.
-public double trainOverlayZoomThreshold = 300;
+public double trainOverlayZoomThreshold = 0.25;
 public double trainOverlaySizeMultiplier = 1.0;
 private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
 public void refreshTrainOverlays() {
@@ -195,7 +198,7 @@ String timingLabel(Train t) {
     String phase=""; double remaining=Double.NaN, elapsed=0;
     if(loadAtTarget.getActiveTrain()==t) { phase="Loading"; remaining=loadAtTarget.estimateRemainingSeconds(); elapsed=loadAtTarget.estimateElapsedSeconds(); }
     else if(unloadAtTarget.getActiveTrain()==t) { phase="Unloading"; remaining=unloadAtTarget.estimateRemainingSeconds(); elapsed=unloadAtTarget.estimateElapsedSeconds(); }
-    else if(b==m.trainMoveForward || b==m.trainMoveBackward || b==m.plainTransfer || b==m.isForward || b==m.atDestination || b==m.isTargetTrackChanged) {
+    else if(b==m.trainMoveForward || b==m.trainMoveBackward  || b==m.plainTransfer || b==m.isForward || b==m.atDestination || b==m.isTargetTrackChanged) {
         phase="Travel"; remaining=estimateRouteSeconds(t,m);
         if(timingTrain!=t || !phase.equals(timingPhase)) timingStarted=time(SECOND);
         elapsed=time(SECOND)-timingStarted;

@@ -35,16 +35,28 @@ public class AStarIsBorn implements Serializable {
 	    RailwayAStarProvider provider =
 	            new RailwayAStarProvider(railwayNetwork, train, targetTrack, targetOffset);
 
+	    traceln("[ASTAR INPUT] train="+train.id+" source="+sourceTrack.getName()+" source_m="+sourceOffset+" target="+targetTrack.getName()+" target_raw="+targetOffset+" target_length_m="+targetTrack.length(METER)+" target_length_model="+targetTrack.length());
 	    AStar astar = new AStar();
 
-	    GraphRoute route = astar.compute(
-	            provider,
-	            sourceTrack,   // source vertex: RailwayTrack
-	            targetTrack,   // target vertex: RailwayTrack
-	            null,          // optional vertex filter; tracks
-	            null           // optional edge filter; switches
-	    );
-	
+	    GraphRoute route;
+        // Reject a candidate route only when a reversal has no usable clearance extension.
+        while (true) {
+            route = astar.compute(provider, sourceTrack, targetTrack, null, null);
+            if (route == null || route.getVertices() == null) break;
+            List<Object> v=route.getVertices();
+            RailwayTrack rejected=null;
+            for (int i=0;i+2<v.size();i++) {
+                RailwayTrack a=(RailwayTrack)v.get(i), b=(RailwayTrack)v.get(i+1), c=(RailwayTrack)v.get(i+2);
+                RailwaySwitch sw=common(a,c);
+                if (sw!=null && common(a,b)==sw && common(b,c)==sw && RailwayAStarProvider.angleAtSwitchIsAcute(sw,a,c)
+                    && RailwayAStarProvider.clearance(train,b,sw)==null) { rejected=b; break; }
+            }
+            if (rejected==null) break;
+            traceln("[CLEARANCE REPLAN] excluding "+rejected.getName());
+            if (!provider.excluded.add(rejected)) { route=null; break; }
+            astar=new AStar();
+        }
+
 	    if (route == null || route.getVertices() == null || route.getVertices().isEmpty()) {
 	        traceln("No railway route found from "
 	                + trackName(sourceTrack)
@@ -68,6 +80,12 @@ public class AStarIsBorn implements Serializable {
 
 	    return route;
 	}
+
+    private RailwaySwitch common(RailwayTrack a, RailwayTrack b) {
+        for (RailwaySwitch sw : new RailwaySwitch[]{a.getStartSwitch(),a.getEndSwitch()})
+            if (sw!=null) for (RailwayTrack t:sw.getTracks()) if(t==b) return sw;
+        return null;
+    }
 
 	private String trackName(RailwayTrack track) {
 	    if (track == null) {
