@@ -10,6 +10,7 @@ public class RailCargo implements Serializable {
     public static class State implements Serializable {
         private static final long serialVersionUID = 1L;
         public String commodity;
+        public String intendedCommodity;
         public double amount, capacity;
         public boolean serviceable = true;
         public int loads, dumps;
@@ -19,8 +20,20 @@ public class RailCargo implements Serializable {
                 throw new IllegalArgumentException("Cargo amount must be between zero and capacity");
             if (amount > EPS) requireCommodity(commodity);
             this.commodity = amount > EPS ? commodity.trim() : "";
+            this.intendedCommodity = commodity == null ? "" : commodity.trim();
             this.amount = amount; this.capacity = capacity;
         }
+    }
+    /** Storage grouping distinguishes intended empty commodity from actual full cargo. */
+    public static String storageKey(State s) {
+        if (!s.serviceable) return null;
+        boolean empty=s.amount<=0.001;
+        if (!empty && Math.abs(s.amount-s.capacity)>0.001) return null;
+        String c=empty?s.intendedCommodity:s.commodity;
+        if(c==null || c.trim().isEmpty())return null;
+        c=c.trim().toLowerCase(Locale.ROOT);
+        if(c.equals("petcoke") || c.equals("coke"))c="coal";
+        return c+(empty?":empty":":full");
     }
     /** Read the state owned by the physical railcar, never a global registry. */
     public static State state(Object car) {
@@ -36,6 +49,7 @@ public class RailCargo implements Serializable {
         State current = state(car);
         // Keep the same record identity; reset the fields just as initialization did before.
         current.commodity = next.commodity;
+        current.intendedCommodity = next.intendedCommodity;
         current.amount = next.amount;
         current.capacity = next.capacity;
         current.serviceable = next.serviceable;
@@ -105,7 +119,7 @@ public class RailCargo implements Serializable {
             double delta = next - applied;
             applied = next;
             state.amount = Math.max(0, Math.min(state.capacity, initial + (loading ? next : -next)));
-            if (next > EPS) state.commodity = state.amount > EPS ? commodity : "";
+            if (next > EPS) { state.commodity = state.amount > EPS ? commodity : ""; state.intendedCommodity = commodity; }
             return delta;
         }
     }

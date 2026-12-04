@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <EmbeddedObjects>
 	<EmbeddedObject>
 		<Id>1796330179889</Id>
@@ -49,7 +49,7 @@ in2_onEnter(myTrain2);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
+			<Value Class="CodeValue"><Code><![CDATA[myTrain1=train;]]></Code></Value></Parameter>
 		</Parameters>
 		<ReplicationFlag>false</ReplicationFlag>
 		<Replication Class="CodeValue">

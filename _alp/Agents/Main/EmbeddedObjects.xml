@@ -1011,6 +1011,7 @@
 		<Parameters>
 			<Parameter>
 				<Name><![CDATA[coupleDecouple]]></Name>
+<Value Class="CodeValue"><Code><![CDATA["c"]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[numDecouple]]></Name>
@@ -1029,6 +1030,7 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[out1_onExit]]></Name>
+<Value Class="CodeValue"><Code><![CDATA[consolidationJoined(train);]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[out2_onExit]]></Name>
@@ -2454,9 +2456,7 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[condition4]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[false]]></Code>
-				</Value>
+<Value Class="CodeValue"><Code><![CDATA[jobPhase==7]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[probability1]]></Name>
@@ -3605,9 +3605,7 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[nCars]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[20]]></Code>
-				</Value>
+<Value Class="CodeValue"><Code><![CDATA[train.size()-1]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[newTrain]]></Name>
@@ -3736,9 +3734,7 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[nCars]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[20]]></Code>
-				</Value>
+<Value Class="CodeValue"><Code><![CDATA[train.size()-1]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[newTrain]]></Name>
@@ -4004,6 +4000,119 @@
 		<InitializationType>SPECIFIED_NUMBER</InitializationType>
 		<InitializationDatabaseTableQuery>
 			<Id>1999000000056</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+<EmbeddedObject>
+		<Id>1999888800022</Id>
+		<Name><![CDATA[contactOperation]]></Name>
+		<X>4300</X>
+<Y>-2910</Y>
+		<Label>
+			<X>15</X>
+			<Y>-25</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+				<ClassName>SelectOutput5</ClassName>
+				<ItemName>1412336243132</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[type]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[self.TYPE_CONDITIONS]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[condition1]]></Name>
+<Value Class="CodeValue"><Code><![CDATA[jobPhase==7]]></Code></Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[condition2]]></Name>
+<Value Class="CodeValue"><Code><![CDATA[true]]></Code></Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[condition3]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[false]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[condition4]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[false]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[probability1]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[probability2]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[probability3]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[probability4]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[probability5]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[exitNumber]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[choiceIsVolatile]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit1]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit2]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit3]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit4]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit5]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1999888800099</Id>
 			<TableReference/>
 		</InitializationDatabaseTableQuery>
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>

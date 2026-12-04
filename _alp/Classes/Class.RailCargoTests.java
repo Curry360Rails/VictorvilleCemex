@@ -35,6 +35,11 @@ public class RailCargoTests {
     /** Exercise all combinations of direction, mode and operation. */
     public static int run() {
         assertions=0;
+        check("clinker:empty".equals(RailCargo.storageKey(new RailCargo.State("clinker",0,118))),"empty intended commodity");
+        check("clinker:full".equals(RailCargo.storageKey(new RailCargo.State("clinker",118,118))),"full commodity");
+        check(!RailCargo.storageKey(new RailCargo.State("cement",0,118)).equals(RailCargo.storageKey(new RailCargo.State("clinker",0,118))),"empty commodities distinct");
+        check(RailCargo.storageKey(new RailCargo.State("coal",118,118)).equals(RailCargo.storageKey(new RailCargo.State("petcoke",118,118))),"fuel equivalence");
+        check(RailCargo.storageKey(new RailCargo.State("clinker",50,118))==null,"partial cargo not consolidated");
         Car ownerA = new Car(10), ownerB = new Car(10);
         check(RailCargo.state(ownerA) == ownerA.cargo, "state belongs to car");
         check(ownerA.cargo != ownerB.cargo, "cars have independent records");

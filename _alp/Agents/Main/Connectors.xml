@@ -1315,12 +1315,12 @@
 		<TargetEmbeddedObjectReference>
 			<PackageName>test3d</PackageName>
 			<ClassName>Main</ClassName>
-			<ItemName>pickupClinker</ItemName>
+			<ItemName>contactOperation</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
-			<PackageName>com.anylogic.libraries.rail</PackageName>
-			<ClassName>TrainCouple</ClassName>
-			<ItemName>in1</ItemName>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+			<ItemName>in</ItemName>
 		</TargetConnectableItemReference>
 		<Points>
 			<Point>
@@ -1401,12 +1401,12 @@
 		<TargetEmbeddedObjectReference>
 			<PackageName>test3d</PackageName>
 			<ClassName>Main</ClassName>
-			<ItemName>pickupClinker</ItemName>
+			<ItemName>contactOperation</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
-			<PackageName>com.anylogic.libraries.rail</PackageName>
-			<ClassName>TrainCouple</ClassName>
-			<ItemName>in1</ItemName>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+			<ItemName>in</ItemName>
 		</TargetConnectableItemReference>
 		<Points>
 			<Point>
@@ -1918,6 +1918,178 @@
 			<PackageName>test3d</PackageName>
 			<ClassName>Main</ClassName>
 			<ItemName>delayToSetFirstTarget</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+			<ItemName>in</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>80</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+<Connector>
+		<Id>1999888810001</Id>
+		<Name><![CDATA[consolidationConnector1]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>parkedRelease</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+			<ItemName>out4</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>coupleDecouple</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+			<ItemName>in2</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>80</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+<Connector>
+		<Id>1999888810002</Id>
+		<Name><![CDATA[consolidationConnector2]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>contactOperation</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+			<ItemName>out1</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>coupleDecouple</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+			<ItemName>in1</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>80</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+<Connector>
+		<Id>1999888810003</Id>
+		<Name><![CDATA[consolidationConnector3]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>contactOperation</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>SelectOutput5</ClassName>
+			<ItemName>out2</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>pickupClinker</ItemName>
+		</TargetEmbeddedObjectReference>
+		<TargetConnectableItemReference>
+			<PackageName>com.anylogic.libraries.rail</PackageName>
+			<ClassName>TrainCouple</ClassName>
+			<ItemName>in1</ItemName>
+		</TargetConnectableItemReference>
+		<Points>
+			<Point>
+				<X>0</X>
+				<Y>0</Y>
+			</Point>
+			<Point>
+				<X>80</X>
+				<Y>0</Y>
+			</Point>
+		</Points>
+	</Connector>
+<Connector>
+		<Id>1999888810004</Id>
+		<Name><![CDATA[consolidationConnector4]]></Name>
+		<X>0</X>
+		<Y>0</Y>
+		<Label>
+			<X>10</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<SourceEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>coupleDecouple</ItemName>
+		</SourceEmbeddedObjectReference>
+		<SourceConnectableItemReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+			<ItemName>out1</ItemName>
+		</SourceConnectableItemReference>
+		<TargetEmbeddedObjectReference>
+			<PackageName>test3d</PackageName>
+			<ClassName>Main</ClassName>
+			<ItemName>dropReady</ItemName>
 		</TargetEmbeddedObjectReference>
 		<TargetConnectableItemReference>
 			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
