@@ -57,12 +57,9 @@
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-//traceln("track:");
-//traceln(_value.getName());
-if(debugMovement)traceln("F track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if (_value == null) throw new IllegalStateException("Route exhausted or clearance unavailable: index="+routeTrackIndex+" target="+targetTrack+" offset_m="+targetOffset+" front="+train.getTrack(true)+":"+train.getOffset(true,METER)+" rear="+train.getTrack(false)+":"+train.getOffset(false,METER));
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -143,11 +140,14 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = true;
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue"><Code><![CDATA[if(!isAtDestination(train)) throw new IllegalStateException("Unexpected train contact before destination: "+targetTrack.getName()+":"+targetOffset);]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>
@@ -212,7 +212,7 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[condition]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[isAtDestination(agent) || sameTrackTarget]]></Code>
+					<Code><![CDATA[(isAtDestination(agent) || sameTrackTarget)]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -409,10 +409,9 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", _value.getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if (_value == null) throw new IllegalStateException("Route exhausted or clearance unavailable: index="+routeTrackIndex+" target="+targetTrack+" offset_m="+targetOffset+" front="+train.getTrack(true)+":"+train.getOffset(true,METER)+" rear="+train.getTrack(false)+":"+train.getOffset(false,METER));
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -495,11 +494,14 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = false;
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExitHit]]></Name>
+				<Value Class="CodeValue"><Code><![CDATA[if(!isAtDestination(train)) throw new IllegalStateException("Unexpected train contact before destination: "+targetTrack.getName()+":"+targetOffset);]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onRemove]]></Name>
@@ -558,9 +560,10 @@ if(debugMovement){
 			<Parameter>
 				<Name><![CDATA[onAtEnter]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[if(targetTrack==null){
+					<Code><![CDATA[traceln("[MOVE ENTRY] train="+agent.id+" cached_target="+(targetTrack==null?"null":targetTrack.getName())+" cached_offset="+targetOffset);
+if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = toPixels(targetOffset_input(agent), METER);
+	targetOffset = targetOffset_input(agent);
 }
 computeRoute(agent);
 targetTrackChanged = false;
@@ -708,9 +711,10 @@ sameTrackTarget = agent.getTrack(true).equals(targetTrack) || agent.getTrack(fal
 			<Parameter>
 				<Name><![CDATA[onAtEnter]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[if(targetTrack==null){
+					<Code><![CDATA[traceln("[MOVE ENTRY] train="+agent.id+" cached_target="+(targetTrack==null?"null":targetTrack.getName())+" cached_offset="+targetOffset);
+if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = toPixels(targetOffset_input(agent), METER);
+	targetOffset = targetOffset_input(agent);
 }
 computeRoute(agent);
 targetTrackChanged = false;
@@ -810,12 +814,9 @@ sameTrackTarget = false;]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-traceln("track:");
-traceln(_value.getName());
-if(debugMovement)traceln("F track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if (_value == null) throw new IllegalStateException("Route exhausted or clearance unavailable: index="+routeTrackIndex+" target="+targetTrack+" offset_m="+targetOffset+" front="+train.getTrack(true)+":"+train.getOffset(true,METER)+" rear="+train.getTrack(false)+":"+train.getOffset(false,METER));
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -885,7 +886,9 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = true;
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -979,10 +982,9 @@ if(debugMovement)traceln("F offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[targetTrack]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[!sameTrackTarget 
-	? getNextRouteTrack()
-	: targetTrack;
-if(debugMovement)traceln("B track %s", getNextRouteTrack().getName());]]></Code>
+					<Code><![CDATA[sameTrackTarget ? targetTrack : (nextNextTrackIsAcuteWithCurrentTrack() ? RailwayAStarProvider.clearance(train,getNextRouteTrack(),getCommonSwitch(getCurrentRouteTrack(),getNextRouteTrack())).track : getNextRouteTrack());
+if (_value == null) throw new IllegalStateException("Route exhausted or clearance unavailable: index="+routeTrackIndex+" target="+targetTrack+" offset_m="+targetOffset+" front="+train.getTrack(true)+":"+train.getOffset(true,METER)+" rear="+train.getTrack(false)+":"+train.getOffset(false,METER));
+if(debugMovement) traceln("[LEG TARGET] "+_value.getName());]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
@@ -1058,7 +1060,9 @@ if(debugMovement)traceln("B offset: %f", getMoveToOffset(train));]]></Code>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[routeTrackIndex++;]]></Code>
+					<Code><![CDATA[traceln("[MOVE LEG EXIT] train="+train.id+" index="+routeTrackIndex+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER));
+lastLegForward = false;
+routeTrackIndex++;]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>

@@ -1,0 +1,14 @@
+PASS multi-track clearance
+PASS occupied extension
+PASS blocked extension
+PASS reverse offset
+PASS dead end
+PASS single-track clearance
+PASS initial forward
+PASS initial backward
+PASS ordinary backward across short track (0043/0134/0113)
+PASS 0055/0054/0132 regression: retain backward despite front orientation
+PASS ordinary forward across short track
+PASS forward clearance then reverse (0062/0063/0061)
+PASS backward clearance then reverse (0033/0034/0035)
+PASS repeated condition evaluation is pure

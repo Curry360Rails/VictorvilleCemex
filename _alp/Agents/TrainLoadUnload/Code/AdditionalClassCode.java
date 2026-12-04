@@ -122,3 +122,5 @@ public double estimateRemainingSeconds() {
     }
     return distance/approachSpeedMps+dwell;
 }
+
+public boolean overlayServiceForward() { return plan==null ? forward : plan.forward; }

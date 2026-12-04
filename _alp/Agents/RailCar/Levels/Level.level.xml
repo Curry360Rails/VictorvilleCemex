@@ -2149,11 +2149,12 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<LineColor>-1</LineColor>
 				<LineMaterial>null</LineMaterial>
 				<LineStyle>SOLID</LineStyle>
-				<RadiusX>9</RadiusX>
-				<RadiusY>7</RadiusY>
+				<RadiusX>6</RadiusX>
+				<RadiusY>6</RadiusY>
 				<Rotation>0.0</Rotation>
 				<FillColor>-8355712</FillColor>
 				<FillMaterial>null</FillMaterial>
+			<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 			</Oval>
 			<Rectangle>
 				<Id>1900000000103</Id>
@@ -2180,6 +2181,7 @@ traceln( (-35*this.getX()/60-0.5) );</OnClickCode>
 				<Rotation>0.0</Rotation>
 				<FillColor>-14540254</FillColor>
 				<FillMaterial>null</FillMaterial>
+			<OnClickCode>main.selectTrainOverlay(this);</OnClickCode>
 			</Rectangle>
 			<Text>
 				<Id>1900000000104</Id>

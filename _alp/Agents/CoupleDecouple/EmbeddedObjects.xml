@@ -171,6 +171,7 @@ in2_onEnter(myTrain2);]]></Code>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onEnter]]></Name>
+                <Value Class="CodeValue"><Code><![CDATA[trainDecouple.set_decoupleFirstCars(decoupleFirst);]]></Code></Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>

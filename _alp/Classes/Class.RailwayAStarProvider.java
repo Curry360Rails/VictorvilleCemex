@@ -11,6 +11,7 @@ import java.util.List;
 public class RailwayAStarProvider implements IAStarProvider {
 
     private final RailwayNetwork network;
+    public final java.util.Set<RailwayTrack> excluded = new java.util.HashSet<>();
     private final Train train;
     
     private final RailwayTrack sourceTrack;
@@ -45,11 +46,12 @@ public class RailwayAStarProvider implements IAStarProvider {
         this.train = train;
         //this.directionProbeOffset = directionProbeOffset;
         
+        // A* costs and geometry use model units; public routing inputs use metres.
         this.sourceTrack = train.getTrack(true);
-        this.sourceOffset = train.getOffset(true, METER);
+        this.sourceOffset = train.getOffset(true, METER) * sourceTrack.length() / sourceTrack.length(METER);
         
         this.targetTrack = targetTrack;
-        this.targetOffset = targetOffset;
+        this.targetOffset = targetOffset * targetTrack.length() / targetTrack.length(METER);
     }
 
     @Override
@@ -61,11 +63,11 @@ public class RailwayAStarProvider implements IAStarProvider {
         RailwaySwitch startSwitch = currentTrack.getStartSwitch();
         RailwaySwitch endSwitch = currentTrack.getEndSwitch();
 
-        if (startSwitch != null) {
+        if (startSwitch != null && (currentTrack != sourceTrack || sourceExitClear(currentTrack, startSwitch))) {
             result.add(startSwitch);
         }
 
-        if (endSwitch != null && endSwitch != startSwitch) {
+        if (endSwitch != null && endSwitch != startSwitch && (currentTrack != sourceTrack || sourceExitClear(currentTrack, endSwitch))) {
             result.add(endSwitch);
         }
 
@@ -96,6 +98,31 @@ public class RailwayAStarProvider implements IAStarProvider {
         return false;
     }
 
+    // Check the occupied interval of each other consist wholly on this track.
+    // Contact at the destination boundary is permitted for startup assembly.
+    static boolean crossesOccupied(double a, double b, double lo, double hi) {
+        return Math.min(Math.max(a,b),hi)-Math.max(Math.min(a,b),lo)>0.00001;
+    }
+    private boolean intervalClear(RailwayTrack track, double a, double b) {
+        for (Agent item:track.getTrains()) {
+            if (item==train || !(item instanceof Train)) continue;
+            Train other=(Train)item;
+            if(other.getTrack(true)!=track || other.getTrack(false)!=track) continue;
+            double x=other.getOffset(true,METER), y=other.getOffset(false,METER);
+            if(crossesOccupied(a,b,Math.min(x,y),Math.max(x,y))) {
+                traceln("[ROUTE OCCUPIED INTERVAL] track="+track.getName()+" path="+a+".."+b+" occupied="+x+".."+y);
+                return false;
+            }
+        }
+        return true;
+    }
+    private boolean sourceExitClear(RailwayTrack track, RailwaySwitch sw) {
+        if(train.getTrack(false)!=track) return true;
+        double a=train.getOffset(true,METER), b=train.getOffset(false,METER);
+        boolean start=sw.trackStarts(track);
+        return intervalClear(track,start?Math.min(a,b):Math.max(a,b),start?0:track.length(METER));
+    }
+
     @Override
     public List<Object> getOppositeVertices(Object vertex, Object edge) {
         RailwayTrack currentTrack = (RailwayTrack) vertex;
@@ -104,9 +131,11 @@ public class RailwayAStarProvider implements IAStarProvider {
         List<Object> result = new ArrayList<>();
 
         for (RailwayTrack candidateTrack : sw.getTracks()) {
-            if (candidateTrack == currentTrack) {
+            if (excluded.contains(candidateTrack) || candidateTrack == currentTrack) {
                 continue;
             }
+
+            if (candidateTrack == targetTrack && !intervalClear(candidateTrack, sw.trackStarts(candidateTrack)?0:candidateTrack.length(METER), targetOffset*candidateTrack.length(METER)/candidateTrack.length())) continue;
 
             if (candidateTrack.isBlocked()) {
                 continue;
@@ -197,6 +226,9 @@ public class RailwayAStarProvider implements IAStarProvider {
         sourceTrack.getPositionAtOffset(sourceTrack.length() / 2.0, ps);
 
         if (destinationTrack == targetTrack) {
+            if (targetOffset < 0 || targetOffset > destinationTrack.length()) {
+                traceln("[HEURISTIC OUT OF RANGE] train="+train.id+" source="+sourceTrack.getName()+" target="+destinationTrack.getName()+" raw_offset="+targetOffset+" length_model="+destinationTrack.length()+" length_m="+destinationTrack.length(METER)+" if_raw_is_metres_model="+(targetOffset*destinationTrack.length()/destinationTrack.length(METER)));
+            }
             destinationTrack.getPositionAtOffset(targetOffset, pt);
         } else {
             destinationTrack.getPositionAtOffset(destinationTrack.length() / 2.0, pt);
@@ -277,6 +309,35 @@ public class RailwayAStarProvider implements IAStarProvider {
         }
 
         return v.normalized();
+    }
+
+    // Clearance is measured from the reversal switch, in metres.
+    public static final class Clearance {
+        public final RailwayTrack track;
+        public final double offset;
+        Clearance(RailwayTrack track, double offset) { this.track=track; this.offset=offset; }
+    }
+    public static Clearance clearance(Train train, RailwayTrack first, RailwaySwitch entry) {
+        if (first == null || entry == null) return null;
+        return extend(train, first, entry, train.getLength(METER)+0.01,
+            new java.util.HashSet<RailwayTrack>());
+    }
+    private static Clearance extend(Train train, RailwayTrack track, RailwaySwitch entry,
+            double remaining, java.util.Set<RailwayTrack> visited) {
+        if (!visited.add(track) || track.isBlocked() || !track.isAvailableFor(train)) return null;
+        for (Agent other : track.getTrains()) if (other != train) return null;
+        double len=track.length(METER);
+        if (len <= 0) return null;
+        boolean increasing=entry.trackStarts(track);
+        if (remaining <= len) return new Clearance(track, increasing ? remaining : len-remaining);
+        RailwaySwitch exit=increasing ? track.getEndSwitch() : track.getStartSwitch();
+        if (exit == null || exit == entry) return null;
+        for (RailwayTrack next : exit.getTracks()) {
+            if (next == track || visited.contains(next) || angleAtSwitchIsAcute(exit,track,next)) continue;
+            Clearance result=extend(train,next,exit,remaining-len,new java.util.HashSet<RailwayTrack>(visited));
+            if (result != null) return result;
+        }
+        return null;
     }
 
     private static class Vector3D {

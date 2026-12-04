@@ -14,6 +14,7 @@ public static class Job implements java.io.Serializable {
     public double serviceOffset;
     public int serviceSign;
     public int step;
+    public double contactOffset; public boolean contactForward;
     Job(String c) { commodity=c; }
 }
 // Pure decision policy, also exercised by the startup tests.
@@ -50,24 +51,20 @@ public void runJobTests() {
     checkDemo(serviceDirection(364,501.587,56.4,10)==-1,"reverse approach");
     checkDemo(serviceDirection(100,500,56.4,10)==1,"forward approach");
     checkDemo(serviceDirection(50,100,80,10)==0,"insufficient service footprint");
-    traceln("PASS: 11 job policy tests");
+    checkDemo(storageRoomFits(320.9,296.1,5),"shorter than double length");
+    checkDemo(storageRoomFits(150+160,296.1,5),"continuous storage segments");
+    checkDemo(!storageRoomFits(290,296.1,5),"insufficient interval");
+    traceln("PASS: 14 job policy tests");
 }
 // Conservative allocation: reserve an entire empty track for this single worker.
-RailwayTrack findDemoStorage(Train t) {
-    for(RailwayTrack track : new LinkedHashSet<RailwayTrack>(storageTracks)) {
-        if(track==osmRail0180 || track==loadClinkerPos1.getTrack() || track==loadClinkerPos2.getTrack()
-           || track==unloadClinkerPos.getTrack() || track==unloadCoalPos.getTrack() || track==loadCementPos.getTrack()
-           || track==demoAggregateTrack) continue;
-        if(storageFits(track.length(METER),2*t.getLength(METER),!track.getTrains().isEmpty() || track.isBlocked() || !track.isAvailableFor(t),demoForceStorageFull)) return track;
-    }
-    return null;
-}
 void setDemoDestination(Job j,RailwayTrack track,double offset) {
     j.track=track; j.offset=offset;
+    if(track!=null) traceln("[DEST SET] step="+j.step+" action="+j.action+" track="+track.getName()+" offset_m="+offset+" length_m="+track.length(METER)+" length_model="+track.length()+" equivalent_model="+(offset*track.length()/track.length(METER)));
     if(track==null || offset<0 || offset>track.length(METER)) throw new IllegalArgumentException("Invalid job destination");
 }
 // Executed on entry to the one-second preparation delay, never in an upstream exit callback.
 void prepareDemoJob(Train t) {
+    if(runClinkerJobs){prepareClinkerJob(t);return;}
     if(t.currentJob==null) {
         t.currentJob=new Job(normalizeCommodity(demoCommodity));
         for(int i=0;i<t.size();i++) {
@@ -86,10 +83,9 @@ void prepareDemoJob(Train t) {
         if(j.commodity.equals("clinker")) setDemoDestination(j,unloadClinkerPos.getTrack(),unloadClinkerPos.getOffset(METER));
         else setDemoDestination(j,unloadCoalPos.getTrack(),unloadCoalPos.getOffset(METER));
     } else if(j.action==4) {
-        RailwayTrack track=findDemoStorage(t);
-        if(track==null) { j.action=6; j.track=null; demoOverflowWaits++; traceln("STORAGE FULL: waiting and retrying"); return; }
-        // Stop at the middle only if the full consist fits on either side.
-        setDemoDestination(j,track,track.length(METER)/2);
+        StoragePlacement placement=findStorage(t);
+        if(placement==null) { j.action=6; j.track=null; demoOverflowWaits++; traceln("STORAGE FULL: waiting and retrying"); return; }
+        setDemoDestination(j,placement.track,placement.offset);
     } else setDemoDestination(j,osmRail0180,250);
     if(j.action==1 || j.action==2) {
         j.serviceOffset=j.offset;
@@ -106,6 +102,7 @@ void prepareDemoJob(Train t) {
         checkDemo(j.serviceSign!=0,"service footprint on "+j.track.getName());
         j.offset=j.serviceOffset-j.serviceSign*gap;
     }
+    traceln("[JOB READY] train="+t.id+" step="+j.step+" front="+t.getTrack(true).getName()+" front_m="+t.getOffset(true,METER)+" rear="+t.getTrack(false).getName()+" rear_m="+t.getOffset(false,METER)+" service_m="+j.serviceOffset+" service_sign="+j.serviceSign);
     traceln("JOB "+j.commodity+" action="+j.action+" track="+j.track.getName()+" offset(m)="+j.offset);
 }
 // Called after a separate delay following the movement block. Resolve the actual leading end.
@@ -132,16 +129,19 @@ void configureDemoService(Train t) {
 }
 void completeDemoService(Train t,boolean loading) {
     Job j=t.currentJob;
-    for(int i=1;i<t.size();i++) {
+    for(int i=0;i<t.size();i++) {
+        if(t.myGetCar(i).isEngine) continue;
         RailCargo.State s=t.myGetCar(i).cargo;
         checkDemo(Math.abs(s.amount-(loading?s.capacity:0))<0.001,"actual cargo transfer");
     }
     if(loading) demoLoads++; else demoUnloads++;
+    if(runClinkerJobs){checkDemo(loading && t.size()==21,"clinker service size");jobLog("JOB PHASE COMPLETE","loading "+jobPosition(t));jobPhase=5;return;}
     j.step++; traceln("PASS native cargo service: "+j.commodity+" loading="+loading);
 }
 void completeDemoStage(Train t) {
+    if(runClinkerJobs)return;
     if(t.currentJob.action==4) {
-        checkDemo(t.getAllOccupiedTracks().size()==1 && t.getAllOccupiedTracks().contains(t.currentJob.track),"consist fits storage track");
+        checkDemo(t.getAllOccupiedTracks().contains(t.currentJob.track),"consist fits storage track");
         demoStorageVisits++; t.currentJob.step++; traceln("PASS native storage hold"); }
     // Action 6 intentionally does not advance the job.
 }
@@ -154,29 +154,90 @@ void startDemo() {
     workerTrains.inject();
 }
 
-// Train identification overlay; 2D presentation only.
+// Presentation-only layout. Coordinates are in Main model units.
 public double trainOverlayZoomThreshold = 300;
-public double trainOverlaySizeMultiplier = 1.0;
+public double trainOverlaySizeMultiplier = 0.85;
+private int nextOverlayId=1;
 private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
+private RailCar selectedOverlay;
+private final java.util.Map<Train,Boolean> overlayDirection = new java.util.WeakHashMap<Train,Boolean>();
+boolean overlayLeadingForward(Train t) {
+    TrainAutoMove m=moveToCoupleDecoupleLoadUnloadOrStaging;
+    Object b=t.currentBlock();
+    if(b==m.trainMoveForward) overlayDirection.put(t,true);
+    else if(b==m.trainMoveBackward) overlayDirection.put(t,false);
+    else if(loadAtTarget.getActiveTrain()==t) overlayDirection.put(t,loadAtTarget.overlayServiceForward());
+    else if(unloadAtTarget.getActiveTrain()==t) overlayDirection.put(t,unloadAtTarget.overlayServiceForward());
+    return !Boolean.FALSE.equals(overlayDirection.get(t));
+}
+public void selectTrainOverlay(RailCar car) {
+    selectedOverlay = selectedOverlay==car ? null : car;
+    refreshTrainOverlays();
+}
 public void refreshTrainOverlays() {
     refreshTimingModeButton();
-    double zoom = getExperimentHost().getZoom();
-    Set<RailCar> next = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
-    if (Double.isFinite(zoom) && zoom > 0 && zoom < trainOverlayZoomThreshold) {
-        Set<Train> seen = Collections.newSetFromMap(new java.util.IdentityHashMap<Train, Boolean>());
-        for (RailwayTrack track : railwayNetwork.getTracks()) {
-            for (Object item : track.getTrains()) {
-                if (!(item instanceof Train)) continue;
-                Train train = (Train)item;
-                if (!seen.add(train) || train.size()==0) continue;
-                RailCar first = train.myGetCar(0);
-                first.refreshTrainOverlay(train, zoom, trainOverlaySizeMultiplier, timingLabel(train));
-                next.add(first);
+    double zoom=getExperimentHost().getZoom();
+    Set<RailCar> next=Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
+    if(Double.isFinite(zoom) && zoom>0 && zoom<trainOverlayZoomThreshold) {
+        Set<Train> seen=Collections.newSetFromMap(new java.util.IdentityHashMap<Train, Boolean>());
+        ArrayList<Train> list=new ArrayList<Train>();
+        for(RailwayTrack track:railwayNetwork.getTracks()) for(Object item:track.getTrains()) {
+            if(!(item instanceof Train)) continue;
+            Train tr=(Train)item;
+            if(tr.size()==0 || !seen.add(tr)) continue;
+            if(tr.overlayId==0) tr.overlayId=nextOverlayId++;
+            list.add(tr);
+        }
+        list.sort((x,y)-> { int c=Integer.compare(overlayPriority(y),overlayPriority(x)); return c!=0?c:Integer.compare(x.overlayId,y.overlayId); });
+        ArrayList<java.awt.geom.Rectangle2D.Double> used=new ArrayList<>();
+        double unit=trainOverlaySizeMultiplier/Math.max(zoom,0.001);
+        for(Train tr:list) {
+            boolean powered=overlayPriority(tr)>0;
+            boolean leadingForward=!powered || overlayLeadingForward(tr);
+            RailCar car=tr.myGetCar(leadingForward?0:tr.size()-1);
+            boolean expanded=powered || car==selectedOverlay;
+            double w=expanded?248:86, h=expanded?58:20;
+            RailwayTrack track=tr.getTrack(leadingForward);
+            if(track==null) continue;
+            double off=tr.getOffset(leadingForward,METER)*track.length()/track.length(METER);
+            Position p=track.getPositionAtOffset(Math.max(0,Math.min(track.length(),off)),new Position());
+            // Conservative padding also covers the first car's center vs front offset.
+            double pad=12*unit+4.0;
+            double[] chosen;
+            if(powered) {
+                chosen=chooseOverlaySlot(p.getX(),p.getY(),w,h,unit,pad,used);
+            } else {
+                // Parked labels never relocate. Suppress their box if it would cover a higher priority label.
+                chosen=new double[]{14,-10};
+                java.awt.geom.Rectangle2D.Double rect=new java.awt.geom.Rectangle2D.Double(p.getX()+chosen[0]*unit-pad,p.getY()+chosen[1]*unit-pad,w*unit+2*pad,h*unit+2*pad);
+                for(java.awt.geom.Rectangle2D.Double other:used) if(other.intersects(rect)){chosen=null;break;}
+                if(chosen!=null) used.add(rect);
             }
+            car.refreshTrainOverlay(tr,zoom,trainOverlaySizeMultiplier,expanded?timingLabel(tr):"",expanded,chosen);
+            next.add(car);
         }
     }
-    for (RailCar car : overlayPrevious) if (!next.contains(car)) car.hideTrainOverlay();
+    for(RailCar car:overlayPrevious) if(!next.contains(car)) car.hideTrainOverlay();
     overlayPrevious.clear(); overlayPrevious.addAll(next);
+    if(selectedOverlay!=null && !next.contains(selectedOverlay)) selectedOverlay=null;
+}
+int overlayPriority(Train tr) {
+    for(int i=0;i<tr.size();i++) if(tr.myGetCar(i).isEngine) return tr.myGetCar(0)==selectedOverlay?3:2;
+    return 0;
+}
+// Candidate offsets are in local label units; no slot means marker only.
+static double[] chooseOverlaySlot(double x,double y,double w,double h,double unit,double pad,ArrayList<java.awt.geom.Rectangle2D.Double> used) {
+    for(int ring=0;ring<4;ring++) {
+        double d=14+ring*32;
+        double[][] options={{d,-h/2},{-w-d,-h/2},{-w/2,-h-d},{-w/2,d},{d,-h-d},{d,d},{-w-d,-h-d},{-w-d,d}};
+        for(double[] q:options) {
+            java.awt.geom.Rectangle2D.Double rect=new java.awt.geom.Rectangle2D.Double(x+q[0]*unit-pad,y+q[1]*unit-pad,w*unit+2*pad,h*unit+2*pad);
+            boolean free=true;
+            for(java.awt.geom.Rectangle2D.Double other:used) if(other.intersects(rect)) {free=false;break;}
+            if(free) {used.add(rect);return q;}
+        }
+    }
+    return null;
 }
 
 // Read-only estimates; never modify route or service state.
@@ -195,7 +256,7 @@ String timingLabel(Train t) {
     String phase=""; double remaining=Double.NaN, elapsed=0;
     if(loadAtTarget.getActiveTrain()==t) { phase="Loading"; remaining=loadAtTarget.estimateRemainingSeconds(); elapsed=loadAtTarget.estimateElapsedSeconds(); }
     else if(unloadAtTarget.getActiveTrain()==t) { phase="Unloading"; remaining=unloadAtTarget.estimateRemainingSeconds(); elapsed=unloadAtTarget.estimateElapsedSeconds(); }
-    else if(b==m.trainMoveForward || b==m.trainMoveBackward || b==m.plainTransfer || b==m.isForward || b==m.atDestination || b==m.isTargetTrackChanged) {
+    else if(b==m.trainMoveForward || b==m.trainMoveBackward  || b==m.plainTransfer || b==m.isForward || b==m.atDestination || b==m.isTargetTrackChanged) {
         phase="Travel"; remaining=estimateRouteSeconds(t,m);
         if(timingTrain!=t || !phase.equals(timingPhase)) timingStarted=time(SECOND);
         elapsed=time(SECOND)-timingStarted;
@@ -230,4 +291,353 @@ double estimateRouteSeconds(Train t,TrainAutoMove m) {
     }
     distance+=Math.abs(m.targetOffset-pos);
     return distance/timingCruiseMps;
+}
+
+// Startup-only inventory test. One injection at a time, acknowledged by the holding block.
+int startupIndex=0;
+boolean startupPending=false;
+int startupCarsCreated=0;
+String[] startupNames={"aloneCoal19_B","aloneCement100_F","aloneCement14_F","aloneCement13_F","aloneCement9_B","aloneCement19_B","aloneCement12_F_2","aloneCement11_F","aloneCement12_F","aloneCement22_B","aloneCement16_B","aloneCement58_B"};
+int[] startupCounts={19,100,14,13,9,19,12,11,12,22,16,58};
+boolean[] startupForward={false,true,true,true,false,false,true,true,true,false,false,false};
+String[] startupCommodity={"coal","clinker","cement","cement","cement","cement","cement","cement","cement","cement","cement","cement"};
+boolean[] startupLoaded={false,false,false,true,false,false,false,false,false,true,false,true};
+RailwayTrack[] startupTracks;
+double[] startupOffsets;
+void initStartupInventory(){
+ startupTracks=new RailwayTrack[]{aloneCoal19_B.getTrack(),aloneCement100_F.getTrack(),aloneCement14_F.getTrack(),aloneCement13_F.getTrack(),aloneCement9_B.getTrack(),aloneCement19_B.getTrack(),aloneCement12_F_2.getTrack(),aloneCement11_F.getTrack(),aloneCement12_F.getTrack(),aloneCement22_B.getTrack(),aloneCement16_B.getTrack(),aloneCement58_B.getTrack()};
+ startupOffsets=new double[]{aloneCoal19_B.getOffset(METER),aloneCement100_F.getOffset(METER),aloneCement14_F.getOffset(METER),aloneCement13_F.getOffset(METER),aloneCement9_B.getOffset(METER),aloneCement19_B.getOffset(METER),aloneCement12_F_2.getOffset(METER),aloneCement11_F.getOffset(METER),aloneCement12_F.getOffset(METER),aloneCement22_B.getOffset(METER),aloneCement16_B.getOffset(METER),aloneCement58_B.getOffset(METER)};
+ traceln("[STARTUP] inventory initialized: "+startupNames.length+" consists");
+}
+// Assemble one intended consist at a time. All source footprints are single-track.
+Train startupAnchor;
+boolean startupIsAnchor, startupReleaseIssued;
+RailwayTrack startupSpawnTrack;
+double startupSpawnOffset;
+boolean startupSpawnForward;
+int startupSpawnCount, startupExpected;
+double startupPendingSince;
+final double startupCarLength=14.1, startupGap=0.10;
+RailwayTrack startupCoupleTrack;
+double startupCoupleOffset;
+// Explicit continuations for the two positions whose consists exceed their anchor track.
+RailwayTrack[] startupPath(int i) {
+ if(i==3) return new RailwayTrack[]{startupTracks[i],osmRail0096,osmRail0100};
+ if(i==11) return new RailwayTrack[]{startupTracks[i],osmRail0141,osmRail0129,osmRail0126};
+ return new RailwayTrack[]{startupTracks[i]};
+}
+int startupFit(double available) { return Math.max(0,(int)Math.floor((available+1e-7)/startupCarLength)); }
+void startupPlan() {
+ int i=startupIndex;
+ startupIsAnchor=startupAnchor==null;
+ int remaining=startupCounts[i]-(startupIsAnchor?0:startupAnchor.size());
+ RailwayTrack[] path=startupPath(i);
+ RailwayTrack track=startupIsAnchor?path[0]:startupAnchor.getTrack(false);
+ double offset=startupIsAnchor?startupOffsets[i]:startupAnchor.getOffset(false,METER);
+ boolean forward=startupForward[i];
+ int index=0;
+ while(index<path.length && path[index]!=track) index++;
+ checkDemo(index<path.length,"startup rear outside planned path: "+startupNames[i]);
+ if(index>0) {
+   RailwaySwitch entry=moveToAnchor.getCommonSwitch(path[index-1],track);
+   checkDemo(entry!=null,"startup path connectivity");
+   forward=!entry.trackStarts(track);
+ }
+ if(!startupIsAnchor) { startupCoupleTrack=track; startupCoupleOffset=offset; }
+ while(true) {
+   double len=track.length(METER);
+   double spawn=offset+(startupIsAnchor?0:(forward?-startupGap:startupGap));
+   double room=forward?spawn:len-spawn;
+   int count=Math.min(remaining,startupFit(room));
+   if(count>0 && spawn>=0 && spawn<=len) {
+     // Only the anchor may already occupy this track; never spawn into another consist.
+     for(Object other:track.getTrains()) checkDemo(other==startupAnchor,"startup occupied track "+track.getName());
+     startupSpawnTrack=track; startupSpawnOffset=spawn; startupSpawnForward=forward; startupSpawnCount=count;
+     startupExpected=startupCounts[i]-remaining+count;
+     return;
+   }
+   checkDemo(!startupIsAnchor,"anchor cannot fit one car at "+startupNames[i]);
+   checkDemo(index+1<path.length,"insufficient startup path for "+startupNames[i]);
+   RailwayTrack next=path[++index]; RailwaySwitch sw=moveToAnchor.getCommonSwitch(track,next);
+   checkDemo(sw!=null && !RailwayAStarProvider.angleAtSwitchIsAcute(sw,track,next),"invalid startup continuation");
+   checkDemo(sw==(forward?track.getStartSwitch():track.getEndSwitch()),"startup continuation on wrong end");
+   track=next; forward=!sw.trackStarts(track); offset=forward?track.length(METER):0;
+ }
+}
+void startupInventoryTick(){
+ if(startupTracks==null)return;
+ if(startupIndex>=startupCounts.length){clinkerTick();return;}
+ if(startupPending) {
+   if(time(SECOND)-startupPendingSince>3600) throw new IllegalStateException("Startup assembly timeout: "+startupNames[startupIndex]);
+   if(startupReleaseIssued) {
+     startupReleaseIssued=false;
+     startupInject();
+   }
+   return;
+ }
+ startupPlan(); startupPending=true; startupPendingSince=time(SECOND);
+ if(startupIsAnchor) startupInject();
+ else {
+   startupReleaseIssued=true;
+   unpoweredRailCarWait.stopDelay(startupAnchor);
+ }
+}
+void startupInject(){
+ traceln("[STARTUP REQUEST] "+startupNames[startupIndex]+" anchor="+startupIsAnchor+" cars="+startupSpawnCount+" track="+startupSpawnTrack.getName()+" offset_m="+startupSpawnOffset+" forward="+startupSpawnForward);
+ allRailCarsStartupSource.inject();
+}
+void startupPrepareString(Train t){
+ checkDemo(startupPending && t.size()==startupSpawnCount,"startup source count");
+ for(int k=0;k<t.size();k++) RailCargo.setCargo(t.myGetCar(k),startupCommodity[startupIndex],startupLoaded[startupIndex]?118:0,118);
+ startupCarsCreated+=t.size();
+ traceln("[STARTUP CARGO] "+startupNames[startupIndex]+" cars="+t.size()+" amount="+t.myGetCar(0).cargo.amount);
+ if(!startupIsAnchor){
+   t.currentJob=new Job(startupCommodity[startupIndex]);
+   t.currentJob.track=startupCoupleTrack; t.currentJob.offset=startupCoupleOffset;
+   traceln("[STARTUP MOVE] target="+startupCoupleTrack.getName()+" offset_m="+startupCoupleOffset);
+ }
+}
+void startupArrived(Train t){
+ if(startupIndex>=startupCounts.length){jobParked(t);return;}
+ checkDemo(startupPending && startupIndex<startupCounts.length,"unexpected startup consist");
+ int i=startupIndex;
+ checkDemo(t.size()==startupExpected,"assembled count "+startupNames[i]+" expected="+startupExpected+" actual="+t.size());
+ checkDemo(t.getTrack(true)==startupTracks[i] && Math.abs(t.getOffset(true,METER)-startupOffsets[i])<0.05,"anchor position preserved "+startupNames[i]);
+ for(int k=0;k<t.size();k++) {
+   RailCargo.State cargo=t.myGetCar(k).cargo;
+   checkDemo(Math.abs(cargo.amount-(startupLoaded[i]?118:0))<0.001,"startup cargo state "+startupNames[i]+" car="+k+" actual="+cargo.amount+" expected="+(startupLoaded[i]?118:0));
+ }
+ startupAnchor=t; startupPending=false;
+ traceln("[STARTUP PARKED] "+startupNames[i]+" cars="+t.size()+" / "+startupCounts[i]);
+ if(t.size()==startupCounts[i]) {
+   startupCompleted.add(t); startupIndex++; startupAnchor=null;
+   if(startupIndex==startupCounts.length){checkDemo(startupCarsCreated==305,"startup total");traceln("PASS startup: 305 cars in 12 consists");}
+ }
+}
+
+// Startup regression and five sequential native clinker jobs.
+public boolean runClinkerJobs=true;
+final List<Train> startupCompleted=new ArrayList<>();
+final ArrayDeque<Integer> clinkerJobs=new ArrayDeque<>();
+final List<Train> clinkerParked=new ArrayList<>();
+Train clinkerRemainder, clinkerCut, clinkerWorker;
+RailCar splitFirst;
+int jobPhase=0, splitExpected, splitReceived, clinkerDone, clinkerPicked;
+boolean jobsInitialized=false, workerInjected=false;
+double jobProgressAt;
+public double jobStallSeconds=14400;
+private Train progressTrain;
+private RailwayTrack progressFront, progressRear;
+private double progressFrontM, progressRearM, progressCargo;
+private int progressPhase=-1, progressSize=-1;
+void observeClinkerProgress(){
+ Train t=clinkerWorker;
+ boolean changed=progressPhase!=jobPhase || progressTrain!=t;
+ if(t!=null && t.size()>0){
+  RailwayTrack f=t.getTrack(true), r=t.getTrack(false);
+  double fm=t.getOffset(true,METER), rm=t.getOffset(false,METER), cargo=0;
+  for(int i=0;i<t.size();i++) cargo+=t.myGetCar(i).cargo.amount;
+  changed |= f!=progressFront || r!=progressRear || t.size()!=progressSize || Math.abs(fm-progressFrontM)>=0.05 || Math.abs(rm-progressRearM)>=0.05 || Math.abs(cargo-progressCargo)>=0.001;
+  if(changed){progressFront=f;progressRear=r;progressFrontM=fm;progressRearM=rm;progressCargo=cargo;progressSize=t.size();}
+ }
+ if(changed){jobProgressAt=time(SECOND);progressPhase=jobPhase;progressTrain=t;}
+}
+void validateStartupInventory(){
+ checkDemo(startupCompleted.size()==12 && startupCarsCreated==305,"startup regression counts");
+ Set<RailCar> unique=Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar,Boolean>());
+ for(int i=0;i<12;i++){
+  Train t=startupCompleted.get(i);
+  checkDemo(t.size()==startupCounts[i] && t.getTrack(true)==startupTracks[i] && Math.abs(t.getOffset(true,METER)-startupOffsets[i])<0.05,"startup regression anchor "+startupNames[i]);
+  for(int k=0;k<t.size();k++){RailCar c=t.myGetCar(k);checkDemo(unique.add(c) && !c.isEngine && Math.abs(c.cargo.amount-(startupLoaded[i]?118:0))<0.001,"startup regression cargo "+startupNames[i]);}
+ }
+ checkDemo(unique.size()==305,"startup unique cars");
+ traceln("PASS startup regression: 12 anchors, 305 unique cars, cargo states");
+}
+private double debugJobStart;
+private boolean waitingForStorage=false;
+String jobPosition(Train t){
+ if(t==null || t.size()==0)return "none";
+ int locos=0, loaded=0, empty=0; double cargo=0;
+ for(int i=0;i<t.size();i++){RailCar c=t.myGetCar(i);if(c.isEngine)locos++;else {if(c.cargo.amount>0.001)loaded++;else empty++;cargo+=c.cargo.amount;}}
+ return "T"+t.overlayId+" object="+System.identityHashCode(t)+" front="+t.getTrack(true).getName()+":"+t.getOffset(true,METER)+" rear="+t.getTrack(false).getName()+":"+t.getOffset(false,METER)+" orientations="+t.getOrientation(true)+"/"+t.getOrientation(false)+" locos="+locos+" loaded="+loaded+" empty="+empty+" cargo="+cargo;
+}
+void jobLog(String event,String details){traceln("["+event+"] time_s="+time(SECOND)+" job="+(clinkerJobs.isEmpty()?"none":clinkerJobs.peek())+" phase="+jobPhase+" completed="+clinkerDone+" pending="+clinkerJobs+" "+details);}
+void clinkerTick(){
+ if(!jobsInitialized){validateStartupInventory();jobsInitialized=true;if(!runClinkerJobs)return;clinkerRemainder=startupCompleted.get(1);for(int i=1;i<=5;i++){clinkerJobs.add(i);jobLog("JOB QUEUED","id="+i+" commodity=clinker cars=20");}jobProgressAt=time(SECOND);traceln("[CLINKER] five jobs queued");}
+ if(!runClinkerJobs || clinkerDone==5)return;
+ observeClinkerProgress();
+ if(!waitingForStorage && time(SECOND)-jobProgressAt>jobStallSeconds)throw new IllegalStateException("Clinker job stalled phase="+jobPhase+" completed="+clinkerDone);
+ if(jobPhase==0){
+  if(workerInjected && (clinkerWorker==null || clinkerWorker.currentBlock()!=workerIdle))return;
+  checkDemo(clinkerRemainder!=null && clinkerRemainder.size()==100-20*clinkerDone,"remaining empty cars");
+  if(clinkerRemainder.currentBlock()!=unpoweredRailCarWait)return;
+  if(clinkerRemainder.size()==20){clinkerCut=clinkerRemainder;clinkerRemainder=null;jobPhase=2;}
+  else {splitExpected=clinkerRemainder.size()-20;splitReceived=0;splitFirst=clinkerRemainder.myGetCar(0);jobPhase=1;unpoweredRailCarWait.stopDelay(clinkerRemainder);}
+  jobProgressAt=time(SECOND);
+ }
+ if(jobPhase==2){
+  // Do not dispatch until the previous drop has actually reached the idle block.
+  if(workerInjected && (clinkerWorker==null || clinkerWorker.currentBlock()!=workerIdle))return;
+  if(clinkerCut==null || clinkerCut.currentBlock()!=unpoweredRailCarWait)return;
+  jobLog("JOB DISPATCH", "worker ready; cut="+jobPosition(clinkerCut));
+  jobPhase=3;jobProgressAt=time(SECOND);
+  if(!workerInjected){workerInjected=true;workerTrains.inject();}
+  else workerIdle.stopDelay(clinkerWorker);
+ }
+}
+void jobParked(Train t){
+ if(jobPhase==1){
+  boolean cut=false;for(int i=0;i<t.size();i++)if(t.myGetCar(i)==splitFirst)cut=true;
+  checkDemo(t.size()==(cut?20:splitExpected),"native split size");
+  if(cut)clinkerCut=t;else clinkerRemainder=t;
+  jobLog("JOB SPLIT", "cut="+cut+" "+jobPosition(t));
+  if(++splitReceived==2){jobPhase=2;traceln("PASS native split: 20 + "+splitExpected);}
+ }else if(jobPhase==6){
+  checkDemo(t.size()==20,"loaded drop size");
+  for(int i=0;i<t.size();i++){RailCar c=t.myGetCar(i);checkDemo(!c.isEngine && Math.abs(c.cargo.amount-c.cargo.capacity)<0.001,"loaded drop cargo");}
+  clinkerParked.add(t);jobLog("JOB PARKED",jobPosition(t));finishClinkerDrop();
+ }else throw new IllegalStateException("Unexpected parked train phase="+jobPhase);
+}
+boolean dropWorkerReady=false;
+void finishClinkerDrop(){
+ if(!dropWorkerReady || clinkerParked.size()!=clinkerDone+1)return;
+ jobLog("JOB COMPLETE","elapsed_s="+(time(SECOND)-debugJobStart)+" worker="+jobPosition(clinkerWorker)+" parked="+jobPosition(clinkerParked.get(clinkerParked.size()-1)));
+ dropWorkerReady=false;clinkerDone++;clinkerJobs.remove();jobProgressAt=time(SECOND);jobPhase=0;
+ traceln("PASS clinker job "+clinkerDone+" / 5; loaded="+20*clinkerDone);
+ if(clinkerDone==5){checkDemo(clinkerPicked==5 && demoLoads==5 && clinkerJobs.isEmpty(),"five job totals");traceln("PASS 100 loaded cars, five pickups and drops");}
+}
+void prepareClinkerJob(Train t){
+ if(clinkerWorker==null){clinkerWorker=t;checkDemo(t.size()==1,"worker source");t.myGetCar(0).isEngine=true;RailCargo.setLocomotive(t.myGetCar(0));}
+ Job j=new Job("clinker");t.currentJob=j;
+ jobLog("JOB START",jobPosition(t));
+ if(jobPhase==3){
+  debugJobStart=time(SECOND);
+  checkDemo(t.size()==1 && clinkerCut!=null && clinkerCut.size()==20,"pickup ready");
+  RailwayTrack tr=clinkerCut.getTrack(true);double contact=clinkerCut.getOffset(true,METER);
+  int sign=clinkerCut.getOrientation(true)?-1:1;
+  double approach=contact-sign*5;
+  checkDemo(approach>=0 && approach<=tr.length(METER),"pickup approach room");
+  jobLog("JOB DECISION","pickup cut="+jobPosition(clinkerCut)+" contact_m="+contact+" approach_m="+approach);
+  j.action=3;j.contactOffset=contact;setDemoDestination(j,tr,approach);
+ }else if(jobPhase==4){
+  j.action=1;double length=t.getLength(METER);
+  RailwayTrack tr=loadClinkerPos1.getTrack();double off=loadClinkerPos1.getOffset(METER);
+  int sign=serviceDirection(off,tr.length(METER),length,10);
+  if(sign==0){tr=loadClinkerPos2.getTrack();off=loadClinkerPos2.getOffset(METER);sign=serviceDirection(off,tr.length(METER),length,10);}
+  jobLog("JOB DECISION","loader="+tr.getName()+" service_m="+off+" direction="+sign+" consist_m="+length);
+  checkDemo(sign!=0,"20-car service footprint");j.serviceOffset=off;j.serviceSign=sign;setDemoDestination(j,tr,off-sign*10);
+ }else if(jobPhase==5){
+  StoragePlacement placement=findStorage(t);
+  waitingForStorage=placement==null;
+  if(waitingForStorage){j.action=6;jobLog("JOB WAIT","storage full; retry");return;}
+  j.action=4;setDemoDestination(j,placement.track,placement.offset);
+ }else {j.action=6;}
+ jobProgressAt=time(SECOND);
+}
+// Storage geometry is derived from the live consist, never the demo cut size.
+public double storageClearanceM=5;
+static class StoragePlacement {
+ RailwayTrack track; double offset;
+ StoragePlacement(RailwayTrack tr,double off){track=tr;offset=off;}
+}
+boolean storageAllowed(RailwayTrack tr,Train t){
+ return tr!=osmRail0180 && tr!=loadClinkerPos1.getTrack() && tr!=loadClinkerPos2.getTrack()
+ && tr!=unloadClinkerPos.getTrack() && tr!=unloadCoalPos.getTrack() && tr!=loadCementPos.getTrack()
+ && tr!=demoAggregateTrack && !tr.isBlocked() && tr.isAvailableFor(t);
+}
+// For multi-track parked trains, conservatively reserve the whole touched segment.
+List<double[]> storageGaps(RailwayTrack tr,Train t){
+ List<double[]> occupied=new ArrayList<double[]>();
+ double len=tr.length(METER);
+ for(Agent item:tr.getTrains()){
+  if(item==t || !(item instanceof Train))continue;
+  Train other=(Train)item;
+  if(other.getTrack(true)!=tr || other.getTrack(false)!=tr){occupied.add(new double[]{0,len});continue;}
+  double a=other.getOffset(true,METER),b=other.getOffset(false,METER);
+  occupied.add(new double[]{Math.min(a,b),Math.max(a,b)});
+ }
+ Collections.sort(occupied,(a,b)->Double.compare(a[0],b[0]));
+ List<double[]> gaps=new ArrayList<double[]>();double cursor=0;
+ for(double[] interval:occupied){if(interval[0]>cursor)gaps.add(new double[]{cursor,interval[0]});cursor=Math.max(cursor,interval[1]);}
+ if(cursor<len)gaps.add(new double[]{cursor,len});return gaps;
+}
+RailwaySwitch storageCommon(RailwayTrack a,RailwayTrack b){
+ for(RailwaySwitch sw:new RailwaySwitch[]{a.getStartSwitch(),a.getEndSwitch()})if(sw!=null)for(RailwayTrack tr:sw.getTracks())if(tr==b)return sw;
+ return null;
+}
+static boolean storageRoomFits(double room,double length,double gap){return room>=length+gap;}
+int storageDegree(RailwaySwitch sw){int count=0;for(RailwayTrack tr:sw.getTracks())count++;return count;}
+StoragePlacement findStorage(Train t){
+ if(demoForceStorageFull)return null;
+ double length=t.getLength(METER), gap=storageClearanceM;
+ Set<RailwayTrack> allowed=new LinkedHashSet<RailwayTrack>(storageTracks);
+ // Keep the remaining empty clinker cut accessible until its final pickup.
+ if(runClinkerJobs && clinkerRemainder!=null)allowed.remove(storageOuterLoopTrack);
+ StoragePlacement best=null;double bestCost=Double.POSITIVE_INFINITY;
+ for(RailwayTrack tr:allowed){
+  if(!storageAllowed(tr,t))continue;
+  for(double[] free:storageGaps(tr,t)){
+   for(boolean increasing:new boolean[]{true,false}){
+    double off=increasing?free[1]-gap:free[0]+gap;
+    if(off<0 || off>tr.length(METER))continue;
+    // The leading end must enter from the clear side. Route determines that side.
+    com.anylogic.engine.routing.astar.GraphRoute r=new AStarIsBorn().computeAndTraceTrackRoute(t.getRailYard(),t,tr,off);
+    if(r==null || r.getVertices()==null || r.getVertices().size()<2)continue;
+    List<Object> v=r.getVertices();int n=v.size();
+    RailwaySwitch entry=storageCommon((RailwayTrack)v.get(n-2),tr);
+    if(entry==null || entry.trackStarts(tr)!=increasing)continue;
+    double len=tr.length(METER);
+    // Do not drive through a parked cut to reach a gap.
+    if(increasing?free[0]>0.00001:free[1]<len-0.00001)continue;
+    double room=increasing?off-free[0]:free[1]-off;
+    // Extend the footprint backwards only across non-branching connections,
+    // on empty eligible storage segments, never across an operational turnout.
+    RailwayTrack next=tr;RailwaySwitch joint=entry;
+    for(int i=n-2;room<length+gap && i>=0;i--){
+     RailwayTrack prev=(RailwayTrack)v.get(i);
+     if(joint==null || storageDegree(joint)!=2 || !allowed.contains(prev) || !storageAllowed(prev,t))break;
+     List<double[]> pg=storageGaps(prev,t);double pl=prev.length(METER);
+     if(pg.size()!=1 || pg.get(0)[0]!=0 || pg.get(0)[1]!=pl)break;
+     room+=pl;next=prev;joint=i>0?storageCommon((RailwayTrack)v.get(i-1),next):null;
+    }
+    if(!storageRoomFits(room,length,gap)){jobLog("STORAGE DECISION",tr.getName()+" rejected usable_m="+room+" required_m="+(length+gap));continue;}
+    // Require a clear locomotive departure after the drop. If the engine is
+    // trailing, it can retreat along the approach; if leading, require exit.
+    // A dead-end beyond the leading end is conservatively rejected.
+    RailwaySwitch exit=increasing?tr.getEndSwitch():tr.getStartSwitch();
+    
+    // A leading locomotive must not be trapped against a parked cut.
+    RailwaySwitch first=storageCommon((RailwayTrack)v.get(0),(RailwayTrack)v.get(1));if(first==null)continue;
+    boolean forward=!first.trackStarts((RailwayTrack)v.get(0))==t.getOrientation(true);
+    for(int i=1;i<n-1;i++){RailwaySwitch a=storageCommon((RailwayTrack)v.get(i-1),(RailwayTrack)v.get(i));RailwaySwitch b=storageCommon((RailwayTrack)v.get(i),(RailwayTrack)v.get(i+1));if(a!=null && a==b)forward=!forward;}
+    boolean engineLeading=t.myGetCar(forward?0:t.size()-1).isEngine;
+    if(engineLeading){
+     if(exit==null || (increasing?free[1]<len-0.00001:free[0]>0.00001))continue;
+     boolean escape=false;for(RailwayTrack e:exit.getTracks())if(e!=tr && !e.isBlocked() && e.isAvailableFor(t) && e.getTrains().isEmpty() && !RailwayAStarProvider.angleAtSwitchIsAcute(exit,tr,e))escape=true;
+     if(!escape)continue;
+    }
+    double cost=0;for(Object o:v)cost+=((RailwayTrack)o).length(METER);
+    if(cost<bestCost){bestCost=cost;best=new StoragePlacement(tr,off);}
+   }
+  }
+ }
+ if(best!=null)jobLog("STORAGE DECISION",best.track.getName()+" selected offset_m="+best.offset+" moving_m="+length+" "+jobPosition(t));
+ return best;
+}
+void preparePickupContact(Train t){
+ Job j=t.currentJob;jobLog("PICKUP APPROACH CHECK",jobPosition(t)+" expected="+j.track.getName()+":"+j.offset+" contact_m="+j.contactOffset);checkDemo(t.size()==1 && t.getTrack(true)==j.track,"pickup approach reached");
+ j.contactForward=(j.contactOffset>t.getOffset(true,METER))==t.getOrientation(true);
+ unpoweredRailCarWait.stopDelay(clinkerCut);
+}
+void pickupCompleted(Train t){
+ checkDemo(t.size()==21,"native coupling size");int engines=0;for(int i=0;i<t.size();i++)if(t.myGetCar(i).isEngine)engines++;
+ checkDemo(engines==1,"native coupling engine");clinkerWorker=t;clinkerCut=null;clinkerPicked++;jobPhase=4;jobProgressAt=time(SECOND);traceln("PASS native pickup "+clinkerPicked);jobLog("JOB PHASE COMPLETE","pickup "+jobPosition(t));
+}
+void prepareDrop(Train t){
+ checkDemo(t.size()==21 && t.getAllOccupiedTracks().contains(t.currentJob.track),"drop footprint");
+ checkDemo(t.myGetCar(0).isEngine || t.myGetCar(20).isEngine,"engine at consist end");
+ jobLog("JOB PHASE COMPLETE","storage arrival "+jobPosition(t));jobPhase=6;jobProgressAt=time(SECOND);
+}
+void dropOutput(Train t){
+ checkDemo(t.size()==1 && t.myGetCar(0).isEngine,"drop worker alone");clinkerWorker=t;dropWorkerReady=true;finishClinkerDrop();
 }
