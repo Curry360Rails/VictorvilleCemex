@@ -8,7 +8,7 @@
 		<Name><![CDATA[test3D]]></Name>
 		<EngineVersion>6</EngineVersion>
 		<JavaPackageName><![CDATA[test3d]]></JavaPackageName>
-		<ModelTimeUnit>Minute</ModelTimeUnit>
+		<ModelTimeUnit>Second</ModelTimeUnit>
 		<Folders/>
 		<ActiveObjectClasses/>
 		<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
@@ -88,6 +88,24 @@
 			<VersionMajor>8</VersionMajor>
 			<VersionMinor>0</VersionMinor>
 			<VersionBuild>5</VersionBuild>
+		</RequiredLibraryReference>
+		<RequiredLibraryReference>
+			<LibraryName>easyTrainCouple</LibraryName>
+			<VersionMajor>0</VersionMajor>
+			<VersionMinor>0</VersionMinor>
+			<VersionBuild>0</VersionBuild>
+		</RequiredLibraryReference>
+		<RequiredLibraryReference>
+			<LibraryName>easy_train_routing</LibraryName>
+			<VersionMajor>0</VersionMajor>
+			<VersionMinor>0</VersionMinor>
+			<VersionBuild>0</VersionBuild>
+		</RequiredLibraryReference>
+		<RequiredLibraryReference>
+			<LibraryName>train_load_unload_tests</LibraryName>
+			<VersionMajor>0</VersionMajor>
+			<VersionMinor>0</VersionMinor>
+			<VersionBuild>0</VersionBuild>
 		</RequiredLibraryReference>
 		<RequiredLibraryReference>
 			<LibraryName>com.anylogic.libraries.fluid</LibraryName>

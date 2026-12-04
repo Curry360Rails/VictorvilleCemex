@@ -6,7 +6,12 @@ traceln("testststststs");
 traceln(train.getRailYard().getName());
 traceln(targetTrack.getName());
 traceln(targetOffset);
+traceln("[MOVE ROUTE] train="+train.id+" front="+train.getTrack(true).getName()+" front_m="+train.getOffset(true,METER)+" rear="+train.getTrack(false).getName()+" rear_m="+train.getOffset(false,METER)+" target="+targetTrack.getName()+" raw_offset="+targetOffset+" length_m="+targetTrack.length(METER)+" length_model="+targetTrack.length());
 currentRoute=star.computeAndTraceTrackRoute(train.getRailYard(), train, targetTrack, targetOffset);
+traceln("[MOVE ROUTE RESULT] "+(currentRoute==null?"NULL":String.valueOf(currentRoute.getVertices())));
+if (train.getTrack(true)!=targetTrack && train.getTrack(false)!=targetTrack &&
+    (currentRoute==null || currentRoute.getVertices()==null || currentRoute.getVertices().isEmpty()))
+    throw new IllegalStateException("No feasible route with switchback clearance to "+targetTrack.getName());
 routeTrackIndex = 0;
 /*ALCODEEND*/}
 
@@ -84,7 +89,8 @@ if (sw == null) {
     return false;
 }
 
-return RailwayAStarProvider.angleAtSwitchIsAcute(sw, currentTrack, nextNextTrack);
+return getCommonSwitch(currentTrack,nextTrack)==sw && getCommonSwitch(nextTrack,nextNextTrack)==sw
+    && RailwayAStarProvider.angleAtSwitchIsAcute(sw, currentTrack, nextNextTrack);
 /*ALCODEEND*/}
 
 double getMoveToOffset(Train train)
@@ -111,13 +117,9 @@ boolean isNextTrackForwards = entrySwitch.trackStarts(nextTrack);
 double len = nextTrack.length(METER);
 
 if (nextNextTrackIsAcuteWithCurrentTrack()) {
-    if (isNextTrackForwards) {
-        if(debugMovement) traceln("track is Forwards");
-        return Math.min(train.getLength(METER)+.01 /* train length */, len);
-    } else {
-        if(debugMovement)traceln("track is Backwards");
-        return Math.max(len - train.getLength(METER) -.01 /* train length */, 0);
-    }
+    RailwayAStarProvider.Clearance c=RailwayAStarProvider.clearance(train,nextTrack,entrySwitch);
+    if(c==null) throw new IllegalStateException("No switchback clearance on "+nextTrack.getName());
+    return c.offset;
 }
 
 // If nextTrack starts at the entry switch,
@@ -150,32 +152,18 @@ if (commonSwitch == null) {
     return true;
 }
 
-double trainOffset = train.getOffset(true);
-
-double switchOffset = commonSwitch.trackStarts(currentTrack)
-        ? 0.0
-        : currentTrack.length();
-
-boolean isSwitchAtEndOfTrack = commonSwitch.trackStarts(currentTrack)
-        ? false
-        : true;
-        
-boolean isTrainFacingEndOfTrack = train.getOrientation(true); 
-/*
-if(debugMovement){ 
-	traceln();
-	traceln("isTrainMovingForwardToNextTrack");
-	traceln(currentTrack.getName());
-	traceln(commonSwitch.trackStarts(currentTrack));
-	traceln(trainOffset);
-	traceln(switchOffset);
+// After a completed leg, retain its direction unless the planned route
+// returns through the same switch (a clearance/reversal maneuver).
+if (routeTrackIndex > 0) {
+    RailwayTrack previousTrack = getRouteTrack(routeTrackIndex - 1);
+    RailwaySwitch entry = getCommonSwitch(previousTrack, currentTrack);
+    boolean reverse = entry != null && entry == commonSwitch;
+    boolean forward = reverse ? !lastLegForward : lastLegForward;
+    if (debugMovement) traceln("[LEG DIRECTION] index="+routeTrackIndex+" previousForward="+lastLegForward+" reversal="+reverse+" forward="+forward);
+    return forward;
 }
-*/
-//boolean switchIsAtBeginning
-
-//if(train.orien)
-
-return isSwitchAtEndOfTrack == isTrainFacingEndOfTrack;
+// Preserve the original initial direction selection.
+return !commonSwitch.trackStarts(currentTrack) == train.getOrientation(true);
 /*ALCODEEND*/}
 
 double setNewTarget(Train train,RailwayTrack newTrack,double newOffset)
@@ -194,6 +182,7 @@ if(!isTrainOccupyingOffset(train, newTrack, newOffset)){
 		traceln(train.getTrack(false).getName());
 		traceln(train.myGetCar(train.size()-1).getOffset(false, METER));
 		//traceln("isAtDestination: %b", b);
+    traceln("[TARGET CHANGED] time_s="+time(SECOND)+" index="+routeTrackIndex+" target="+targetTrack.getName()+" offset_m="+targetOffset);
 		traceln();
 	}
 }else{
@@ -639,22 +628,23 @@ return false;
 
 boolean isAtDestination(Train agent)
 {/*ALCODESTART::1796331468694*/
-boolean b = (agent.getTrack(true) == getRouteTrack(currentRoute.getVertices().size()-1) 
-				&& (Math.abs(agent.myGetCar(0).getOffset(true, METER)-targetOffset) < .00001)
+boolean b = (agent.getTrack(true) == targetTrack 
+				&& (Math.abs(agent.getOffset(true, METER)-targetOffset) < .00001)
 			)
 			|| 
-			(agent.getTrack(false) == getRouteTrack(currentRoute.getVertices().size()-1) 
-				&& (Math.abs(agent.myGetCar(agent.size()-1).getOffset(false, METER)-targetOffset) < .00001)
+			(agent.getTrack(false) == targetTrack 
+				&& (Math.abs(agent.getOffset(false, METER)-targetOffset) < .00001)
 			);
 if(debugMovement){
 	traceln("\n+++++++++++");
 	traceln(targetTrack.getName());
 	traceln(targetOffset);
 	traceln(agent.getTrack(true).getName());
-	traceln(agent.myGetCar(0).getOffset(true, METER));
+	traceln(agent.getOffset(true, METER));
 	traceln(agent.getTrack(false).getName());
-	traceln(agent.myGetCar(agent.size()-1).getOffset(false, METER));
+	traceln(agent.getOffset(false, METER));
 	traceln("isAtDestination: %b", b);
+    traceln("[ROUTE DECISION] time_s="+time(SECOND)+" index="+routeTrackIndex+" reached="+b+" sameTrackTarget="+sameTrackTarget+" changed="+targetTrackChanged);
 	traceln();
 }
 return b;

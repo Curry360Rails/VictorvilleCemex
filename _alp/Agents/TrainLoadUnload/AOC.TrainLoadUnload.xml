@@ -6,15 +6,14 @@
 	<AdditionalClassCode xmlns:al="http://anylogic.com"/>
 	<StartupCode><![CDATA[//presentation.getOwner().setAgentVisible(false);
 //presentation.getOwner().setVisible(true);
-/*TODO make a function of the below for getting presentation handle
+
 double pixelOffset=getOwner().getScale().toPixels(offset, METER);
 
 Position pos = new Position();
 pos=track.getPositionAtOffset(pixelOffset, pos);
 
 presentation.getOwner().setX(pos.getX());
-presentation.getOwner().setY(pos.getY());
-*/]]></StartupCode>
+presentation.getOwner().setY(pos.getY());]]></StartupCode>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1796329965710</Id>
@@ -93,11 +92,11 @@ presentation.getOwner().setY(pos.getY());
 		<OccurrenceDate>1795593600000</OccurrenceDate>
 		<OccurrenceTime Class="CodeUnitValue">
 			<Code><![CDATA[0]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</OccurrenceTime>
 		<RecurrenceCode Class="CodeUnitValue">
 			<Code><![CDATA[1]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</RecurrenceCode>
 	</DatasetsCreationProperties>
 	<ScaleRuler>
@@ -154,25 +153,6 @@ presentation.getOwner().setY(pos.getY());
 		</Port>
 	</Ports>
 	<Events xmlns:al="http://anylogic.com"/>
-	<ContainerLinks>
-		<ContainerLink>
-			<Id>1796343837581</Id>
-			<Name><![CDATA[main]]></Name>
-			<X>50</X>
-			<Y>-100</Y>
-			<Label>
-				<X>10</X>
-				<Y>0</Y>
-			</Label>
-			<PublicFlag>false</PublicFlag>
-			<PresentationFlag>true</PresentationFlag>
-			<ShowLabel>true</ShowLabel>
-			<ActiveObjectClass>
-				<PackageName>test3d</PackageName>
-				<ClassName>Main</ClassName>
-			</ActiveObjectClass>
-		</ContainerLink>
-	</ContainerLinks>
 	<EmbeddedObjects xmlns:al="http://anylogic.com"/>
 	<Presentation>
 		<Level>

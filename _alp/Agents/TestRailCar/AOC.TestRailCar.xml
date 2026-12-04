@@ -80,11 +80,11 @@
 		<OccurrenceDate>1790928000000</OccurrenceDate>
 		<OccurrenceTime Class="CodeUnitValue">
 			<Code><![CDATA[0]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</OccurrenceTime>
 		<RecurrenceCode Class="CodeUnitValue">
 			<Code><![CDATA[1]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</RecurrenceCode>
 	</DatasetsCreationProperties>
 	<ScaleRuler>

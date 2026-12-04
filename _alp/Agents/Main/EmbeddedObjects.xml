@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <EmbeddedObjects>
 	<EmbeddedObject>
-		<Id>1796253268900</Id>
-		<Name><![CDATA[unloadAtTarget]]></Name>
-		<X>4100</X>
-		<Y>-2910</Y>
+		<Id>1796253185818</Id>
+		<Name><![CDATA[trainLoadUnload]]></Name>
+		<X>5110</X>
+		<Y>-3640</Y>
 		<Label>
 			<X>-5</X>
 			<Y>-15</Y>
@@ -12,30 +12,24 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<PresentationId>1796337807509</PresentationId>
+		<PresentationId>1796253189687</PresentationId>
 		<ActiveObjectClass>
-			<PackageName>test3d</PackageName>
+			<PackageName>train_load_unload_tests</PackageName>
 			<ClassName>TrainLoadUnload</ClassName>
 		</ActiveObjectClass>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
-				<PackageName>test3d</PackageName>
+				<PackageName>train_load_unload_tests</PackageName>
 				<ClassName>TrainLoadUnload</ClassName>
-				<ItemName>1796329965710</ItemName>
+				<ItemName>1795553239569</ItemName>
 			</GenericParameterSubstituteReference>
 		</GenericParameterSubstitute>
 		<Parameters>
 			<Parameter>
 				<Name><![CDATA[track]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[loadCementPos.getTrack()]]></Code>
-				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[offset]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[loadCementPos.getOffset(METER)]]></Code>
-				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[forward]]></Name>
@@ -45,9 +39,386 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[isLoading]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[false]]></Code>
-				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[constantSpeed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[transferRateTph]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[crawlSpeedMps]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[approachSpeedMps]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796253185816</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796253192528</Id>
+		<Name><![CDATA[trainLoadUnload1]]></Name>
+		<X>5120</X>
+		<Y>-3320</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796253194708</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>train_load_unload_tests</PackageName>
+			<ClassName>TrainLoadUnload</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>train_load_unload_tests</PackageName>
+				<ClassName>TrainLoadUnload</ClassName>
+				<ItemName>1795553239569</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[track]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[offset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forward]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[commodity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isLoading]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[constantSpeed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[transferRateTph]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[crawlSpeedMps]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[approachSpeedMps]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796253192526</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796253201889</Id>
+		<Name><![CDATA[trainLoadUnload2]]></Name>
+		<X>5120</X>
+		<Y>-3220</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796253203466</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>train_load_unload_tests</PackageName>
+			<ClassName>TrainLoadUnload</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>train_load_unload_tests</PackageName>
+				<ClassName>TrainLoadUnload</ClassName>
+				<ItemName>1795553239569</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[track]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[offset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forward]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[commodity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isLoading]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[constantSpeed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[transferRateTph]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[crawlSpeedMps]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[approachSpeedMps]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796253201887</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796253208883</Id>
+		<Name><![CDATA[trainLoadUnload3]]></Name>
+		<X>4450</X>
+		<Y>-3310</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796253209547</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>train_load_unload_tests</PackageName>
+			<ClassName>TrainLoadUnload</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>train_load_unload_tests</PackageName>
+				<ClassName>TrainLoadUnload</ClassName>
+				<ItemName>1795553239569</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[track]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[offset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forward]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[commodity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isLoading]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[constantSpeed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[transferRateTph]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[crawlSpeedMps]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[approachSpeedMps]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796253208881</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796253225670</Id>
+		<Name><![CDATA[trainLoadUnload4]]></Name>
+		<X>5300</X>
+		<Y>-3800</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796253229845</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>train_load_unload_tests</PackageName>
+			<ClassName>TrainLoadUnload</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>train_load_unload_tests</PackageName>
+				<ClassName>TrainLoadUnload</ClassName>
+				<ItemName>1795553239569</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[track]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[offset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forward]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[commodity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isLoading]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[constantSpeed]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[transferRateTph]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[crawlSpeedMps]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[approachSpeedMps]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796253225668</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796253268900</Id>
+		<Name><![CDATA[trainLoadUnload5]]></Name>
+		<X>3800</X>
+		<Y>-3000</Y>
+		<Label>
+			<X>-5</X>
+			<Y>-15</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796253269567</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>train_load_unload_tests</PackageName>
+			<ClassName>TrainLoadUnload</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>train_load_unload_tests</PackageName>
+				<ClassName>TrainLoadUnload</ClassName>
+				<ItemName>1795553239569</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[track]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[offset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forward]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[commodity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isLoading]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[constantSpeed]]></Name>
@@ -87,9 +458,9 @@
 	</EmbeddedObject>
 	<EmbeddedObject>
 		<Id>1796253270621</Id>
-		<Name><![CDATA[loadAtTarget]]></Name>
-		<X>4100</X>
-		<Y>-3040</Y>
+		<Name><![CDATA[trainLoadUnload6]]></Name>
+		<X>4220</X>
+		<Y>-3010</Y>
 		<Label>
 			<X>-5</X>
 			<Y>-15</Y>
@@ -97,16 +468,16 @@
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
-		<PresentationId>1796337818574</PresentationId>
+		<PresentationId>1796253272035</PresentationId>
 		<ActiveObjectClass>
-			<PackageName>test3d</PackageName>
+			<PackageName>train_load_unload_tests</PackageName>
 			<ClassName>TrainLoadUnload</ClassName>
 		</ActiveObjectClass>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
-				<PackageName>test3d</PackageName>
+				<PackageName>train_load_unload_tests</PackageName>
 				<ClassName>TrainLoadUnload</ClassName>
-				<ItemName>1796329965710</ItemName>
+				<ItemName>1795553239569</ItemName>
 			</GenericParameterSubstituteReference>
 		</GenericParameterSubstitute>
 		<Parameters>
@@ -124,9 +495,6 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[isLoading]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[constantSpeed]]></Name>
@@ -166,9 +534,9 @@
 	</EmbeddedObject>
 	<EmbeddedObject>
 		<Id>1796330097735</Id>
-		<Name><![CDATA[workerTrains]]></Name>
-		<X>3380</X>
-		<Y>-3000</Y>
+		<Name><![CDATA[source0]]></Name>
+		<X>2500</X>
+		<Y>-2860</Y>
 		<Label>
 			<X>-15</X>
 			<Y>-30</Y>
@@ -187,7 +555,7 @@
 				<ItemName>1412464642031</ItemName>
 			</GenericParameterSubstituteReference>
 			<GenericParameterSubstituteValue Class="CodeValue">
-				<Code><![CDATA[Train]]></Code>
+				<Code><![CDATA[TestTrain]]></Code>
 			</GenericParameterSubstituteValue>
 		</GenericParameterSubstitute>
 		<GenericParameterSubstitute>
@@ -197,7 +565,7 @@
 				<ItemName>1412464642032</ItemName>
 			</GenericParameterSubstituteReference>
 			<GenericParameterSubstituteValue Class="CodeValue">
-				<Code><![CDATA[RailCar]]></Code>
+				<Code><![CDATA[TestRailCar]]></Code>
 			</GenericParameterSubstituteValue>
 		</GenericParameterSubstitute>
 		<Parameters>
@@ -256,14 +624,14 @@
 					<EntityEmbeddedObject>
 						<Id>1806500000102</Id>
 						<ActiveObjectClass>
-							<PackageName>test3d</PackageName>
-							<ClassName>Train</ClassName>
+							<PackageName>train_load_unload_tests</PackageName>
+							<ClassName>TestTrain</ClassName>
 						</ActiveObjectClass>
 						<GenericParameterSubstitute>
 							<GenericParameterSubstituteReference>
-								<PackageName>test3d</PackageName>
-								<ClassName>Train</ClassName>
-								<ItemName>1796332177705</ItemName>
+								<PackageName>train_load_unload_tests</PackageName>
+								<ClassName>TestTrain</ClassName>
+								<ItemName>1806500000089</ItemName>
 							</GenericParameterSubstituteReference>
 						</GenericParameterSubstitute>
 						<Parameters/>
@@ -317,14 +685,14 @@
 					<EntityEmbeddedObject>
 						<Id>1806500000104</Id>
 						<ActiveObjectClass>
-							<PackageName>test3d</PackageName>
-							<ClassName>RailCar</ClassName>
+							<PackageName>train_load_unload_tests</PackageName>
+							<ClassName>TestRailCar</ClassName>
 						</ActiveObjectClass>
 						<GenericParameterSubstitute>
 							<GenericParameterSubstituteReference>
-								<PackageName>test3d</PackageName>
-								<ClassName>RailCar</ClassName>
-								<ItemName>1796332177429</ItemName>
+								<PackageName>train_load_unload_tests</PackageName>
+								<ClassName>TestRailCar</ClassName>
+								<ItemName>1806500000094</ItemName>
 							</GenericParameterSubstituteReference>
 						</GenericParameterSubstitute>
 						<Parameters/>
@@ -372,19 +740,16 @@
 			<Parameter>
 				<Name><![CDATA[numberOfCars]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[demoCars+1]]></Code>
+					<Code><![CDATA[4]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[track]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[demoCommodity.equals("clinker") ? loadClinkerPos1.getTrack() : osmRail0180]]></Code>
-				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[offset]]></Name>
 				<Value Class="CodeUnitValue">
-					<Code><![CDATA[demoCommodity.equals("clinker") ? 280 : 200]]></Code>
+					<Code><![CDATA[200]]></Code>
 					<Unit Class="LengthUnits">METER</Unit>
 				</Value>
 			</Parameter>
@@ -408,6 +773,9 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onExit]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[//setupTrain(train, 0);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[positionOnTrack]]></Name>
@@ -434,6 +802,166 @@
 		<InitializationType>SPECIFIED_NUMBER</InitializationType>
 		<InitializationDatabaseTableQuery>
 			<Id>1796330097733</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796331883650</Id>
+		<Name><![CDATA[trainAutoMove]]></Name>
+		<X>4520</X>
+		<Y>-2460</Y>
+		<Label>
+			<X>-30</X>
+			<Y>-10</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<PresentationId>1796331884588</PresentationId>
+		<ActiveObjectClass>
+			<PackageName>test3d</PackageName>
+			<ClassName>TrainAutoMove</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>TrainAutoMove</ClassName>
+				<ItemName>1796331468651</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[isAtDestination_condition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isForward_condition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[plainTransfer_onAtEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_targetOffset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_targetTrack]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_targetOffset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_targetTrack]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[targetTrack_input]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[targetOffset_input]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796331883648</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	<EmbeddedObject>
+		<Id>1796331894753</Id>
+		<Name><![CDATA[coupleDecouple]]></Name>
+		<X>4640</X>
+		<Y>-2500</Y>
+		<Label>
+			<X>-45</X>
+			<Y>-20</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>test3d</PackageName>
+				<ClassName>CoupleDecouple</ClassName>
+				<ItemName>1796330179816</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[coupleDecouple]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[numDecouple]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[decoupleFirst]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[timeDelaySec]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[in1_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[in2_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[out1_onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[out2_onExit]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1796331894751</Id>
 			<TableReference/>
 		</InitializationDatabaseTableQuery>
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
@@ -680,384 +1208,7 @@
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 		<QuantityColumn/>
 	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1796343962381</Id>
-		<Name><![CDATA[delayToSetFirstTarget]]></Name>
-		<X>3480</X>
-		<Y>-3020</Y>
-		<Label>
-			<X>-15</X>
-			<Y>-20</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[1]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[prepareDemoJob((Train)agent);]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>1796343962379</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1796344008226</Id>
-		<Name><![CDATA[moveToCoupleDecoupleLoadUnloadOrStaging]]></Name>
-		<X>3570</X>
-		<Y>-3020</Y>
-		<Label>
-			<X>-15</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<PresentationId>1796344009901</PresentationId>
-		<ActiveObjectClass>
-			<PackageName>test3d</PackageName>
-			<ClassName>TrainAutoMove</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>test3d</PackageName>
-				<ClassName>TrainAutoMove</ClassName>
-				<ItemName>1796331468651</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[isAtDestination_condition]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[isForward_condition]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[plainTransfer_onAtEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveBackward_onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveBackward_onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveBackward_targetOffset]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveBackward_targetTrack]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveForward_onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveForward_onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveForward_targetOffset]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[trainMoveForward_targetTrack]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[targetTrack_input]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[agent.currentJob.track]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[targetOffset_input]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[agent.currentJob.offset]]></Code>
-				</Value>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>1796344008224</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1796344139953</Id>
-		<Name><![CDATA[whichAction]]></Name>
-		<X>3810</X>
-		<Y>-3010</Y>
-		<Label>
-			<X>15</X>
-			<Y>-25</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>SelectOutput5</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>SelectOutput5</ClassName>
-				<ItemName>1412336243132</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[self.TYPE_CONDITIONS]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition1]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 1]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition2]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 2]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition3]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 3]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition4]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 4]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability1]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability2]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability3]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability4]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability5]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[exitNumber]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[choiceIsVolatile]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit1]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit2]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit3]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit4]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit5]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>1796344139951</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1796344424182</Id>
-		<Name><![CDATA[coupleDecouple]]></Name>
-		<X>4140</X>
-		<Y>-2770</Y>
-		<Label>
-			<X>-45</X>
-			<Y>-20</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>test3d</PackageName>
-			<ClassName>CoupleDecouple</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>test3d</PackageName>
-				<ClassName>CoupleDecouple</ClassName>
-				<ItemName>1796330179816</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[coupleDecouple]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[numDecouple]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[decoupleFirst]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[timeDelaySec]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[in1_onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[in2_onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[out1_onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[out2_onExit]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>1796344424180</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
+<EmbeddedObject>
 		<Id>1796344540652</Id>
 		<Name><![CDATA[unpoweredRailCarWait]]></Name>
 		<X>4190</X>
@@ -1116,6 +1267,9 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onEnter]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupArrived(agent);]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[onAtExit]]></Name>
@@ -1151,107 +1305,13 @@
 		<QuantityColumn/>
 	</EmbeddedObject>
 	<EmbeddedObject>
-		<Id>1796344597176</Id>
-		<Name><![CDATA[stage]]></Name>
-		<X>4110</X>
-		<Y>-2630</Y>
-		<Label>
-			<X>0</X>
-			<Y>-10</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
-			</GenericParameterSubstituteReference>
-			<GenericParameterSubstituteValue Class="CodeValue">
-				<Code><![CDATA[Train]]></Code>
-			</GenericParameterSubstituteValue>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 6 ? 60 : 120]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>1796344597174</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
 		<Id>1796344820448</Id>
 		<Name><![CDATA[allRailCarsStartupSource]]></Name>
-		<X>4120</X>
-		<Y>-2700</Y>
+		<X>3820</X>
+		<Y>-2600</Y>
 		<Label>
-			<X>10</X>
-			<Y>30</Y>
+			<X>-40</X>
+			<Y>50</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
@@ -1266,6 +1326,9 @@
 				<ClassName>TrainSource</ClassName>
 				<ItemName>1412464642031</ItemName>
 			</GenericParameterSubstituteReference>
+			<GenericParameterSubstituteValue Class="CodeValue">
+				<Code><![CDATA[Train]]></Code>
+			</GenericParameterSubstituteValue>
 		</GenericParameterSubstitute>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
@@ -1273,6 +1336,9 @@
 				<ClassName>TrainSource</ClassName>
 				<ItemName>1412464642032</ItemName>
 			</GenericParameterSubstituteReference>
+			<GenericParameterSubstituteValue Class="CodeValue">
+				<Code><![CDATA[RailCar]]></Code>
+			</GenericParameterSubstituteValue>
 		</GenericParameterSubstitute>
 		<Parameters>
 			<Parameter>
@@ -1310,33 +1376,96 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[numberOfCars]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupSpawnCount]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[putInRailYard]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[locationType]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[self.LOCATION_TRACK_OFFSET]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[positionOnTrack]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[track]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupSpawnTrack]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[offsetFromBeginningOfTrack]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[true]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[offset]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[startupSpawnOffset]]></Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[orientation]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupSpawnForward]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[newTrain]]></Name>
+				<Value Class="EntityCodeValue">
+					<IsAgentEntity>true</IsAgentEntity>
+					<EntityEmbeddedObject>
+						<Id>1992000000000</Id>
+						<ActiveObjectClass>
+							<PackageName>test3d</PackageName>
+							<ClassName>Train</ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName>test3d</PackageName>
+								<ClassName>Train</ClassName>
+								<ItemName>1796332177705</ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters/>
+						<ReplicationFlag>true</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>LOAD_FROM_DATABASE</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1992000000001</Id>
+							<TableReference/>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn/>
+					</EntityEmbeddedObject>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[initialSpeed]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[0]]></Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[cruiseSpeed]]></Name>
@@ -1349,21 +1478,71 @@
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[addTrainToCustomPopulation]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[false]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[trainPopulation]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[newRailCar]]></Name>
+				<Value Class="EntityCodeValue">
+					<IsAgentEntity>true</IsAgentEntity>
+					<EntityEmbeddedObject>
+						<Id>1992000000100</Id>
+						<ActiveObjectClass>
+							<PackageName>test3d</PackageName>
+							<ClassName>RailCar</ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName>test3d</PackageName>
+								<ClassName>RailCar</ClassName>
+								<ItemName>1796332177429</ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters/>
+						<ReplicationFlag>true</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code><![CDATA[100]]></Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<ColumnCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</LocationNameCode>
+						<InitializationType>LOAD_FROM_DATABASE</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<Id>1992000000101</Id>
+							<TableReference/>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn/>
+					</EntityEmbeddedObject>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[carLength]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[14.1]]></Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[carSetup]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[addCarToCustomPopulation]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[false]]></Code>
+				</Value>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[carPopulation]]></Name>
@@ -1396,33 +1575,72 @@
 		<QuantityColumn/>
 	</EmbeddedObject>
 	<EmbeddedObject>
-		<Id>1796344855093</Id>
-		<Name><![CDATA[dispose]]></Name>
-		<X>3860</X>
-		<Y>-2870</Y>
+		<Id>1796358849380</Id>
+		<Name><![CDATA[moveToAnchor]]></Name>
+		<X>3940</X>
+		<Y>-2565</Y>
 		<Label>
-			<X>-20</X>
-			<Y>40</Y>
+			<X>4</X>
+			<Y>45</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
 		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.rail</PackageName>
-			<ClassName>TrainDispose</ClassName>
+			<PackageName>test3d</PackageName>
+			<ClassName>TrainAutoMove</ClassName>
 		</ActiveObjectClass>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.rail</PackageName>
-				<ClassName>TrainDispose</ClassName>
-				<ItemName>1412464642030</ItemName>
+				<PackageName>test3d</PackageName>
+				<ClassName>TrainAutoMove</ClassName>
+				<ItemName>1796331468651</ItemName>
 			</GenericParameterSubstituteReference>
 		</GenericParameterSubstitute>
 		<Parameters>
 			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
+				<Name><![CDATA[isAtDestination_condition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[isForward_condition]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[plainTransfer_onAtEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_targetOffset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveBackward_targetTrack]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_onEnter]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_targetOffset]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[trainMoveForward_targetTrack]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[targetTrack_input]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[demoDepartures++; traceln("PASS native interchange return");]]></Code>
+					<Code><![CDATA[startupCoupleTrack]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[targetOffset_input]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupCoupleOffset]]></Code>
 				</Value>
 			</Parameter>
 		</Parameters>
@@ -1443,81 +1661,62 @@
 		</LocationNameCode>
 		<InitializationType>SPECIFIED_NUMBER</InitializationType>
 		<InitializationDatabaseTableQuery>
-			<Id>1796344855091</Id>
+			<Id>1796358849378</Id>
 			<TableReference/>
 		</InitializationDatabaseTableQuery>
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 		<QuantityColumn/>
 	</EmbeddedObject>
 	<EmbeddedObject>
-		<Id>1890000000001</Id>
-		<Name><![CDATA[afterMoveReady]]></Name>
-		<X>3700</X>
-		<Y>-3020</Y>
+		<Id>1796358853702</Id>
+		<Name><![CDATA[couplingForBeginner]]></Name>
+		<X>4030</X>
+		<Y>-2600</Y>
 		<Label>
-			<X>-15</X>
+			<X>-45</X>
 			<Y>-20</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
 		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
+			<PackageName>test3d</PackageName>
+			<ClassName>CoupleDecouple</ClassName>
 		</ActiveObjectClass>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
+				<PackageName>test3d</PackageName>
+				<ClassName>CoupleDecouple</ClassName>
+				<ItemName>1796330179816</ItemName>
 			</GenericParameterSubstituteReference>
 		</GenericParameterSubstitute>
 		<Parameters>
 			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[1]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
+				<Name><![CDATA[coupleDecouple]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
+					<Code><![CDATA["c"]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
+				<Name><![CDATA[numDecouple]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
+				<Name><![CDATA[decoupleFirst]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
+				<Name><![CDATA[timeDelaySec]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
+				<Name><![CDATA[in1_onEnter]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[configureDemoService((Train)agent);]]></Code>
-				</Value>
+				<Name><![CDATA[in2_onEnter]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
+				<Name><![CDATA[out1_onExit]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
+				<Name><![CDATA[out2_onExit]]></Name>
 			</Parameter>
 		</Parameters>
 		<ReplicationFlag>false</ReplicationFlag>
@@ -1537,365 +1736,53 @@
 		</LocationNameCode>
 		<InitializationType>SPECIFIED_NUMBER</InitializationType>
 		<InitializationDatabaseTableQuery>
-			<Id>18900000000010</Id>
+			<Id>1796358853700</Id>
 			<TableReference/>
 		</InitializationDatabaseTableQuery>
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 		<QuantityColumn/>
 	</EmbeddedObject>
 	<EmbeddedObject>
-		<Id>1890000000002</Id>
-		<Name><![CDATA[afterLoadReady]]></Name>
-		<X>4240</X>
-		<Y>-3040</Y>
+		<Id>1796358870973</Id>
+		<Name><![CDATA[isAnchorOfIntendedString]]></Name>
+		<X>3880</X>
+		<Y>-2610</Y>
 		<Label>
-			<X>-15</X>
-			<Y>-20</Y>
+			<X>-24</X>
+			<Y>-50</Y>
 		</Label>
 		<PublicFlag>false</PublicFlag>
 		<PresentationFlag>true</PresentationFlag>
 		<ShowLabel>true</ShowLabel>
 		<ActiveObjectClass>
 			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
+			<ClassName>SelectOutput</ClassName>
 		</ActiveObjectClass>
 		<GenericParameterSubstitute>
 			<GenericParameterSubstituteReference>
 				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
+				<ClassName>SelectOutput</ClassName>
+				<ItemName>1412336242931</ItemName>
 			</GenericParameterSubstituteReference>
 		</GenericParameterSubstitute>
 		<Parameters>
 			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[1]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[completeDemoService((Train)agent,true);]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>18900000000020</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1890000000003</Id>
-		<Name><![CDATA[afterUnloadReady]]></Name>
-		<X>4240</X>
-		<Y>-2910</Y>
-		<Label>
-			<X>-15</X>
-			<Y>-20</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[1]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[completeDemoService((Train)agent,false);]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>18900000000030</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1890000000004</Id>
-		<Name><![CDATA[afterStageReady]]></Name>
-		<X>4250</X>
-		<Y>-2630</Y>
-		<Label>
-			<X>-15</X>
-			<Y>-20</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>Delay</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>Delay</ClassName>
-				<ItemName>1412336242930</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[delayTime]]></Name>
-				<Value Class="CodeUnitValue">
-					<Code><![CDATA[1]]></Code>
-					<Unit Class="TimeUnits">SECOND</Unit>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[capacity]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[maximumCapacity]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[true]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[entityLocation]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[pushProtocol]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[forceStatisticsCollection]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onEnter]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[completeDemoStage((Train)agent);]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onAtExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onRemove]]></Name>
-			</Parameter>
-		</Parameters>
-		<ReplicationFlag>false</ReplicationFlag>
-		<Replication Class="CodeValue">
-			<Code><![CDATA[100]]></Code>
-		</Replication>
-		<CollectionType>ARRAY_LIST_BASED</CollectionType>
-		<InitialLocationType>XYZ</InitialLocationType>
-		<ColumnCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</ColumnCode>
-		<RowCode Class="CodeValue">
-			<Code><![CDATA[0]]></Code>
-		</RowCode>
-		<LocationNameCode Class="CodeValue">
-			<Code><![CDATA[""]]></Code>
-		</LocationNameCode>
-		<InitializationType>SPECIFIED_NUMBER</InitializationType>
-		<InitializationDatabaseTableQuery>
-			<Id>18900000000400</Id>
-			<TableReference/>
-		</InitializationDatabaseTableQuery>
-		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
-		<QuantityColumn/>
-	</EmbeddedObject>
-	<EmbeddedObject>
-		<Id>1890000000005</Id>
-		<Name><![CDATA[needsMovement]]></Name>
-		<X>3520</X>
-		<Y>-3080</Y>
-		<Label>
-			<X>15</X>
-			<Y>-25</Y>
-		</Label>
-		<PublicFlag>false</PublicFlag>
-		<PresentationFlag>true</PresentationFlag>
-		<ShowLabel>true</ShowLabel>
-		<ActiveObjectClass>
-			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-			<ClassName>SelectOutput5</ClassName>
-		</ActiveObjectClass>
-		<GenericParameterSubstitute>
-			<GenericParameterSubstituteReference>
-				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
-				<ClassName>SelectOutput5</ClassName>
-				<ItemName>1412336243132</ItemName>
-			</GenericParameterSubstituteReference>
-		</GenericParameterSubstitute>
-		<Parameters>
-			<Parameter>
-				<Name><![CDATA[type]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[self.TYPE_CONDITIONS]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition1]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[((Train)agent).currentJob.action == 6]]></Code>
-				</Value>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[condition2]]></Name>
+				<Name><![CDATA[conditionIsProbabilistic]]></Name>
 				<Value Class="CodeValue">
 					<Code><![CDATA[false]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[condition3]]></Name>
+				<Name><![CDATA[condition]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[false]]></Code>
+					<Code><![CDATA[startupIsAnchor]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[condition4]]></Name>
-				<Value Class="CodeValue">
-					<Code><![CDATA[false]]></Code>
-				</Value>
+				<Name><![CDATA[probability]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[probability1]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability2]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability3]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability4]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[probability5]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[exitNumber]]></Name>
+				<Name><![CDATA[onAtEnter]]></Name>
 			</Parameter>
 			<Parameter>
 				<Name><![CDATA[choiceIsVolatile]]></Name>
@@ -1904,19 +1791,10 @@
 				<Name><![CDATA[onEnter]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[onExit1]]></Name>
+				<Name><![CDATA[onExitTrue]]></Name>
 			</Parameter>
 			<Parameter>
-				<Name><![CDATA[onExit2]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit3]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit4]]></Name>
-			</Parameter>
-			<Parameter>
-				<Name><![CDATA[onExit5]]></Name>
+				<Name><![CDATA[onExitFalse]]></Name>
 			</Parameter>
 		</Parameters>
 		<ReplicationFlag>false</ReplicationFlag>
@@ -1936,10 +1814,104 @@
 		</LocationNameCode>
 		<InitializationType>SPECIFIED_NUMBER</InitializationType>
 		<InitializationDatabaseTableQuery>
-			<Id>18900000000500</Id>
+			<Id>1796358870971</Id>
 			<TableReference/>
 		</InitializationDatabaseTableQuery>
 		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 		<QuantityColumn/>
 	</EmbeddedObject>
-</EmbeddedObjects>
+	<EmbeddedObject>
+		<Id>1999000000811</Id>
+		<Name><![CDATA[startupPrepareDelay]]></Name>
+		<X>3870</X>
+		<Y>-2650</Y>
+		<Label>
+			<X>-15</X>
+			<Y>-20</Y>
+		</Label>
+		<PublicFlag>false</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>true</ShowLabel>
+		<ActiveObjectClass>
+			<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+			<ClassName>Delay</ClassName>
+		</ActiveObjectClass>
+		<GenericParameterSubstitute>
+			<GenericParameterSubstituteReference>
+				<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+				<ClassName>Delay</ClassName>
+				<ItemName>1412336242930</ItemName>
+			</GenericParameterSubstituteReference>
+		</GenericParameterSubstitute>
+		<Parameters>
+			<Parameter>
+				<Name><![CDATA[type]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[delayTime]]></Name>
+				<Value Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="TimeUnits">SECOND</Unit>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[capacity]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[maximumCapacity]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[true]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[entityLocation]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[pushProtocol]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[restoreEntityLocationOnExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[forceStatisticsCollection]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onEnter]]></Name>
+				<Value Class="CodeValue">
+					<Code><![CDATA[startupPrepareString((Train)agent);]]></Code>
+				</Value>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onAtExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onExit]]></Name>
+			</Parameter>
+			<Parameter>
+				<Name><![CDATA[onRemove]]></Name>
+			</Parameter>
+		</Parameters>
+		<ReplicationFlag>false</ReplicationFlag>
+		<Replication Class="CodeValue">
+			<Code><![CDATA[100]]></Code>
+		</Replication>
+		<CollectionType>ARRAY_LIST_BASED</CollectionType>
+		<InitialLocationType>XYZ</InitialLocationType>
+		<ColumnCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</ColumnCode>
+		<RowCode Class="CodeValue">
+			<Code><![CDATA[0]]></Code>
+		</RowCode>
+		<LocationNameCode Class="CodeValue">
+			<Code><![CDATA[""]]></Code>
+		</LocationNameCode>
+		<InitializationType>SPECIFIED_NUMBER</InitializationType>
+		<InitializationDatabaseTableQuery>
+			<Id>1999000000812</Id>
+			<TableReference/>
+		</InitializationDatabaseTableQuery>
+		<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+		<QuantityColumn/>
+	</EmbeddedObject>
+	</EmbeddedObjects>

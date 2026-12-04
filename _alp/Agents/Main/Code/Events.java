@@ -1,5 +1,4 @@
-void updateTrainOverlays()
+void startupInventoryEvent()
 {/*ALCODESTART::1900000000105*/
-refreshTrainOverlays();
+if(initializeInventory) startupInventoryTick();
 /*ALCODEEND*/}
-

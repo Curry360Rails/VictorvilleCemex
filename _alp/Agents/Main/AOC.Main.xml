@@ -3,7 +3,10 @@
 	<Id>1792597976181</Id>
 	<Name><![CDATA[Main]]></Name>
 	<AdditionalClassCode xmlns:al="http://anylogic.com"/>
-	<StartupCode><![CDATA[traceln("len: %f, meters",osmRail0180.length(METER));
+	<StartupCode><![CDATA[TestTrain.runBrakingMathTests();
+RailCargoTests.run();
+
+traceln("len: %f, meters",osmRail0180.length(METER));
 
 RailwayTrack t = osmRail0180;
 
@@ -35,8 +38,8 @@ for(int i=0; i < 50; i++){
 	text.setFont(new Font(Font.MONOSPACED, Font.CENTER_BASELINE, 10));
 	texts.add(text);
 }
-startDemo();]]></StartupCode>
-	<Generic>true</Generic>
+if(initializeInventory) initStartupInventory();]]></StartupCode>
+	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1792597976184</Id>
 		<Name><![CDATA[1792597976184]]></Name>
@@ -113,11 +116,11 @@ startDemo();]]></StartupCode>
 		<OccurrenceDate>1792656000000</OccurrenceDate>
 		<OccurrenceTime Class="CodeUnitValue">
 			<Code><![CDATA[0]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</OccurrenceTime>
 		<RecurrenceCode Class="CodeUnitValue">
 			<Code><![CDATA[1]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</RecurrenceCode>
 	</DatasetsCreationProperties>
 	<ScaleRuler>
@@ -138,8 +141,8 @@ startDemo();]]></StartupCode>
 		<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
 	</ScaleRuler>
 	<CurrentLevel>1792597976185</CurrentLevel>
-	<Variables xmlns:al="http://anylogic.com"/>
 	<Events xmlns:al="http://anylogic.com"/>
+	<Variables xmlns:al="http://anylogic.com"/>
 	<EmbeddedObjects xmlns:al="http://anylogic.com"/>
 	<Presentation>
 		<Level>

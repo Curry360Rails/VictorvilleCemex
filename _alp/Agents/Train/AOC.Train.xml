@@ -2,7 +2,6 @@
 <ActiveObjectClass>
 	<Id>1796332177708</Id>
 	<Name><![CDATA[Train]]></Name>
-	<AdditionalClassCode xmlns:al="http://anylogic.com"/>
 	<Generic>false</Generic>
 	<GenericParameter>
 		<Id>1796332177705</Id>
@@ -80,11 +79,11 @@
 		<OccurrenceDate>1790841600000</OccurrenceDate>
 		<OccurrenceTime Class="CodeUnitValue">
 			<Code><![CDATA[0]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</OccurrenceTime>
 		<RecurrenceCode Class="CodeUnitValue">
 			<Code><![CDATA[1]]></Code>
-			<Unit Class="TimeUnits">MINUTE</Unit>
+			<Unit Class="TimeUnits">SECOND</Unit>
 		</RecurrenceCode>
 	</DatasetsCreationProperties>
 	<ScaleRuler>
