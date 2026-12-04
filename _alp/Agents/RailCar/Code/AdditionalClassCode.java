@@ -38,7 +38,7 @@ public void hideTrainOverlay() {
     overlayVisible = false;
     trainOverlay.setVisible(false);
 }
-public void refreshTrainOverlay(Train train, double zoom, double multiplier) {
+public void refreshTrainOverlay(Train train, double zoom, double multiplier, String timing) {
     int loaded=0, empty=0, engines=0;
     double tons=0;
     Map<String,Integer> manifest = new TreeMap<String,Integer>();
@@ -73,7 +73,7 @@ public void refreshTrainOverlay(Train train, double zoom, double multiplier) {
     }
     String detail=manifest.toString();
     if(detail.length()>33) detail=detail.substring(0,30)+"...";
-    trainDescription.setText("Train "+train.id+" | "+job+"\n"+engines+" loco | "+loaded+" loaded | "+empty+" empty\n"+String.format(java.util.Locale.ROOT,"%,.0f tons | %s",tons,detail)+"\n"+action);
+    trainDescription.setText("Train "+train.id+" | "+job+"\n"+engines+" loco | "+loaded+" loaded | "+empty+" empty\n"+String.format(java.util.Locale.ROOT,"%,.0f tons | %s",tons,detail)+"\n"+action+(timing.isEmpty()?"":"\n"+timing));
     trainMarker.setFillColor(color);
     // RailCar uses 10 px/m; Main uses 0.25 px/m.
     double ratio=40.0;

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Events>
 	<Event>
 		<Id>1900000000105</Id>
@@ -18,7 +18,7 @@
 				<Unit Class="TimeUnits">SECOND</Unit>
 			</Timeout>
 			<Rate Class="CodeUnitValue">
-				<Code>1</Code>
+				<Code><![CDATA[1]]></Code>
 				<Unit Class="RateUnits">PER_SECOND</Unit>
 			</Rate>
 			<Id>1900000000106</Id>

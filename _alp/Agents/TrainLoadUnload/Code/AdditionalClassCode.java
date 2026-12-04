@@ -96,3 +96,29 @@ public Agent getActiveTrain() { return activeTrain; }
 public double getActiveQuantity() { return activeTransferred; }
 public double getConfiguredCrawlSpeed() { return plan==null?lastCrawlSpeed:plan.speed; }
 public int getCurrentCarIndex() { return plan==null?-1:plan.index; }
+
+// Presentation estimates only; the service plan remains authoritative.
+public double estimateElapsedSeconds() { return activeTrain==null?0:Math.max(0,time(SECOND)-enteredAt); }
+public double estimateRemainingSeconds() {
+    if(plan==null || activeTrain==null || plan.done() || plan.eligible==0) return 0;
+    if(!(activeTrain instanceof Train)) return Double.NaN;
+    Train t=(Train)activeTrain;
+    if(t.getTrack(plan.forward)!=track) return Double.NaN;
+    double pos=t.getOffset(plan.forward,METER);
+    int sign=t.getOrientation(plan.forward)==plan.forward?1:-1;
+    RailCargo.Step last=plan.steps.get(plan.steps.size()-1);
+    double finish=offset+sign*(plan.rolling?last.end():last.center());
+    double distance=Math.max(0,sign*(finish-pos));
+    if(plan.rolling) {
+        double approach=Math.max(0,sign*(offset-pos));
+        return approach/approachSpeedMps+Math.max(0,distance-approach)/plan.speed;
+    }
+    double dwell=0;
+    for(int i=plan.index;i<plan.steps.size();i++) {
+        RailCargo.Step step=plan.steps.get(i);
+        double seconds=step.quantity/plan.rate;
+        if(i==plan.index && transferring) seconds-=Math.max(0,time(SECOND)-serviceStarted);
+        dwell+=Math.max(0,seconds);
+    }
+    return distance/approachSpeedMps+dwell;
+}

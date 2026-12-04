@@ -873,6 +873,7 @@
 	<Rectangle>
 		<Id>1795471976828</Id>
 		<Name><![CDATA[rectangle]]></Name>
+		<ExcludeFromBuild>true</ExcludeFromBuild>
 		<X>760</X>
 		<Y>-6840</Y>
 		<Label>
@@ -55223,4 +55224,57 @@ for(RailCar aRailCar : railCars){
 		<Latitude>0.0</Latitude>
 		<Longitude>0.0</Longitude>
 	</EmbeddedObjectPresentation>
+	<Rectangle>
+		<Id>1900000000201</Id>
+		<Name><![CDATA[timingModeButton]]></Name>
+		<X>3570</X>
+		<Y>-3100</Y>
+		<Label>
+			<X>0</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<OnClickCode>cycleTimingMode();</OnClickCode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<ZHeight>0</ZHeight>
+		<LineWidth>1</LineWidth>
+		<LineColor>-8355712</LineColor>
+		<LineMaterial>null</LineMaterial>
+		<LineStyle>SOLID</LineStyle>
+		<Width>190</Width>
+		<Height>30</Height>
+		<Rotation>0.0</Rotation>
+		<FillColor>-14540254</FillColor>
+		<FillMaterial>null</FillMaterial>
+	</Rectangle>
+	<Text>
+		<Id>1900000000202</Id>
+		<Name><![CDATA[timingModeText]]></Name>
+		<X>3578</X>
+		<Y>-3093</Y>
+		<Label>
+			<X>0</X>
+			<Y>0</Y>
+		</Label>
+		<PublicFlag>true</PublicFlag>
+		<PresentationFlag>true</PresentationFlag>
+		<ShowLabel>false</ShowLabel>
+		<DrawMode>SHAPE_DRAW_2D</DrawMode>
+		<OnClickCode>cycleTimingMode();</OnClickCode>
+		<EmbeddedIcon>false</EmbeddedIcon>
+		<Z>0</Z>
+		<Rotation>0.0</Rotation>
+		<Color>-1</Color>
+		<Text><![CDATA[Timing: Remaining]]></Text>
+		<Font>
+			<Name><![CDATA[SansSerif]]></Name>
+			<Size>12</Size>
+			<Style>0</Style>
+		</Font>
+		<Alignment>LEFT</Alignment>
+	</Text>
 </Presentation>

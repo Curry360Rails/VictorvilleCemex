@@ -560,7 +560,7 @@ if(debugMovement){
 				<Value Class="CodeValue">
 					<Code><![CDATA[if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = targetOffset_input(agent);
+	targetOffset = toPixels(targetOffset_input(agent), METER);
 }
 computeRoute(agent);
 targetTrackChanged = false;
@@ -710,7 +710,7 @@ sameTrackTarget = agent.getTrack(true).equals(targetTrack) || agent.getTrack(fal
 				<Value Class="CodeValue">
 					<Code><![CDATA[if(targetTrack==null){
 	targetTrack = targetTrack_input(agent);
-	targetOffset = targetOffset_input(agent);
+	targetOffset = toPixels(targetOffset_input(agent), METER);
 }
 computeRoute(agent);
 targetTrackChanged = false;

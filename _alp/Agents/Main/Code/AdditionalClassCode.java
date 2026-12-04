@@ -151,14 +151,15 @@ void startDemo() {
     if(!Arrays.asList("clinker","coal","cement","aggregate").contains(demoCommodity)) throw new IllegalArgumentException("Unknown commodity");
     if(demoCommodity.equals("aggregate") && demoAggregateTrack==null) { traceln("Aggregate test disabled: no aggregate-specific stopline in supplied model"); return; }
     if(demoCars<1 || demoCars>3) throw new IllegalArgumentException("Initial tests use 1-3 cars plus locomotive");
-    workerTrains.inject(1);
+    workerTrains.inject();
 }
 
 // Train identification overlay; 2D presentation only.
-public double trainOverlayZoomThreshold = 0.25;
+public double trainOverlayZoomThreshold = 300;
 public double trainOverlaySizeMultiplier = 1.0;
 private final Set<RailCar> overlayPrevious = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
 public void refreshTrainOverlays() {
+    refreshTimingModeButton();
     double zoom = getExperimentHost().getZoom();
     Set<RailCar> next = Collections.newSetFromMap(new java.util.IdentityHashMap<RailCar, Boolean>());
     if (Double.isFinite(zoom) && zoom > 0 && zoom < trainOverlayZoomThreshold) {
@@ -169,11 +170,64 @@ public void refreshTrainOverlays() {
                 Train train = (Train)item;
                 if (!seen.add(train) || train.size()==0) continue;
                 RailCar first = train.myGetCar(0);
-                first.refreshTrainOverlay(train, zoom, trainOverlaySizeMultiplier);
+                first.refreshTrainOverlay(train, zoom, trainOverlaySizeMultiplier, timingLabel(train));
                 next.add(first);
             }
         }
     }
     for (RailCar car : overlayPrevious) if (!next.contains(car)) car.hideTrainOverlay();
     overlayPrevious.clear(); overlayPrevious.addAll(next);
+}
+
+// Read-only estimates; never modify route or service state.
+public int timingMode=0;
+public double timingCruiseMps=6.0;
+private Train timingTrain;
+private String timingPhase="";
+private double timingStarted;
+public void cycleTimingMode() { timingMode=(timingMode+1)%3; refreshTrainOverlays(); }
+void refreshTimingModeButton() {
+    timingModeText.setText("Timing: "+new String[]{"Remaining","Total","Completion"}[timingMode]);
+}
+String timingLabel(Train t) {
+    TrainAutoMove m=moveToCoupleDecoupleLoadUnloadOrStaging;
+    Object b=t.currentBlock();
+    String phase=""; double remaining=Double.NaN, elapsed=0;
+    if(loadAtTarget.getActiveTrain()==t) { phase="Loading"; remaining=loadAtTarget.estimateRemainingSeconds(); elapsed=loadAtTarget.estimateElapsedSeconds(); }
+    else if(unloadAtTarget.getActiveTrain()==t) { phase="Unloading"; remaining=unloadAtTarget.estimateRemainingSeconds(); elapsed=unloadAtTarget.estimateElapsedSeconds(); }
+    else if(b==m.trainMoveForward || b==m.trainMoveBackward || b==m.plainTransfer || b==m.isForward || b==m.atDestination || b==m.isTargetTrackChanged) {
+        phase="Travel"; remaining=estimateRouteSeconds(t,m);
+        if(timingTrain!=t || !phase.equals(timingPhase)) timingStarted=time(SECOND);
+        elapsed=time(SECOND)-timingStarted;
+    }
+    if(phase.isEmpty()) { if(timingTrain==t) { timingTrain=null; timingPhase=""; } return ""; }
+    timingTrain=t; timingPhase=phase;
+    if(!Double.isFinite(remaining)) return phase+": estimating...";
+    remaining=Math.max(0,remaining);
+    if(timingMode==2) return phase+" end: ~"+new java.text.SimpleDateFormat("MMM d HH:mm").format(new java.util.Date(date().getTime()+Math.round(remaining/60)*60000L));
+    return phase+(timingMode==0?" left: ~":" total: ~")+Math.round((remaining+(timingMode==1?elapsed:0))/60)+" min";
+}
+double estimateRouteSeconds(Train t,TrainAutoMove m) {
+    if(m.targetTrack==null || timingCruiseMps<=0) return Double.NaN;
+    boolean forward=t.currentBlock()!=m.trainMoveBackward;
+    RailwayTrack here=t.getTrack(forward);
+    double pos=t.getOffset(forward,METER);
+    if(m.sameTrackTarget && here==m.targetTrack) return Math.abs(m.targetOffset-pos)/timingCruiseMps;
+    if(m.currentRoute==null) return Double.NaN;
+    List<Object> vertices=m.currentRoute.getVertices();
+    if(vertices==null || vertices.isEmpty()) return Double.NaN;
+    int i=Math.max(0,m.routeTrackIndex);
+    while(i<vertices.size() && vertices.get(i)!=here) i++;
+    if(i>=vertices.size()) return Double.NaN;
+    double distance=0;
+    for(;i<vertices.size()-1;i++) {
+        RailwayTrack a=(RailwayTrack)vertices.get(i), next=(RailwayTrack)vertices.get(i+1);
+        RailwaySwitch sw=m.getCommonSwitch(a,next);
+        if(sw==null) return Double.NaN;
+        double exit=sw.trackStarts(a)?0:a.length(METER);
+        distance+=Math.abs(exit-pos);
+        pos=sw.trackStarts(next)?0:next.length(METER);
+    }
+    distance+=Math.abs(m.targetOffset-pos);
+    return distance/timingCruiseMps;
 }
