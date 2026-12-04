@@ -2567,7 +2567,7 @@
 			<Parameter>
 				<Name><![CDATA[nCars]]></Name>
 				<Value Class="CodeValue">
-					<Code><![CDATA[20]]></Code>
+					<Code><![CDATA[selectedCars]]></Code>
 				</Value>
 			</Parameter>
 			<Parameter>
